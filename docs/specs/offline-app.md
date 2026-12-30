@@ -65,4 +65,4 @@ Geprüft wird auf einem echten Android-Handy.
 ## Name und Symbol
 
 - Die App heißt „Toom Training“. So steht es auch unter dem Symbol.
-- Das Symbol ist ein schlichtes „T“ in #7fd6d4 auf #16191e.
+- Das Symbol ist ein schlichtes „T“ in #7fd6d4 auf #16191e, darunter eine kleine Langhantel mit Gewichten in #eef4f7.

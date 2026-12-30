@@ -34,8 +34,8 @@
 3. **Zurück-Taste:** Browser-Verlauf so führen, dass höchstens ein Eintrag über Heute liegt.
    - Prüfung: Tests für die Entscheidungslogik; im Browser Pläne → Fortschritt → Zurück ergibt Heute, nochmals Zurück verlässt die App; Neuladen behält den Bereich.
    - Commit: `Zurück-Taste führt zu Heute`
-4. **Name, Symbol, Manifest:** „T“ als SVG und PNG (192, 512, maskierbar), eigenes Fenster (`standalone`), Pfade unter `/toom-training/`.
-   - Prüfung: Chromium meldet die App als installierbar; das „T“ bleibt im maskierten Symbol vollständig.
+4. **Name, Symbol, Manifest:** „T“ mit kleiner Langhantel als SVG und PNG (192, 512, maskierbar), eigenes Fenster (`standalone`), Pfade unter `/toom-training/`.
+   - Prüfung: Chromium meldet die App als installierbar; „T“ und Langhantel bleiben im maskierten Symbol vollständig.
    - Commit: `App-Name, Symbol und Manifest`
 5. **Offline und Updates:** Der Service Worker speichert alle Dateien samt Schrift. Eine neue Version wartet, bis die App ganz geschlossen war; kein `skipWaiting`, kein automatisches Neuladen.
    - Prüfung am gebauten Stand: offline starten; Version B bereitstellen, A läuft weiter, B kommt nach dem Schließen; abgebrochenes Update lässt A offline starten; Netzwerkliste zeigt nur eigene Dateien.

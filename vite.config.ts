@@ -9,6 +9,7 @@ function readCommitVersion(): string {
 }
 
 export default defineConfig({
+  base: "/toom-training/",
   plugins: [solid()],
   define: {
     __APP_VERSION__: JSON.stringify(readCommitVersion()),
