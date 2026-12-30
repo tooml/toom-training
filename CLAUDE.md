@@ -1,6 +1,6 @@
 # Toom Training
 
-Android-App, um Krafttraining zu planen, durchzuführen und auszuwerten. Sie ist nur für den privaten Gebrauch, läuft komplett offline und wird auf dem Handy bedient.
+Installierbare Web-App (PWA), um Krafttraining zu planen, durchzuführen und auszuwerten. Sie ist für den eigenen Gebrauch, läuft nach dem ersten Laden offline und wird auf einem Android-Handy bedient.
 
 ## Ablauf
 
@@ -12,8 +12,9 @@ Android-App, um Krafttraining zu planen, durchzuführen und auszuwerten. Sie ist
 
 ## Technik
 
-- TypeScript mit `strict`, SolidJS 2, Kobalte für Bedienelemente.
+- TypeScript mit `strict`, SolidJS 2. Kobalte für Bedienelemente, sobald eine Scheibe sie braucht.
 - Solid 2 unterscheidet sich von Solid 1. Im Zweifel die aktuelle Dokumentation lesen, nicht aus dem Gedächtnis arbeiten.
+- Veröffentlicht wird über GitHub Pages. Es gibt keinen eigenen Server.
 - Neue Abhängigkeiten nur mit kurzer Begründung und nach Zustimmung.
 - Texte in der App auf Deutsch, Namen im Code auf Englisch.
 
@@ -30,7 +31,7 @@ Diese beiden Prinzipien haben Vorrang vor kürzerem Code. Sie gelten für Funkti
 
 ### IOSP: Jede Funktion ist entweder Integration oder Operation
 
-- **Operation:** enthält nur Logik, also Berechnungen, Bedingungen, Schleifen, Zugriffe auf Bibliotheken, Browser oder Android. Sie ruft keine eigene Funktion aus diesem Projekt auf.
+- **Operation:** enthält nur Logik, also Berechnungen, Bedingungen, Schleifen, Zugriffe auf Bibliotheken oder den Browser. Sie ruft keine eigene Funktion aus diesem Projekt auf.
 - **Integration:** ruft nur eigene Funktionen auf und reicht Ergebnisse weiter. Sie enthält kein `if`, kein `? :`, kein `&&` oder `||`, keine Schleife, keine Rechnung und keinen direkten Aufruf von Bibliotheken.
 - Mischformen sind nicht erlaubt. Braucht eine Operation das Ergebnis einer anderen Funktion, holt es die Integration und übergibt es als Parameter.
 - Erlaubt in Integrationen: `await`, Objekte aus fertigen Werten bilden und `liste.map(eigeneFunktion)` ohne Logik im Aufruf.
@@ -82,6 +83,8 @@ function roundToPlate(kg: number): number {
 
 ## Daten und Sicherheit
 
-- Keine persönlichen Daten, echten Trainingsdaten oder Namen privat genutzter Dienste in Code, Doku, Tests oder Commits. Beispieldaten sind erfunden.
-- Signaturschlüssel und Passwörter nie ins Repo, auch nicht vorübergehend. Sie stehen in `.gitignore`.
-- Keine Nutzungsauswertung und keine Verbindung ins Internet. Schriften und Bilder liegen in der App.
+- **Das Repo ist öffentlich.** Jeder Commit ist für alle lesbar, auch wenn die Datei später gelöscht wird.
+- Keine persönlichen Daten, Trainingspläne, Trainingsdaten, Exporte oder Namen privat genutzter Dienste in Code, Doku, Tests oder Commits. Beispieldaten sind erfunden.
+- Keine Passwörter, Schlüssel oder Zugangsdaten im Repo.
+- Trainingsdaten bleiben auf dem Gerät. Die App sendet nichts und lädt nur ihre eigenen Dateien. Schriften und Bilder liegen in der App.
+- Vor jedem Commit prüfen, ob etwas davon in den Änderungen steckt.

@@ -1,13 +1,13 @@
 # Installierbare Offline-App
 
-Scheibe 1 liefert eine leere Android-App, die per USB-Kabel aufs Handy kommt und immer ohne Internet startet.
+Scheibe 1 liefert eine leere Web-App, die sich am Handy installieren lässt und danach ohne Internet startet.
 
 ## Was
 
-- Die App ist eine Android-App (APK). Sie wird vom PC per USB-Kabel installiert und aktualisiert.
-- Sie hat keine Webadresse und steht in keinem App-Store.
-- Sie öffnet sich mit eigenem Symbol und Namen im eigenen Fenster.
-- Sie braucht nie Internet, auch nicht beim ersten Start.
+- Die App wird über GitHub Pages veröffentlicht und lässt sich von dort auf dem Startbildschirm installieren.
+- Sie öffnet sich mit eigenem Symbol und Namen im eigenen Fenster, ohne Adressleiste.
+- Nach dem ersten vollständigen Laden startet sie auch ohne Internet.
+- Neue Versionen kommen von selbst, ohne Neuinstallation.
 - Sie zeigt vier leere Bereiche: Heute, Pläne, Fortschritt, Mehr.
 
 ## Warum
@@ -19,10 +19,9 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 - Keine Trainingsfunktionen, keine Beispieldaten und keine Einstellungen.
 - Noch keine Speicherung, kein Ordnerzugriff, kein Import oder Export. Der Ordnerzugriff wird in einer eigenen Scheibe früh getestet.
 - Dass Daten ein Update überstehen, prüft die erste Scheibe, die etwas speichert.
-- Kein Konto, keine Auswertung der Nutzung und keine Verbindung ins Internet.
-- Kein Hosting, kein App-Store und keine automatischen Updates.
-- Ziel ist nur Android. Eine Version für den PC gehört nicht dazu.
-- Jede Version wird mit demselben Schlüssel signiert. Der Schlüssel und sein Passwort kommen nie ins Repo und werden an einem zweiten Ort gesichert.
+- App und Code sind öffentlich sichtbar. Persönliche Daten, Trainingspläne und Exporte kommen deshalb nie ins Repo und nie auf die Webseite.
+- Kein Konto, keine Auswertung der Nutzung und keine Verbindung zu fremden Servern. Die App lädt nur ihre eigenen Dateien.
+- Ziel ist Android mit Chrome. Am PC muss die App nur benutzbar sein.
 - Nur dunkle Darstellung, nur Deutsch.
 
 ## Layout
@@ -40,24 +39,28 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 
 | Fall | Verhalten |
 | --- | --- |
-| Erster Start ohne Internet | Die App startet ganz normal. |
-| Neue Version wird installiert | Sie ersetzt die alte, ohne dass die App vorher gelöscht wird. |
-| Installation bricht ab | Die bisherige Version bleibt und startet weiter. |
-| Neue Version ist mit einem anderen Schlüssel signiert | Android lehnt sie ab. Dann hilft nur Löschen und neu Installieren, dabei gehen Daten in der App verloren. |
+| Allererster Aufruf ohne Internet | Geht nicht. Einmal online öffnen ist Voraussetzung. |
+| Internet fällt während der Nutzung aus | Die App läuft ohne Fehlermeldung weiter. |
+| Neue Version ist verfügbar | Sie lädt im Hintergrund und gilt ab einem späteren Start. Die laufende App lädt nie von selbst neu. |
+| Update bricht ab | Die bisherige Version startet weiter, auch offline. |
+| App wird nur im Browser geöffnet | Sie funktioniert genauso, auch ohne Installation. |
+| Websitedaten in Chrome gelöscht | Die App muss einmal online geöffnet werden und startet danach wieder offline. |
 | Zurück-Taste am Handy | Aus einem anderen Bereich führt sie zu Heute, von Heute aus verlässt sie die App. |
 
 ## Fertig, wenn …
 
 Geprüft wird auf einem echten Android-Handy.
 
-- [ ] Die App lässt sich per USB-Kabel installieren und erscheint mit Symbol und Name auf dem Handy.
-- [ ] Im Flugmodus startet sie direkt nach der ersten Installation.
+- [ ] Die App lässt sich installieren und erscheint mit Symbol und Name auf dem Startbildschirm.
+- [ ] Sie öffnet sich ohne Adressleiste.
+- [ ] Im Flugmodus startet sie, nachdem sie ganz geschlossen war.
 - [ ] Im Flugmodus startet sie auch nach einem Neustart des Handys.
 - [ ] Alle vier Bereiche lassen sich im Flugmodus öffnen und sehen aus wie unter Layout beschrieben.
-- [ ] Eine neue Version lässt sich über die alte installieren, ohne die App zu löschen. Mehr zeigt danach die neue Versionsnummer.
-- [ ] Die App stellt keine Verbindung ins Internet her.
-- [ ] Der Signaturschlüssel ist an einem zweiten Ort gesichert und nicht im Repo.
+- [ ] Nach einer neuen Veröffentlichung zeigt Mehr bei einem späteren Start die neue Version, ohne Neuinstallation.
+- [ ] Die App ruft keine fremden Server auf.
+- [ ] Im Repo stehen keine persönlichen Daten.
 
-## Name
+## Name und Symbol
 
 - Die App heißt „Toom Training“. So steht es auch unter dem Symbol.
+- Das Symbol ist ein schlichtes „T“ in #7fd6d4 auf #16191e.
