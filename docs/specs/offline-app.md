@@ -20,6 +20,7 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 - Noch keine Speicherung, kein Ordnerzugriff, kein Import oder Export. Der Ordnerzugriff wird in einer eigenen Scheibe früh getestet.
 - Dass Daten ein Update überstehen, prüft die erste Scheibe, die etwas speichert.
 - App und Code sind öffentlich sichtbar. Persönliche Daten, Trainingspläne und Exporte kommen deshalb nie ins Repo und nie auf die Webseite.
+- Die Seite bittet Suchmaschinen mit `noindex`, sie nicht aufzunehmen.
 - Kein Konto, keine Auswertung der Nutzung und keine Verbindung zu fremden Servern. Die App lädt nur ihre eigenen Dateien.
 - Ziel ist Android mit Chrome. Am PC muss die App nur benutzbar sein.
 - Nur dunkle Darstellung, nur Deutsch.
@@ -27,10 +28,10 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 ## Layout
 
 - Hochformat, gestaltet für etwa 390 × 844 Pixel. Auf schmaleren und breiteren Bildschirmen wird nichts abgeschnitten.
-- Oben steht der Name des Bereichs als große Überschrift, darunter ein kurzer Satz, dass hier noch nichts ist.
+- Oben steht der Name des Bereichs als große Überschrift, darunter in allen vier Bereichen der Satz „Hier ist noch nichts.“
 - Unten liegt eine feste Leiste mit Heute, Pläne, Fortschritt und Mehr. Der aktive Bereich ist markiert.
 - Beim Start ist Heute offen.
-- Unter Mehr steht zusätzlich die Version der App, damit sich Updates prüfen lassen.
+- Unter Mehr steht zusätzlich die Version der App, damit sich Updates prüfen lassen. Sie besteht aus Datum und Kurz-Hash des Commits, z. B. „2026-12-31 · a1b2c3d“.
 - Schrift: Bricolage Grotesque, in der App enthalten. Überschrift 44 px, sehr fett und schmal.
 - Farben: Hintergrund #16191e, Leiste #252930, Überschrift #eef4f7, Text #d1d7e0, Nebentext #aaaeb6, Akzent #7fd6d4.
 - Leiste: 68 px hoch, nur Text. Der aktive Bereich ist fett und hat darüber einen kurzen Strich in der Akzentfarbe.
@@ -45,7 +46,8 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 | Update bricht ab | Die bisherige Version startet weiter, auch offline. |
 | App wird nur im Browser geöffnet | Sie funktioniert genauso, auch ohne Installation. |
 | Websitedaten in Chrome gelöscht | Die App muss einmal online geöffnet werden und startet danach wieder offline. |
-| Zurück-Taste am Handy | Aus einem anderen Bereich führt sie zu Heute, von Heute aus verlässt sie die App. |
+| Zurück-Taste am Handy | Aus einem anderen Bereich führt sie immer direkt zu Heute, auch nach mehreren Wechseln. Von Heute aus verlässt sie die App. |
+| Seite wird im Browser neu geladen | Der offene Bereich bleibt offen. Ein neuer Start öffnet Heute. |
 
 ## Fertig, wenn …
 
