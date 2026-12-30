@@ -1,7 +1,12 @@
+import "./app.css";
+import { createNavigation, NavigationContext } from "./navigation";
+import { Screen } from "./Screen";
+
 export function App() {
+  const navigation = createNavigation("today");
   return (
-    <main>
-      <h1>Toom Training</h1>
-    </main>
+    <NavigationContext value={navigation}>
+      <Screen />
+    </NavigationContext>
   );
 }
