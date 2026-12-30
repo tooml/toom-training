@@ -1,5 +1,6 @@
 import { Show } from "solid-js";
 import { AreaHeader } from "./AreaHeader";
+import { openArea } from "./areaHistory";
 import { areas, findArea, showsVersion } from "./areas";
 import { useNavigation } from "./navigation";
 import { NavigationBar } from "./NavigationBar";
@@ -17,7 +18,7 @@ export function Screen() {
           <VersionLine version={appVersion} />
         </Show>
       </main>
-      <NavigationBar areas={areas} activeId={area().id} onSelect={navigation.open} />
+      <NavigationBar areas={areas} activeId={area().id} onSelect={(id) => openArea(navigation, id)} />
     </div>
   );
 }

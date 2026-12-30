@@ -3,7 +3,7 @@ import type { AreaId } from "./areas";
 
 export type Navigation = {
   readonly state: { readonly areaId: AreaId };
-  readonly open: (id: AreaId) => void;
+  readonly show: (id: AreaId) => void;
 };
 
 export const NavigationContext = createContext<Navigation>();
@@ -12,7 +12,7 @@ export function createNavigation(initial: AreaId): Navigation {
   const [state, setState] = createStore<{ areaId: AreaId }>({ areaId: initial });
   return {
     state,
-    open: (id) =>
+    show: (id) =>
       setState((draft) => {
         draft.areaId = id;
       }),
