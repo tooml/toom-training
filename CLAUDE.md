@@ -27,7 +27,7 @@ Installierbare Web-App (PWA), um Krafttraining zu planen, durchzuführen und aus
 
 ## IOSP und PoMO (verbindlich)
 
-Diese beiden Prinzipien haben Vorrang vor kürzerem Code. Sie gelten für Funktionen, Komponenten und Module.
+Diese beiden Prinzipien haben Vorrang vor kürzerem Code. Sie gelten für Funktionen, Komponenten und Module der App.
 
 ### IOSP: Jede Funktion ist entweder Integration oder Operation
 
@@ -87,4 +87,12 @@ function roundToPlate(kg: number): number {
 - Keine persönlichen Daten, Trainingspläne, Trainingsdaten, Exporte oder Namen privat genutzter Dienste in Code, Doku, Tests oder Commits. Beispieldaten sind erfunden.
 - Keine Passwörter, Schlüssel oder Zugangsdaten im Repo.
 - Trainingsdaten bleiben auf dem Gerät. Die App sendet nichts und lädt nur ihre eigenen Dateien. Schriften und Bilder liegen in der App.
-- Vor jedem Commit prüfen, ob etwas davon in den Änderungen steckt.
+
+### Datenschutz-Prüfung (immer zum Schluss)
+
+Vor jedem Commit selbstständig ausführen, ohne dass jemand daran erinnert:
+
+1. Alle Änderungen lesen, auch neue Dateien (`git status`, `git diff HEAD`).
+2. Nach echten Namen, E-Mail-Adressen, Orten, Gesundheitsangaben, Trainingswerten, Trainingsplänen, Exporten, Fotos, Passwörtern und Schlüsseln suchen. Erlaubt sind der GitHub-Name `tooml`, der App-Name und die noreply-Adresse.
+3. Prüfen, ob `git config user.email` auf `@users.noreply.github.com` endet.
+4. Das Ergebnis in einer Zeile nennen: „Datenschutz: nichts gefunden“ oder den Fund mit Datei und Zeile. Bei einem Fund oder im Zweifel nicht committen, sondern fragen.
