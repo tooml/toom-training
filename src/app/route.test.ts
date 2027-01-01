@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { areas } from "./areas";
-import { areaRoute, routeFromState, routeWithoutPage, routeWithPage } from "./route";
+import { areaRoute, openPlanId, openTemplateId, routeFromState, routeWithoutPage, routeWithPage } from "./route";
 
 const page = { kind: "template", templateId: "a" } as const;
 const today = { areaId: "today", pages: [] };
@@ -8,6 +8,18 @@ const today = { areaId: "today", pages: [] };
 test("Ein gespeicherter Ort wird übernommen", () => {
   const route = { areaId: "plans", pages: [page] };
   expect(routeFromState(areas, route)).toEqual(route);
+});
+
+test("Plan und Startwerte liegen übereinander und kennen ihren Plan", () => {
+  const pages = [
+    { kind: "plan", planId: "p" },
+    { kind: "startValues", planId: "p" },
+  ];
+  const route = routeFromState(areas, { areaId: "plans", pages });
+  expect(route.pages).toEqual(pages);
+  expect([openPlanId(route), openTemplateId(route)]).toEqual(["p", ""]);
+  const start = routeWithPage(areaRoute("plans"), { kind: "startPlan", templateId: "a" });
+  expect([openPlanId(start), openTemplateId(start)]).toEqual(["", "a"]);
 });
 
 test("Ein Eintrag aus einer früheren Version hat keine Unterseiten", () => {
@@ -18,7 +30,7 @@ test("Ohne gültigen Bereich gilt Heute, ohne gültige Unterseite der Bereich", 
   for (const state of [null, undefined, "plans", {}, { areaId: "unknown", pages: [page] }]) {
     expect(routeFromState(areas, state)).toEqual(today);
   }
-  for (const pages of [[null], [{ kind: "unknown" }], [{ kind: "template" }], "x"]) {
+  for (const pages of [[null], [{ kind: "unknown" }], [{ kind: "template" }], [{ kind: "plan", templateId: "a" }], "x"]) {
     expect(routeFromState(areas, { areaId: "plans", pages })).toEqual(areaRoute("plans"));
   }
 });

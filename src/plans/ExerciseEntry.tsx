@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js";
-import type { EntryView } from "./templateView";
+import type { EntryView } from "./entryView";
 
 type ExerciseEntryProps = { readonly view: EntryView };
 

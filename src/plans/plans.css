@@ -77,9 +77,20 @@
 
 .template-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding-right: 16px;
+  border: 2px dashed #4a5260;
+  border-radius: 16px;
+}
+
+.template-open,
+.plan-card {
+  display: grid;
   gap: 4px;
   padding: 16px;
-  border: 2px dashed #4a5260;
+  border: 0;
   border-radius: 16px;
   background: none;
   color: var(--color-text);
@@ -87,6 +98,54 @@
   text-align: left;
   overflow-wrap: anywhere;
   cursor: pointer;
+}
+
+.template-open {
+  padding-right: 0;
+}
+
+.plan-card {
+  padding: 12px 16px;
+  background: var(--color-bar);
+}
+
+.plan-card[data-running] {
+  padding: 20px 16px;
+  background: linear-gradient(#214957, #252930);
+}
+
+.plan-card[data-running] .template-name {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.plan-card[data-running] .plans-muted {
+  color: var(--color-text);
+}
+
+.plan-card-head,
+.plan-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.plan-status {
+  justify-content: start;
+}
+
+.plan-badge {
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: 14px;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.plan-card[data-running] .plan-badge {
+  color: var(--color-accent);
 }
 
 .template-name {
@@ -106,6 +165,124 @@
   height: 6px;
   border-radius: 3px;
   background: #4a5260;
+}
+
+.plan-card .week-bar {
+  flex-grow: 1;
+}
+
+.week-bar[data-current] {
+  background: var(--color-accent);
+}
+
+.week-row {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.week-row-title {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.workout-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.workout-field,
+.weekday {
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--color-bar);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.workout-field[data-next] {
+  border-color: var(--color-accent);
+  color: var(--color-heading);
+  font-weight: 700;
+}
+
+.workout-field[aria-expanded="true"],
+.weekday[aria-pressed="true"] {
+  background: #214957;
+  color: var(--color-heading);
+}
+
+.weekday-picker {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weekday {
+  padding: 8px 0;
+}
+
+.weekday[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  font-weight: 700;
+}
+
+.value-field {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.value-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid var(--color-muted);
+  border-radius: 10px;
+  background: var(--color-bar);
+  color: var(--color-heading);
+  font: inherit;
+}
+
+.value-input[aria-invalid="true"] {
+  border: 2px solid #f0a08c;
+}
+
+.field-problem {
+  color: #f0a08c;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  gap: 8px;
+}
+
+.stepper .value-input {
+  text-align: center;
+}
+
+.change-preview {
+  margin-top: 12px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .goal-list,
@@ -193,7 +370,11 @@
   display: grid;
 }
 
-.template-card:focus-visible,
+.template-open:focus-visible,
+.plan-card:focus-visible,
+.workout-field:focus-visible,
+.weekday:focus-visible,
+.value-input:focus-visible,
 .week-arrow:focus-visible,
 .exercise-entry summary:focus-visible {
   outline: 2px solid var(--color-accent);

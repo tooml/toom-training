@@ -24,6 +24,10 @@ export function AreaPage() {
         <PlansArea
           onImport={() => openPage(navigation, { kind: "importTemplate" })}
           onOpenTemplate={(templateId) => openPage(navigation, { kind: "template", templateId })}
+          onStartTemplate={(templateId) =>
+            openPage(navigation, { kind: "startPlan", templateId })
+          }
+          onOpenPlan={(planId) => openPage(navigation, { kind: "plan", planId })}
         />
       </Show>
       <Show when={showsBackup(area().id)}>

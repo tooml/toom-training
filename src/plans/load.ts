@@ -9,11 +9,7 @@ type OpenLoad =
   /** Dieser Startwert muss noch gefunden werden. */
   | { readonly kind: "missing"; readonly startValue: string; readonly isAdded: boolean }
   /** Prozent von etwas, das noch nicht feststeht. Es bleibt bei der Vorgabe. */
-  | {
-      readonly kind: "relative";
-      readonly to: "topSet" | "firstSet" | "startValue";
-      readonly percent: number;
-    };
+  | { readonly kind: "relative" };
 
 /** Gewicht eines Satzes. Bei `added` ist es das Zusatzgewicht, 0 heißt ohne. */
 export type Load = OpenLoad | { readonly kind: "weight" | "added"; readonly kg: number };
@@ -36,11 +32,10 @@ export function findRawLoad(
 ): RawLoad {
   if (!weight) return { kind: "free" };
   if (weight.type === "topSet" || weight.type === "firstSet") {
-    const { type: to, percent } = weight;
-    const anchor = to === "topSet" ? anchors.topSetKg : anchors.firstSetKg;
+    const anchor = weight.type === "topSet" ? anchors.topSetKg : anchors.firstSetKg;
     return anchor === undefined
-      ? { kind: "relative", to, percent }
-      : { kind: "weight", kg: (anchor * percent) / 100, isFixed: false };
+      ? { kind: "relative" }
+      : { kind: "weight", kg: (anchor * weight.percent) / 100, isFixed: false };
   }
   const isAdded = weight.type === "bodyweight";
   const source = isAdded ? weight.added : weight;
@@ -50,7 +45,7 @@ export function findRawLoad(
   const value = startValues.get(source.startValue);
   if (value === undefined) {
     return source.type === "percent"
-      ? { kind: "relative", to: "startValue", percent: source.percent }
+      ? { kind: "relative" }
       : { kind: "missing", startValue: source.startValue, isAdded };
   }
   const kg = source.type === "percent" ? (value * source.percent) / 100 : value + source.add;

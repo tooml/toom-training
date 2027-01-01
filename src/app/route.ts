@@ -3,7 +3,10 @@ import type { Area, AreaId } from "./areas";
 /** Eine Unterseite, die über einem Bereich liegt. */
 export type Page =
   | { readonly kind: "importTemplate" }
-  | { readonly kind: "template"; readonly templateId: string };
+  | { readonly kind: "template"; readonly templateId: string }
+  | { readonly kind: "startPlan"; readonly templateId: string }
+  | { readonly kind: "plan"; readonly planId: string }
+  | { readonly kind: "startValues"; readonly planId: string };
 
 /** Wo man in der App ist: der Bereich und die darüber geöffneten Unterseiten, die oberste zuletzt. */
 export type Route = {
@@ -28,10 +31,16 @@ export function topPageKind(route: Route): Page["kind"] | "area" {
   return route.pages.at(-1)?.kind ?? "area";
 }
 
-/** Leer, wenn gerade kein Template offen ist. */
+/** Leer, wenn es auf der Seite um kein Template geht. */
 export function openTemplateId(route: Route): string {
   const page = route.pages.at(-1);
-  return page?.kind === "template" ? page.templateId : "";
+  return page && "templateId" in page ? page.templateId : "";
+}
+
+/** Leer, wenn es auf der Seite um keinen Plan geht. */
+export function openPlanId(route: Route): string {
+  const page = route.pages.at(-1);
+  return page && "planId" in page ? page.planId : "";
 }
 
 /** Ohne gültigen Eintrag, also bei einem neuen Start, gilt Heute. */
@@ -41,11 +50,19 @@ export function routeFromState(list: readonly Area[], state: unknown): Route {
   if (!area) return { areaId: "today", pages: [] };
   const pages: readonly unknown[] = Array.isArray(saved?.pages) ? saved.pages : [];
   const areKnown = pages.every((value) => {
-    const page = value as { kind?: unknown; templateId?: unknown } | null;
-    return (
-      page?.kind === "importTemplate" ||
-      (page?.kind === "template" && typeof page.templateId === "string")
-    );
+    const page = value as { kind?: unknown; templateId?: unknown; planId?: unknown } | null;
+    switch (page?.kind) {
+      case "importTemplate":
+        return true;
+      case "template":
+      case "startPlan":
+        return typeof page.templateId === "string";
+      case "plan":
+      case "startValues":
+        return typeof page.planId === "string";
+      default:
+        return false;
+    }
   });
   return { areaId: area.id, pages: areKnown ? (pages as readonly Page[]) : [] };
 }

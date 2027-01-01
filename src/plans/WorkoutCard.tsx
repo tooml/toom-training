@@ -1,6 +1,6 @@
 import { For } from "solid-js";
 import { ExerciseEntry } from "./ExerciseEntry";
-import type { WorkoutView } from "./templateView";
+import type { WorkoutView } from "./entryView";
 
 type WorkoutCardProps = { readonly view: WorkoutView };
 

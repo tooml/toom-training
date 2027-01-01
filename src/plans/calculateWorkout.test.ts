@@ -90,11 +90,11 @@ test("Wiederholungen: Startwert, Bereich, max, mindestens 1 und fehlend", () => 
 test("Prozent von etwas Unbekanntem bleibt bei der Vorgabe", () => {
   expect(calculate(0, 1, known)["bench-press"]!.sets.map((set) => set.load)).toEqual([
     { kind: "free" },
-    { kind: "relative", to: "topSet", percent: 90 },
+    { kind: "relative" },
   ]);
   const missing = calculate(1, 0, {})["squat"]!;
-  expect(missing.sets[0]!.load).toEqual({ kind: "relative", to: "startValue", percent: 100 });
-  expect(missing.warmup[0]!.load).toEqual({ kind: "relative", to: "firstSet", percent: 60 });
+  expect(missing.sets[0]!.load).toEqual({ kind: "relative" });
+  expect(missing.warmup[0]!.load).toEqual({ kind: "relative" });
 });
 
 test("Prozent vom Topsatz nimmt das gerundete Gewicht des letzten Topsatzes davor", () => {
@@ -113,7 +113,7 @@ test("Prozent vom Topsatz nimmt das gerundete Gewicht des letzten Topsatzes davo
     values: { v: 100 },
     types: ["top", "top", "backoff"],
   });
-  expect(loads[2]).toEqual({ kind: "relative", to: "topSet", percent: 90 });
+  expect(loads[2]).toEqual({ kind: "relative" });
 });
 
 test("Genau in der Mitte wird aufgerundet, auch wenn der Computer ungenau rechnet", () => {
