@@ -1,6 +1,7 @@
 import "./folderTest.css";
 import { Show } from "solid-js";
 import { ActionButton } from "./ActionButton";
+import { readTestFile, writeTestFile } from "./fileActions";
 import { allowFolder, chooseFolder, restoreFolder } from "./folderActions";
 import { FolderStatus } from "./FolderStatus";
 import { useFolderTest } from "./folderTestState";
@@ -23,6 +24,10 @@ export function FolderTest() {
       </Show>
       <Show when={view().needsPermission}>
         <ActionButton label="Zugriff erlauben" onPress={() => allowFolder(store)} />
+      </Show>
+      <Show when={view().canUseFile}>
+        <ActionButton label="Testdatei schreiben" onPress={() => writeTestFile(store)} />
+        <ActionButton label="Testdatei lesen" onPress={() => readTestFile(store)} />
       </Show>
       <Show when={view().chooseLabel}>
         <ActionButton label={view().chooseLabel} onPress={() => chooseFolder(store)} />

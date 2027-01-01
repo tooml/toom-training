@@ -14,7 +14,7 @@ const folder = { name: "Testordner" } as FileSystemDirectoryHandle;
 
 test("Ohne Unterstützung gibt es keine Knöpfe", () => {
   const view = folderView({ ...empty, isSupported: false });
-  expect(view).toMatchObject({ isUnsupported: true, needsPermission: false, chooseLabel: "" });
+  expect(view).toMatchObject({ isUnsupported: true, needsPermission: false, canUseFile: false, chooseLabel: "" });
 });
 
 test("Vor der Suche nach dem gemerkten Ordner erscheint noch kein Knopf", () => {
@@ -32,12 +32,14 @@ test("Mit erlaubtem Ordner stehen Name und Wechsel bereit", () => {
     folderName: "Testordner",
     permissionText: "Zugriff ist erlaubt",
     needsPermission: false,
+    canUseFile: true,
     chooseLabel: "Anderen Ordner wählen",
   });
 });
 
 test("Ohne gültige Erlaubnis lässt sie sich erneut erfragen", () => {
   for (const permission of ["prompt", "denied"] as const) {
-    expect(folderView({ ...empty, folder, permission }).needsPermission).toBe(true);
+    const view = folderView({ ...empty, folder, permission });
+    expect(view).toMatchObject({ needsPermission: true, canUseFile: false });
   }
 });

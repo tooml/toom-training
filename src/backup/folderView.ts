@@ -6,6 +6,7 @@ export type FolderView = {
   readonly folderName: string;
   readonly permissionText: string;
   readonly needsPermission: boolean;
+  readonly canUseFile: boolean;
   readonly chooseLabel: string;
 };
 
@@ -23,6 +24,7 @@ export function folderView(state: FolderTestState): FolderView {
     folderName: hasFolder ? (state.folder?.name ?? "") : "",
     permissionText: permissionTexts[state.permission],
     needsPermission: hasFolder && state.permission !== "granted",
+    canUseFile: hasFolder && state.permission === "granted",
     chooseLabel: !isReady ? "" : hasFolder ? "Anderen Ordner wählen" : "Ordner wählen",
   };
 }

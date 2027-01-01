@@ -28,6 +28,13 @@ test("Ohne Ausnahme wird auch ein Abbruch gemeldet", async () => {
   expect(notice.kind).toBe("error");
 });
 
+test("Ein bekannter Fehler bekommt seinen eigenen Text", async () => {
+  const action = () => Promise.reject(new DOMException("Fehlt", "NotFoundError"));
+  const knownErrors = { NotFoundError: "Keine Testdatei gefunden." };
+  const notice = await attempt(action, { failureText: "Hat nicht geklappt.", knownErrors });
+  expect(notice.text).toBe("Keine Testdatei gefunden.");
+});
+
 test("Nur eine erteilte Erlaubnis ist ein Erfolg", () => {
   expect(permissionNotice("granted").kind).toBe("success");
   expect(permissionNotice("prompt").kind).toBe("error");
