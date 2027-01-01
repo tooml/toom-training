@@ -1,8 +1,11 @@
 import "./plans.css";
+import "./editor/editor.css";
 import { createSignal, For, Show } from "solid-js";
 import type { Template } from "../shared";
 import { ActionButton, AreaHeader } from "../shared";
 import { DeleteTemplate } from "./DeleteTemplate";
+import { startCopy, startEditing } from "./editor/draftActions";
+import { DraftAction } from "./editor/DraftAction";
 import { usePlans } from "./plansStore";
 import { collectNames, findTemplate, weekView } from "./templateView";
 import { WeekSwitcher } from "./WeekSwitcher";
@@ -10,6 +13,8 @@ import { WorkoutCard } from "./WorkoutCard";
 
 type TemplatePageProps = {
   readonly templateId: string;
+  readonly onOpenEditor: () => void;
+  readonly onOpenEntry: () => void;
   readonly onClose: () => void;
 };
 
@@ -30,6 +35,26 @@ export function TemplatePage(props: TemplatePageProps) {
         {(template) => (
           <>
             <TemplateWeeks template={template()} />
+            <div class="button-row">
+              <DraftAction
+                label="Bearbeiten"
+                onStart={() => {
+                  startEditing(plans, props.templateId);
+                  props.onOpenEditor();
+                }}
+                onOpenEditor={props.onOpenEditor}
+                onOpenEntry={props.onOpenEntry}
+              />
+              <DraftAction
+                label="Kopieren"
+                onStart={() => {
+                  startCopy(plans, props.templateId);
+                  props.onOpenEditor();
+                }}
+                onOpenEditor={props.onOpenEditor}
+                onOpenEntry={props.onOpenEntry}
+              />
+            </div>
             <DeleteTemplate templateId={props.templateId} onDeleted={props.onClose} />
           </>
         )}

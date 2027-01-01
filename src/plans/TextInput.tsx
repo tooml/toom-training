@@ -2,7 +2,7 @@ import { inputAttributes } from "./inputAttributes";
 
 type TextInputProps = {
   readonly id: string;
-  readonly kind: "number" | "date";
+  readonly kind: "number" | "date" | "text";
   readonly value: string;
   /** Leer, wenn nichts zu beanstanden ist. */
   readonly problem: string;

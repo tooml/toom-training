@@ -1,5 +1,8 @@
 import "./plans.css";
+import "./editor/editor.css";
 import { For, Show } from "solid-js";
+import { ContinueDraft } from "./editor/ContinueDraft";
+import { DraftAction } from "./editor/DraftAction";
 import { FilePicker } from "./FilePicker";
 import { chooseFile } from "./importActions";
 import { hasNoTemplates } from "./library";
@@ -12,6 +15,9 @@ import { listTemplateCards } from "./templateCardView";
 
 type PlansAreaProps = {
   readonly onImport: () => void;
+  readonly onNew: () => void;
+  readonly onOpenEditor: () => void;
+  readonly onOpenEntry: () => void;
   readonly onOpenTemplate: (templateId: string) => void;
   readonly onStartTemplate: (templateId: string) => void;
   readonly onOpenPlan: (planId: string) => void;
@@ -37,7 +43,7 @@ export function PlansArea(props: PlansAreaProps) {
         when={hasNoTemplates(plans.library.content())}
         fallback={<h2 class="plans-heading">Templates</h2>}
       >
-        <p>Noch kein Template. Importiere eine Datei.</p>
+        <p>Noch kein Template. Lege eins an oder importiere eine Datei.</p>
       </Show>
       <For each={listTemplateCards(plans.library.content())}>
         {(card) => (
@@ -48,10 +54,20 @@ export function PlansArea(props: PlansAreaProps) {
           />
         )}
       </For>
-      <FilePicker
-        label="Importieren"
-        onChoose={(file) => chooseFile(plans, file).then(props.onImport)}
-      />
+      <ContinueDraft onOpenEditor={props.onOpenEditor} onOpenEntry={props.onOpenEntry} />
+      <div class="button-row">
+        <DraftAction
+          label="+ Neu"
+          onStart={props.onNew}
+          onOpenEditor={props.onOpenEditor}
+          onOpenEntry={props.onOpenEntry}
+        />
+        <FilePicker
+          kind="normal"
+          label="Importieren"
+          onChoose={(file) => chooseFile(plans, file).then(props.onImport)}
+        />
+      </div>
     </section>
   );
 }

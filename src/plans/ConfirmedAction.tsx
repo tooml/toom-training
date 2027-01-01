@@ -6,6 +6,7 @@ type ConfirmedActionProps = {
   readonly question: string;
   readonly detail: string;
   readonly confirmLabel: string;
+  readonly isDisabled?: boolean;
   /** Leer, solange nichts schiefging. */
   readonly problem: string;
   readonly onConfirm: () => void;
@@ -19,7 +20,12 @@ export function ConfirmedAction(props: ConfirmedActionProps) {
       <Show when={props.problem}>
         <p role="alert">{props.problem}</p>
       </Show>
-      <ActionButton kind="quiet" label={props.label} onPress={() => setAsking(true)} />
+      <ActionButton
+        kind="quiet"
+        label={props.label}
+        isDisabled={props.isDisabled}
+        onPress={() => setAsking(true)}
+      />
       <Show when={isAsking()}>
         <ConfirmDialog
           question={props.question}

@@ -1,5 +1,6 @@
 import { createContext, createStore, flush, snapshot, useContext } from "solid-js";
 import type { AppContent } from "../shared";
+import type { DraftStore } from "./editor/draftStore";
 import type { ImportState } from "./importState";
 
 /** Zugang zu den gespeicherten Templates und Übungen. */
@@ -12,6 +13,8 @@ export type Library = {
 
 export type Plans = {
   readonly library: Library;
+  /** Das Template, das gerade bearbeitet wird. */
+  readonly drafts: DraftStore;
   /** Für die Anzeige, reagiert auf Änderungen. */
   readonly state: ImportState;
   /** Der Stand in diesem Moment, als einfache Werte. */
@@ -23,10 +26,15 @@ type Draft = { -readonly [Key in keyof ImportState]: ImportState[Key] };
 
 export const PlansContext = createContext<Plans>();
 
-export function createPlansStore(initial: ImportState, library: Library): Plans {
+export function createPlansStore(
+  initial: ImportState,
+  library: Library,
+  drafts: DraftStore,
+): Plans {
   const [state, setState] = createStore<Draft>({ ...initial });
   return {
     library,
+    drafts,
     state,
     current: () => snapshot(state),
     update: (patch) => {

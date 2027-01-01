@@ -1,4 +1,8 @@
 export { createPlans } from "./createPlans";
+export { EditorPage } from "./editor/EditorPage";
+export { EntryPage } from "./editor/EntryPage";
+export { NewTemplatePage } from "./editor/NewTemplatePage";
+export { PickExercisePage } from "./editor/PickExercisePage";
 export { ImportPage } from "./ImportPage";
 export { PlanPage } from "./PlanPage";
 export { PlansArea } from "./PlansArea";

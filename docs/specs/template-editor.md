@@ -53,8 +53,8 @@ Farben, Schrift, Knöpfe und Querformat wie in `offline-app.md` und `training-pl
 
 **Übung im Template**
 
-- Oben der Name der Übung, darunter die Karte „Sätze“ mit einer Zeile je Satzgruppe und „+ Satzgruppe“. Eine neue Gruppe übernimmt die Werte der vorigen. Eine neue Übung beginnt mit einem normalen Satz ohne Wiederholungen und ohne Gewicht und 2 Minuten Pause.
-- Spalten bei Gewicht × Wiederholungen: Art (Normal, Topsatz, Danach), Sätze, Wiederholungen, Gewicht, Reserve (RIR). Bei den anderen Arten stehen dort nur die Angaben, die es für sie gibt.
+- Oben der Name der Übung, darunter die Karte „Sätze“ mit einem Block je Satzgruppe und „+ Satzgruppe“. Eine neue Gruppe übernimmt die Werte der vorigen. Eine neue Übung beginnt mit einem normalen Satz ohne Wiederholungen und ohne Gewicht und 2 Minuten Pause.
+- Angaben bei Gewicht × Wiederholungen: Art (Normal, Topsatz, Danach), Sätze, Wiederholungen, Gewicht, Reserve (RIR). Bei den anderen Arten stehen dort nur die Angaben, die es für sie gibt. Jede Satzgruppe ist ein Block mit beschrifteten Feldern, weil fünf Spalten im Hochformat zu schmal wären.
 - Wiederholungen: Zahl, Bereich oder „so viele wie möglich“.
 - Gewicht: ohne Vorgabe, feste kg oder Prozent vom 1RM. Für Prozent gibt es ein Feld „Bezug“, vorbelegt mit dem 1RM dieser Übung. Auch ein 1RM einer anderen Übung ist wählbar. Den Wert selbst fragt die App wie bisher beim Start.
 - Darunter die Pause in Schritten von 15 Sekunden.

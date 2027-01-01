@@ -1,12 +1,22 @@
 import { Match, Switch } from "solid-js";
-import { ImportPage, PlanPage, StartPlanPage, StartValuesPage, TemplatePage } from "../plans";
+import {
+  EditorPage,
+  EntryPage,
+  ImportPage,
+  NewTemplatePage,
+  PickExercisePage,
+  PlanPage,
+  StartPlanPage,
+  StartValuesPage,
+  TemplatePage,
+} from "../plans";
 import { matches } from "../shared";
 import { AreaPage } from "./AreaPage";
 import { areas } from "./areas";
 import { useNavigation } from "./navigation";
 import { NavigationBar } from "./NavigationBar";
-import { openPlanId, openTemplateId, topPageKind } from "./route";
-import { closePage, openArea, openPage } from "./routeHistory";
+import { openPlanId, openTemplateId, openWorkoutIndex, topPageKind } from "./route";
+import { closePage, openArea, openDraftEntry, openPage, replacePage } from "./routeHistory";
 
 export function Screen() {
   const navigation = useNavigation();
@@ -20,8 +30,35 @@ export function Screen() {
         <Match when={matches(pageKind(), "template")}>
           <TemplatePage
             templateId={openTemplateId(navigation.state)}
+            onOpenEditor={() => openPage(navigation, { kind: "editTemplate" })}
+            onOpenEntry={() => openDraftEntry(navigation)}
             onClose={() => closePage(navigation)}
           />
+        </Match>
+        <Match when={matches(pageKind(), "newTemplate")}>
+          <NewTemplatePage
+            onCreated={() => replacePage(navigation, { kind: "editTemplate" })}
+            onClose={() => closePage(navigation)}
+          />
+        </Match>
+        <Match when={matches(pageKind(), "editTemplate")}>
+          <EditorPage
+            onPickExercise={(workoutIndex) =>
+              openPage(navigation, { kind: "pickExercise", workoutIndex })
+            }
+            onOpenEntry={() => openPage(navigation, { kind: "editEntry" })}
+            onClose={() => closePage(navigation)}
+          />
+        </Match>
+        <Match when={matches(pageKind(), "pickExercise")}>
+          <PickExercisePage
+            workoutIndex={openWorkoutIndex(navigation.state)}
+            onPicked={() => replacePage(navigation, { kind: "editEntry" })}
+            onClose={() => closePage(navigation)}
+          />
+        </Match>
+        <Match when={matches(pageKind(), "editEntry")}>
+          <EntryPage onClose={() => closePage(navigation)} />
         </Match>
         <Match when={matches(pageKind(), "startPlan")}>
           <StartPlanPage

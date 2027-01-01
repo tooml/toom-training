@@ -1,7 +1,7 @@
 import type { AppContent, Exercise, ExerciseKind, Template } from "../shared";
 import type { Issue } from "./issue";
 
-const kindNames: Readonly<Record<ExerciseKind, string>> = {
+export const kindNames: Readonly<Record<ExerciseKind, string>> = {
   weightReps: "Gewicht × Wiederholungen",
   reps: "Nur Wiederholungen",
   distance: "Strecke",

@@ -8,12 +8,12 @@ type InputAttributes = {
 /** Zahlen sind ein Textfeld mit Zifferntastatur. Ein Zahlenfeld nähme je nach Handy kein Komma an. */
 export function inputAttributes(
   id: string,
-  kind: "number" | "date",
+  kind: "number" | "date" | "text",
   problem: string,
 ): InputAttributes {
   return {
     type: kind === "date" ? "date" : "text",
-    inputmode: kind === "date" ? undefined : "decimal",
+    inputmode: kind === "number" ? "decimal" : undefined,
     invalid: problem ? "true" : undefined,
     problemId: problem ? `${id}-problem` : undefined,
   };

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { areas } from "./areas";
-import { areaRoute, openPlanId, openTemplateId, routeFromState, routeWithoutPage, routeWithPage } from "./route";
+import { areaRoute, openPlanId, openTemplateId, openWorkoutIndex, routeFromState, routeWithoutPage, routeWithPage } from "./route";
 
 const page = { kind: "template", templateId: "a" } as const;
 const today = { areaId: "today", pages: [] };
@@ -39,4 +39,13 @@ test("Unterseiten kommen oben dazu und gehen von oben weg", () => {
   const plans = areaRoute("plans");
   expect(routeWithPage(plans, page)).toEqual({ areaId: "plans", pages: [page] });
   expect(routeWithoutPage(routeWithPage(plans, page))).toEqual(plans);
+});
+
+test("Die Seiten des Editors überstehen ein Neuladen", () => {
+  const pages = [{ kind: "editTemplate" }, { kind: "pickExercise", workoutIndex: 1 }];
+  const route = routeFromState(areas, { areaId: "plans", pages });
+  expect(route.pages).toEqual(pages);
+  expect([openWorkoutIndex(route), openWorkoutIndex(areaRoute("plans"))]).toEqual([1, 0]);
+  const broken = [{ kind: "pickExercise" }];
+  expect(routeFromState(areas, { areaId: "plans", pages: broken })).toEqual(areaRoute("plans"));
 });

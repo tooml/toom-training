@@ -31,7 +31,11 @@ export function ImportPage(props: ImportPageProps) {
         <Show
           when={preview()}
           fallback={
-            <FilePicker label="Andere Datei wählen" onChoose={(file) => chooseFile(plans, file)} />
+            <FilePicker
+              kind="main"
+              label="Andere Datei wählen"
+              onChoose={(file) => chooseFile(plans, file)}
+            />
           }
         >
           {(view) => (
