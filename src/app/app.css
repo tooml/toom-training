@@ -8,6 +8,9 @@
   --color-muted: #aaaeb6;
   --color-accent: #7fd6d4;
   --bar-height: 68px;
+  --content-width: 560px;
+  --area-padding: 32px;
+  --title-size: 44px;
 
   color-scheme: dark;
   background: var(--color-background);
@@ -37,15 +40,13 @@ p {
 
 .area {
   overflow-y: auto;
-  width: 100%;
-  max-width: 600px;
-  margin-inline: auto;
-  padding: 32px 20px;
+  /* Der Abstand zentriert den Inhalt, gescrollt wird über die ganze Breite. */
+  padding: var(--area-padding) max(20px, calc((100% - var(--content-width)) / 2));
 }
 
 .area-title {
   color: var(--color-heading);
-  font-size: 44px;
+  font-size: var(--title-size);
   font-weight: 800;
   font-stretch: 75%;
   line-height: 1.05;
@@ -63,7 +64,7 @@ p {
 
 .navigation-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 150px));
+  grid-template-columns: repeat(4, minmax(0, calc((var(--content-width) + 40px) / 4)));
   justify-content: center;
   background: var(--color-bar);
 }
@@ -88,7 +89,7 @@ p {
 .navigation-item[aria-current="page"]::before {
   content: "";
   position: absolute;
-  top: 12px;
+  top: calc((var(--bar-height) - 44px) / 2);
   left: 50%;
   width: 24px;
   height: 3px;
@@ -100,4 +101,14 @@ p {
 .navigation-item:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: -4px;
+}
+
+/* Handy im Querformat */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --bar-height: 48px;
+    --content-width: 760px;
+    --area-padding: 16px;
+    --title-size: 32px;
+  }
 }

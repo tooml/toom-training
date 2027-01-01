@@ -35,6 +35,7 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 - Schrift: Bricolage Grotesque, in der App enthalten. Überschrift 44 px, sehr fett und schmal.
 - Farben: Hintergrund #16191e, Leiste #252930, Überschrift #eef4f7, Text #d1d7e0, Nebentext #aaaeb6, Akzent #7fd6d4.
 - Leiste: 68 px hoch, nur Text. Der aktive Bereich ist fett und hat darüber einen kurzen Strich in der Akzentfarbe.
+- Handy im Querformat: Alles bleibt gut lesbar und bedienbar. Leiste (48 px), Überschrift (32 px) und Abstände sind kleiner, der Inhalt nutzt mehr Breite, und Knöpfe stehen zu zweit nebeneinander.
 
 ## Sonderfälle
 
