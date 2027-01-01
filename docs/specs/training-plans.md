@@ -153,14 +153,14 @@ Geprüft wird in der installierten App auf einem echten Android-Handy, mit dem e
 
 **Scheibe 6**
 
-- [ ] Aus einem Template entsteht ein Plan mit Startdatum, Trainingstagen und eigenen Werten.
-- [ ] Die Gewichte stimmen in mehreren Wochen mit von Hand gerechneten überein.
-- [ ] Ein geänderter Startwert ändert die offenen Trainings. Das Template bleibt gleich.
-- [ ] Ein leerer „später“-Wert verhindert den Start nicht und lässt sich nachtragen.
-- [ ] Ein beendeter Plan bleibt sichtbar, und ein neuer lässt sich starten.
-- [ ] Nach einem Neustart und nach dem Wiederherstellen von GitHub ist der Plan unverändert da.
+- [x] Aus einem Template entsteht ein Plan mit Startdatum, Trainingstagen und eigenen Werten.
+- [x] Die Gewichte stimmen in mehreren Wochen mit von Hand gerechneten überein.
+- [x] Ein geänderter Startwert ändert die offenen Trainings. Das Template bleibt gleich.
+- [x] Ein leerer „später“-Wert verhindert den Start nicht und lässt sich nachtragen.
+- [x] Ein beendeter Plan bleibt sichtbar, und ein neuer lässt sich starten.
+- [x] Nach einem Neustart und nach dem Wiederherstellen von GitHub ist der Plan unverändert da.
 
 **Beide**
 
-- [ ] Alle Seiten sind im Hoch- und Querformat gut lesbar und bedienbar.
-- [ ] Im öffentlichen Repo steht kein echter Trainingsplan und kein echter Wert.
+- [x] Alle Seiten sind im Hoch- und Querformat gut lesbar und bedienbar.
+- [x] Im öffentlichen Repo steht kein echter Trainingsplan und kein echter Wert.
