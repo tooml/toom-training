@@ -30,7 +30,9 @@ p {
 .screen {
   display: grid;
   grid-template-rows: minmax(0, 1fr) var(--bar-height);
-  height: 100dvh;
+  /* An den sichtbaren Bereich geheftet statt 100dvh: Am Handy war die Seite damit höher als der Bildschirm. */
+  position: fixed;
+  inset: 0;
 }
 
 .area {
