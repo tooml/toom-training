@@ -21,7 +21,7 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 - Dass Daten ein Update überstehen, prüft die erste Scheibe, die etwas speichert.
 - App und Code sind öffentlich sichtbar. Persönliche Daten, Trainingspläne und Exporte kommen deshalb nie ins Repo und nie auf die Webseite.
 - Die Seite bittet Suchmaschinen mit `noindex`, sie nicht aufzunehmen.
-- Kein Konto, keine Auswertung der Nutzung und keine Verbindung zu fremden Servern. Die App lädt nur ihre eigenen Dateien.
+- Kein Konto, keine Auswertung der Nutzung und keine Verbindung zu fremden Servern. Die App lädt nur ihre eigenen Dateien. Einzige Ausnahme ist ab Scheibe 4 die Sicherung im eigenen privaten GitHub-Repo, siehe `github-backup.md`.
 - Ziel ist Android mit Chrome. Am PC muss die App nur benutzbar sein.
 - Nur dunkle Darstellung, nur Deutsch.
 
@@ -30,7 +30,7 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 - Hochformat, gestaltet für etwa 390 × 844 Pixel. Auf schmaleren und breiteren Bildschirmen wird nichts abgeschnitten.
 - Oben steht der Name des Bereichs als große Überschrift, darunter in allen vier Bereichen der Satz „Hier ist noch nichts.“ Unter Mehr ersetzt ihn ab Scheibe 3 der Testeintrag, siehe `storage.md`.
 - Unten liegt eine feste Leiste mit Heute, Pläne, Fortschritt und Mehr. Der aktive Bereich ist markiert.
-- Beim Start ist Heute offen. Ab Scheibe 3 erscheint davor der Zugriffs-Bildschirm, wenn mit dem Ordner etwas zu tun ist, siehe `storage.md`.
+- Beim Start ist Heute offen. Ab Scheibe 3 erscheint davor der Zugriffs-Bildschirm, wenn mit dem Ordner etwas zu tun ist, siehe `storage.md`. Mit Scheibe 4 fällt er wieder weg.
 - Unter Mehr steht zusätzlich die Version der App, damit sich Updates prüfen lassen. Sie besteht aus Datum und Kurz-Hash des Commits, z. B. „2026-12-31 · a1b2c3d“.
 - Schrift: Bricolage Grotesque, in der App enthalten. Überschrift 44 px, sehr fett und schmal.
 - Farben: Hintergrund #16191e, Leiste #252930, Überschrift #eef4f7, Text #d1d7e0, Nebentext #aaaeb6, Akzent #7fd6d4.

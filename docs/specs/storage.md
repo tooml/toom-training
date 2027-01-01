@@ -2,6 +2,8 @@
 
 Scheibe 3: Die App speichert jede Änderung sofort in sich selbst und in einem Ordner auf dem Handy. Im Normalfall genügt dafür ein zusätzlicher Tipp pro Start, und nur wenn etwas geändert wird.
 
+> **Wird ersetzt:** Mit Scheibe 4 tritt GitHub an die Stelle des Ordners, siehe `github-backup.md`. Die offenen Prüfungen am Ordner entfallen, die für die Sicherung stehen dort neu.
+
 ## Was
 
 - Jede Änderung wird sofort in der App gespeichert und gleich danach in den Ordner geschrieben.

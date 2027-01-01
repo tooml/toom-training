@@ -2,6 +2,8 @@
 
 Scheibe 2 klärt auf einem echten Android-Handy, ob die App einen lokalen Ordner dauerhaft lesen und beschreiben kann.
 
+> **Abgeschlossen:** Der Zugriff muss nach jedem Start neu erlaubt werden. Das ist im Alltag zu umständlich, deshalb ersetzt ihn Scheibe 4 durch GitHub, siehe `github-backup.md`. Die offenen Punkte unten entfallen.
+
 ## Was
 
 - Unter Mehr lässt sich ein Ordner auf dem Handy auswählen.

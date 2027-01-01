@@ -86,7 +86,8 @@ function roundToPlate(kg: number): number {
 - **Das Repo ist öffentlich.** Jeder Commit ist für alle lesbar, auch wenn die Datei später gelöscht wird.
 - Keine persönlichen Daten, Trainingspläne, Trainingsdaten, Exporte oder Namen privat genutzter Dienste in Code, Doku, Tests oder Commits. Beispieldaten sind erfunden.
 - Keine Passwörter, Schlüssel oder Zugangsdaten im Repo.
-- Trainingsdaten bleiben auf dem Gerät. Die App sendet nichts und lädt nur ihre eigenen Dateien. Schriften und Bilder liegen in der App.
+- Trainingsdaten liegen nur auf dem Gerät und, wenn eingerichtet, als Sicherung im eigenen privaten GitHub-Repo. Die App verbindet sich dafür nur mit `api.github.com` und sendet sonst nichts. Schriften und Bilder liegen in der App.
+- Der GitHub-Token wird nur in der App eingetragen. Token und Name des privaten Repos kommen nie in Code, Doku, Tests oder Commits, der Token auch nie in Meldungen der App.
 
 ### Datenschutz-Prüfung (immer zum Schluss)
 
