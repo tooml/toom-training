@@ -23,18 +23,18 @@ export function ImportPage(props: ImportPageProps) {
       <AreaHeader title={outcome().title} />
       <p role="status">{outcome().message}</p>
       <IssueList issues={outcome().issues} />
-      <Show
-        when={preview()}
-        fallback={
-          <FilePicker label="Andere Datei wählen" onChoose={(file) => chooseFile(plans, file)} />
-        }
-      >
-        {(view) => (
-          <>
-            <ImportPreview view={view()} />
-            <Show when={plans.state.saveProblem}>
-              <p role="alert">Nicht gespeichert. {plans.state.saveProblem}</p>
-            </Show>
+      <Show when={preview()}>{(view) => <ImportPreview view={view()} />}</Show>
+      <Show when={plans.state.saveProblem}>
+        <p role="alert">Nicht gespeichert. {plans.state.saveProblem}</p>
+      </Show>
+      <div class="button-group page-buttons">
+        <Show
+          when={preview()}
+          fallback={
+            <FilePicker label="Andere Datei wählen" onChoose={(file) => chooseFile(plans, file)} />
+          }
+        >
+          {(view) => (
             <Show
               when={view().isReplacing}
               fallback={
@@ -53,10 +53,10 @@ export function ImportPage(props: ImportPageProps) {
                 onPress={() => askToReplace(plans)}
               />
             </Show>
-          </>
-        )}
-      </Show>
-      <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onClose()} />
+          )}
+        </Show>
+        <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onClose()} />
+      </div>
       <Show when={plans.state.isAsking}>
         <ConfirmDialog
           question="Template ersetzen?"

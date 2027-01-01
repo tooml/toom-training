@@ -66,3 +66,136 @@
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
+
+.page-buttons {
+  margin-top: 12px;
+}
+
+.page-buttons .file-picker {
+  margin-top: 0;
+}
+
+.template-card {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border: 2px dashed #4a5260;
+  border-radius: 16px;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.template-name {
+  color: var(--color-heading);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.week-bars {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.week-bar {
+  flex: 0 1 24px;
+  height: 6px;
+  border-radius: 3px;
+  background: #4a5260;
+}
+
+.goal-list,
+.set-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-switcher {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.week-arrow {
+  height: 48px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--color-bar);
+  color: var(--color-heading);
+  font: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.week-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.workout-title {
+  margin: 0 0 4px;
+  color: var(--color-heading);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.exercise-entry {
+  border-top: 1px solid #4a5260;
+}
+
+.exercise-entry summary {
+  display: grid;
+  min-height: 48px;
+  align-content: center;
+  padding: 10px 28px 10px 0;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.exercise-entry summary::-webkit-details-marker {
+  display: none;
+}
+
+.exercise-entry summary::after {
+  content: "+";
+  position: absolute;
+  top: 8px;
+  right: 4px;
+  color: var(--color-accent);
+  font-size: 20px;
+}
+
+.exercise-entry[open] summary::after {
+  content: "−";
+}
+
+.exercise-entry > :last-child {
+  padding-bottom: 12px;
+}
+
+.set-list {
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.set-list li {
+  display: grid;
+}
+
+.template-card:focus-visible,
+.week-arrow:focus-visible,
+.exercise-entry summary:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

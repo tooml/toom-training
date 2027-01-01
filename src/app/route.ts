@@ -28,6 +28,12 @@ export function topPageKind(route: Route): Page["kind"] | "area" {
   return route.pages.at(-1)?.kind ?? "area";
 }
 
+/** Leer, wenn gerade kein Template offen ist. */
+export function openTemplateId(route: Route): string {
+  const page = route.pages.at(-1);
+  return page?.kind === "template" ? page.templateId : "";
+}
+
 /** Ohne gültigen Eintrag, also bei einem neuen Start, gilt Heute. */
 export function routeFromState(list: readonly Area[], state: unknown): Route {
   const saved = state as { areaId?: unknown; pages?: unknown } | null | undefined;

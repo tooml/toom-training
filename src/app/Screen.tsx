@@ -1,11 +1,11 @@
-import { Show } from "solid-js";
-import { ImportPage } from "../plans";
+import { Match, Switch } from "solid-js";
+import { ImportPage, TemplatePage } from "../plans";
 import { matches } from "../shared";
 import { AreaPage } from "./AreaPage";
 import { areas } from "./areas";
 import { useNavigation } from "./navigation";
 import { NavigationBar } from "./NavigationBar";
-import { topPageKind } from "./route";
+import { openTemplateId, topPageKind } from "./route";
 import { closePage, openArea } from "./routeHistory";
 
 export function Screen() {
@@ -13,9 +13,17 @@ export function Screen() {
   const pageKind = () => topPageKind(navigation.state);
   return (
     <div class="screen">
-      <Show when={matches(pageKind(), "importTemplate")} fallback={<AreaPage />}>
-        <ImportPage onClose={() => closePage(navigation)} />
-      </Show>
+      <Switch fallback={<AreaPage />}>
+        <Match when={matches(pageKind(), "importTemplate")}>
+          <ImportPage onClose={() => closePage(navigation)} />
+        </Match>
+        <Match when={matches(pageKind(), "template")}>
+          <TemplatePage
+            templateId={openTemplateId(navigation.state)}
+            onClose={() => closePage(navigation)}
+          />
+        </Match>
+      </Switch>
       <NavigationBar
         areas={areas}
         activeId={navigation.state.areaId}
