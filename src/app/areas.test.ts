@@ -1,12 +1,5 @@
 import { expect, test } from "vitest";
-import {
-  areaIdFromState,
-  areas,
-  findArea,
-  isEmptyArea,
-  showsBackup,
-  showsVersion,
-} from "./areas";
+import { areas, findArea, isEmptyArea, showsBackup, showsVersion } from "./areas";
 
 test("Es gibt die vier Bereiche in der Reihenfolge der Leiste", () => {
   expect(areas.map((area) => area.title)).toEqual(["Heute", "Pläne", "Fortschritt", "Mehr"]);
@@ -31,14 +24,4 @@ test("Mehr zeigt die Sicherung, die anderen Bereiche sind leer", () => {
     "plans",
     "progress",
   ]);
-});
-
-test("Ein gespeicherter Bereich wird übernommen", () => {
-  expect(areaIdFromState(areas, { areaId: "progress" })).toBe("progress");
-});
-
-test("Ohne gültigen Eintrag gilt Heute", () => {
-  for (const state of [null, undefined, "plans", {}, { areaId: "unknown" }]) {
-    expect(areaIdFromState(areas, state)).toBe("today");
-  }
 });

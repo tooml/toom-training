@@ -1,11 +1,11 @@
 import { Show } from "solid-js";
 import { BackupBanner, BackupSection } from "../backup";
 import { AreaHeader } from "./AreaHeader";
-import { openArea } from "./areaHistory";
 import { areas, findArea, isEmptyArea, showsBackup, showsVersion } from "./areas";
 import { EmptyNote } from "./EmptyNote";
 import { useNavigation } from "./navigation";
 import { NavigationBar } from "./NavigationBar";
+import { openArea } from "./routeHistory";
 import { appVersion } from "./version";
 import { VersionLine } from "./VersionLine";
 

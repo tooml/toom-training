@@ -1,20 +1,26 @@
 import { createContext, createStore, useContext } from "solid-js";
-import type { AreaId } from "./areas";
+import type { Traveler } from "./browserHistory";
+import type { Route } from "./route";
 
 export type Navigation = {
-  readonly state: { readonly areaId: AreaId };
-  readonly show: (id: AreaId) => void;
+  readonly state: Route;
+  readonly show: (route: Route) => void;
+  readonly travel: Traveler;
 };
+
+type Draft = { -readonly [Key in keyof Route]: Route[Key] };
 
 export const NavigationContext = createContext<Navigation>();
 
-export function createNavigation(initial: AreaId): Navigation {
-  const [state, setState] = createStore<{ areaId: AreaId }>({ areaId: initial });
+export function createNavigation(initial: Route, travel: Traveler): Navigation {
+  const [state, setState] = createStore<Draft>({ ...initial });
   return {
     state,
-    show: (id) =>
+    travel,
+    show: (route) =>
       setState((draft) => {
-        draft.areaId = id;
+        draft.areaId = route.areaId;
+        draft.pages = route.pages;
       }),
   };
 }

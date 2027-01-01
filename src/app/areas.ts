@@ -31,9 +31,3 @@ export function showsBackup(id: AreaId): boolean {
 export function showsVersion(id: AreaId): boolean {
   return id === "more";
 }
-
-/** Ohne gültigen Eintrag, also bei einem neuen Start, gilt Heute. */
-export function areaIdFromState(list: readonly Area[], state: unknown): AreaId {
-  const saved = (state as { areaId?: unknown } | null | undefined)?.areaId;
-  return list.find((area) => area.id === saved)?.id ?? "today";
-}

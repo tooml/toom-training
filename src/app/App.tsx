@@ -1,14 +1,14 @@
 import "./app.css";
 import { BackupContext, BackupGate, createBackup } from "../backup";
-import { readAreaId, syncArea } from "./areaHistory";
-import { onHistoryChange } from "./browserHistory";
+import { createTraveler, onHistoryChange } from "./browserHistory";
 import { createNavigation, NavigationContext } from "./navigation";
+import { readRoute, syncRoute } from "./routeHistory";
 import { Screen } from "./Screen";
 
 export function App() {
-  const navigation = createNavigation(readAreaId());
+  const navigation = createNavigation(readRoute(), createTraveler());
   const backup = createBackup();
-  onHistoryChange(() => syncArea(navigation));
+  onHistoryChange(() => syncRoute(navigation));
   return (
     <NavigationContext value={navigation}>
       <BackupContext value={backup}>
