@@ -1,9 +1,9 @@
 import "./backup.css";
 import { Match, type ParentProps, Switch } from "solid-js";
+import { matches } from "../shared";
 import { openBackup } from "./backupActions";
 import { useBackup } from "./backupStore";
 import { visibleScreen } from "./backupView";
-import { matches } from "./matches";
 import { QuestionScreen } from "./QuestionScreen";
 import { StartFailure } from "./StartFailure";
 import { syncBeforeLeaving, syncWithGithub } from "./syncing";

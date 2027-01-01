@@ -39,8 +39,8 @@ test("Nach dem Löschen eines Templates bleiben die Übungen", () => {
 
 test("Eine andere Art bei einer bekannten Übung ist ein Widerspruch", () => {
   const [first, ...others] = example.exercises;
-  const changed = { ...example, exercises: [{ ...first!, kind: "hold" } as const, ...others] };
-  expect(findKindConflicts(filled, example)).toEqual([]);
+  const changed = [{ ...first!, kind: "hold" } as const, ...others];
+  expect(findKindConflicts(filled, example.exercises)).toEqual([]);
   expect(findKindConflicts(emptyContent, changed)).toEqual([]);
   expect(findKindConflicts(filled, changed)).toEqual([
     {

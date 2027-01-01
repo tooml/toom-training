@@ -23,6 +23,11 @@ export function routeWithoutPage(route: Route): Route {
   return { ...route, pages: route.pages.slice(0, -1) };
 }
 
+/** Ohne Unterseite ist der Bereich selbst zu sehen. */
+export function topPageKind(route: Route): Page["kind"] | "area" {
+  return route.pages.at(-1)?.kind ?? "area";
+}
+
 /** Ohne gültigen Eintrag, also bei einem neuen Start, gilt Heute. */
 export function routeFromState(list: readonly Area[], state: unknown): Route {
   const saved = state as { areaId?: unknown; pages?: unknown } | null | undefined;

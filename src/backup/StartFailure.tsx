@@ -1,4 +1,4 @@
-import { ActionButton } from "./ActionButton";
+import { ActionButton } from "../shared";
 import { openBackup } from "./backupActions";
 import { useBackup } from "./backupStore";
 import { NoticeLine } from "./NoticeLine";

@@ -21,7 +21,11 @@ export function findArea(list: readonly Area[], id: AreaId): Area {
 }
 
 export function isEmptyArea(id: AreaId): boolean {
-  return id !== "more";
+  return id === "today" || id === "progress";
+}
+
+export function showsPlans(id: AreaId): boolean {
+  return id === "plans";
 }
 
 export function showsBackup(id: AreaId): boolean {

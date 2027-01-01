@@ -1,5 +1,5 @@
 import { Show } from "solid-js";
-import { ActionButton } from "./ActionButton";
+import { ActionButton } from "../shared";
 import { reopenQuestion } from "./backupActions";
 import { useBackup } from "./backupStore";
 import { saveStatusText, sectionView } from "./backupView";

@@ -1,4 +1,4 @@
-import type { AppContent, ExerciseKind, Template } from "../shared";
+import type { AppContent, Exercise, ExerciseKind, Template } from "../shared";
 import type { Issue } from "./issue";
 
 const kindNames: Readonly<Record<ExerciseKind, string>> = {
@@ -10,8 +10,11 @@ const kindNames: Readonly<Record<ExerciseKind, string>> = {
 };
 
 /** Eine bekannte Übung behält ihre Art. Sonst passten frühere Trainings nicht mehr zu ihr. */
-export function findKindConflicts(content: AppContent, template: Template): readonly Issue[] {
-  return template.exercises.flatMap((exercise, index) => {
+export function findKindConflicts(
+  content: AppContent,
+  exercises: readonly Exercise[],
+): readonly Issue[] {
+  return exercises.flatMap((exercise, index) => {
     const known = content.exercises.find((entry) => entry.id === exercise.id);
     if (!known || known.kind === exercise.kind) return [];
     return [
@@ -23,6 +26,10 @@ export function findKindConflicts(content: AppContent, template: Template): read
       },
     ];
   });
+}
+
+export function hasNoTemplates(content: AppContent): boolean {
+  return content.templates.length === 0;
 }
 
 /** Ersetzt ein Template mit derselben ID. Bekannte Übungen bleiben, wie sie sind. */

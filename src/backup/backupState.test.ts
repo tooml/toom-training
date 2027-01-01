@@ -8,6 +8,7 @@ import {
   keptState,
   loadedState,
   recordOf,
+  settledState,
   syncFailure,
   takenState,
   uploadedState,
@@ -73,6 +74,18 @@ test("Eine Eingabe während des Hochladens bleibt ausstehend", () => {
     uploadedAt: later.savedAt,
     pendingSince: undefined,
   });
+});
+
+test("Was sich nicht speichern ließ, wird zurückgenommen", () => {
+  const before = { ...state, snapshot: older, pendingSince: "x" };
+  const failed = { ...state, pendingSince: "x", saveError: "Voll" };
+  expect(settledState(before, failed, newer)).toEqual({
+    snapshot: older,
+    pendingSince: "x",
+    saveError: "",
+  });
+  expect(settledState(before, { ...failed, saveError: "" }, newer)).toEqual({});
+  expect(settledState(before, { ...failed, snapshot: older }, newer)).toEqual({});
 });
 
 test("Nur ein anderes Repo setzt das Wissen über die Sicherung zurück", () => {

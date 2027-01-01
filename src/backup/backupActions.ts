@@ -1,21 +1,14 @@
-import type { AppContent } from "../shared";
-import {
-  changedState,
-  keptState,
-  loadedState,
-  saveFailure,
-  takenState,
-} from "./backupState";
+import { keptState, loadedState, saveFailure, takenState } from "./backupState";
 import type { Backup } from "./backupStore";
 import { recallConnection } from "./connectionMemory";
 import { protectFromEviction } from "./database";
 import { guard } from "./flow";
 import { recallRecord } from "./recordMemory";
 import { saveInApp } from "./saving";
-import { createStamp, nextSnapshot, type Snapshot, supersede } from "./snapshot";
+import { createStamp, type Snapshot, supersede } from "./snapshot";
 import { ensureSnapshot, requireSnapshot } from "./snapshotChecks";
 import { listSavedSnapshots, readSnapshot, replaceSnapshots } from "./snapshotReading";
-import { syncSoon, syncWithGithub } from "./syncing";
+import { syncWithGithub } from "./syncing";
 
 /** Beim Start und bei jeder Rückkehr. Ohne geladene Daten geht es nicht weiter. */
 export async function openBackup(backup: Backup): Promise<void> {
@@ -24,14 +17,6 @@ export async function openBackup(backup: Backup): Promise<void> {
     (failure) => backup.update(saveFailure(failure)),
   );
   await guard(protectFromEviction, () => undefined);
-}
-
-export async function changeContent(backup: Backup, content: AppContent): Promise<void> {
-  const state = backup.current();
-  const snapshot = nextSnapshot(state.snapshot, content, createStamp());
-  backup.update(changedState(state, snapshot));
-  syncSoon(backup);
-  await saveInApp(backup);
 }
 
 export function postponeQuestion(backup: Backup): void {

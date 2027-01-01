@@ -116,6 +116,16 @@ export function changedState(state: BackupState, snapshot: Snapshot): BackupPatc
   return { snapshot, pendingSince: state.pendingSince ?? snapshot.savedAt };
 }
 
+/** Was sich nicht speichern ließ, gilt auch nicht. Sonst sähe es bis zum Neustart gespeichert aus. */
+export function settledState(
+  before: BackupState,
+  after: BackupState,
+  attempted: Snapshot,
+): BackupPatch {
+  if (!after.saveError || after.snapshot?.id !== attempted.id) return {};
+  return { snapshot: before.snapshot, pendingSince: before.pendingSince, saveError: "" };
+}
+
 /** Bei einem anderen Repo ist nichts von dem bekannt, was dort liegt. */
 export function connectedState(state: BackupState, connection: Connection): BackupPatch {
   const reached = {
