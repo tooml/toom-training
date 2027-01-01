@@ -1,25 +1,19 @@
-import { type AskOccasion, decideAsking } from "./askDecision";
 import {
-  chosenFolderState,
+  changedState,
+  keptState,
   loadedState,
-  permissionFailure,
-  pickFailure,
-  refusedState,
   saveFailure,
-  syncedState,
+  takenState,
 } from "./backupState";
 import type { Backup } from "./backupStore";
+import { recallConnection } from "./connectionMemory";
 import { protectFromEviction } from "./database";
-import { dispatch, guard } from "./flow";
-import { requireFolder } from "./folderFiles";
-import { recallFolder, rememberFolder } from "./folderMemory";
-import { hasUserActivation, requestAccess } from "./folderPermission";
-import { pickFolder } from "./folderPicker";
+import { guard } from "./flow";
 import { recallRecord } from "./recordMemory";
 import { saveInApp } from "./saving";
 import { createStamp, nextSnapshot, type Snapshot, supersede } from "./snapshot";
-import { requireSnapshot } from "./snapshotChecks";
-import { syncWithFolder } from "./syncing";
+import { ensureSnapshot, requireSnapshot } from "./snapshotChecks";
+import { syncSoon, syncWithGithub } from "./syncing";
 
 /** Beim Start und bei jeder Rückkehr. Ohne geladene Daten geht es nicht weiter. */
 export async function openBackup(backup: Backup): Promise<void> {
@@ -31,93 +25,50 @@ export async function openBackup(backup: Backup): Promise<void> {
 }
 
 export async function changeEntry(backup: Backup, testEntry: string): Promise<void> {
-  const stamp = createStamp();
-  const snapshot = nextSnapshot(backup.current().snapshot, { testEntry }, stamp);
-  backup.update({ snapshot });
-  // Beides beginnt sofort: Chrome nimmt die Frage nur kurz nach dem Fingertipp an.
-  const saving = saveInApp(backup);
-  const asking = askIfNeeded(backup, "change");
-  await saving;
-  await asking;
-  await syncWithFolder(backup);
+  const state = backup.current();
+  const snapshot = nextSnapshot(state.snapshot, { testEntry }, createStamp());
+  backup.update(changedState(state, snapshot));
+  syncSoon(backup);
+  await saveInApp(backup);
 }
 
-export async function askIfNeeded(backup: Backup, occasion: AskOccasion): Promise<void> {
-  const isActive = hasUserActivation();
-  const step = decideAsking(backup.current(), occasion, isActive);
-  await dispatch(step, {
-    ask: () => allowAccess(backup),
-    wait: () => undefined,
-  });
+export function postponeQuestion(backup: Backup): void {
+  backup.update({ isPostponed: true });
 }
 
-export function chooseFolder(backup: Backup): Promise<void> {
-  return guard(
-    () => pickAndSync(backup),
-    (failure) => backup.update(pickFailure(failure)),
-  );
-}
-
-export function allowAccess(backup: Backup): Promise<void> {
-  return guard(
-    () => requestAndSync(backup),
-    (failure) => backup.update(permissionFailure(failure)),
-  );
-}
-
-export function skipBackup(backup: Backup): void {
-  backup.update({ isSkipped: true });
-}
-
-export async function reopenBackup(backup: Backup): Promise<void> {
-  backup.update({ isSkipped: false });
-  await syncWithFolder(backup);
+export function reopenQuestion(backup: Backup): void {
+  backup.update({ isPostponed: false });
 }
 
 export async function keepAppSnapshot(backup: Backup, other: Snapshot): Promise<void> {
   const stamp = createStamp();
-  const own = requireSnapshot(backup.current().snapshot);
-  const snapshot = supersede(own, other, stamp);
-  backup.update({ snapshot, expectedId: other.id });
+  const state = backup.current();
+  const own = requireSnapshot(state.snapshot);
+  const kept = supersede(own, other, stamp);
+  backup.update(keptState(state, kept, other, stamp));
   await saveInApp(backup);
-  await syncWithFolder(backup);
+  await syncWithGithub(backup);
 }
 
-export async function takeFolderSnapshot(backup: Backup, other: Snapshot): Promise<void> {
-  backup.update(syncedState(other));
+export async function takeGithubSnapshot(backup: Backup, other: Snapshot): Promise<void> {
+  const stamp = createStamp();
+  const state = backup.current();
+  const own = requireSnapshot(state.snapshot);
+  const taken = supersede(other, own, stamp);
+  backup.update(takenState(state, taken, other, stamp));
   await saveInApp(backup);
-  await syncWithFolder(backup);
+  await syncWithGithub(backup);
 }
 
 export async function overwriteDamaged(backup: Backup): Promise<void> {
-  backup.update({ mayOverwriteDamaged: true });
-  await syncWithFolder(backup);
+  const snapshot = ensureSnapshot(backup.current().snapshot, createStamp());
+  backup.update({ snapshot, mayOverwriteDamaged: true, question: undefined });
+  await syncWithGithub(backup);
 }
 
 async function loadAndSync(backup: Backup): Promise<void> {
   const record = await recallRecord();
-  const folder = await recallFolder();
-  const patch = loadedState(backup.current(), record, folder);
-  backup.update(patch);
-  await syncWithFolder(backup);
-}
-
-async function pickAndSync(backup: Backup): Promise<void> {
-  const folder = await pickFolder();
-  await rememberFolder(folder);
-  backup.update(chosenFolderState(folder));
-  await syncWithFolder(backup);
-}
-
-async function requestAndSync(backup: Backup): Promise<void> {
-  const folder = requireFolder(backup.current().folder);
-  backup.update({ isAsking: true });
-  const access = await requestAccess(folder);
-  await dispatch(access, {
-    granted: () => syncWithFolder(backup),
-    locked: () => backup.update(refusedState()),
-    none: () => backup.update(refusedState()),
-    unsupported: () => backup.update(refusedState()),
-  });
-  backup.update({ isAsking: false });
+  const connection = await recallConnection();
+  backup.update(loadedState(backup.current(), record, connection, createStamp()));
+  await syncWithGithub(backup);
 }

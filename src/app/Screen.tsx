@@ -1,5 +1,5 @@
 import { Show } from "solid-js";
-import { BackupBanner, TestEntry } from "../backup";
+import { BackupBanner, BackupSection, TestEntry } from "../backup";
 import { AreaHeader } from "./AreaHeader";
 import { openArea } from "./areaHistory";
 import { areas, findArea, isEmptyArea, showsTestEntry, showsVersion } from "./areas";
@@ -15,13 +15,14 @@ export function Screen() {
   return (
     <div class="screen">
       <main class="area">
-        <BackupBanner />
+        <BackupBanner onOpen={() => openArea(navigation, "more")} />
         <AreaHeader title={area().title} />
         <Show when={isEmptyArea(area().id)}>
           <EmptyNote />
         </Show>
         <Show when={showsTestEntry(area().id)}>
           <TestEntry />
+          <BackupSection />
         </Show>
         <Show when={showsVersion(area().id)}>
           <VersionLine version={appVersion} />

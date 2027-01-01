@@ -7,7 +7,7 @@ export function requireSnapshot(snapshot: Snapshot | undefined): Snapshot {
   return snapshot;
 }
 
-/** Eine leere App beginnt mit einem leeren Stand, damit der Ordner eine erste Sicherung bekommt. */
+/** Hat die App noch nichts, beginnt sie mit einem leeren Stand. */
 export function ensureSnapshot(snapshot: Snapshot | undefined, stamp: Stamp): Snapshot {
   return snapshot ?? { format: 1, ...stamp, revision: 1, content: { testEntry: "" } };
 }

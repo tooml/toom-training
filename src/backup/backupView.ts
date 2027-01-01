@@ -1,51 +1,46 @@
 import type { BackupState } from "./backupState";
+import { connectProblemTexts, problemTexts } from "./problems";
 
-export type VisibleScreen = "starting" | "startFailed" | "access" | "question" | "open";
+export type VisibleScreen = "starting" | "startFailed" | "question" | "open";
 
 export function visibleScreen(state: BackupState): VisibleScreen {
-  if (state.access === "unknown") return state.saveError ? "startFailed" : "starting";
-  if (state.access === "unsupported" || state.isSkipped) return "open";
-  // Ohne Erlaubnis geht es weiter, solange die App ihre Daten hat. Gefragt wird bei Bedarf.
-  if (state.access === "locked" && state.snapshot) return "open";
-  if (state.access !== "granted") return "access";
-  return state.question ? "question" : "open";
+  if (!state.isLoaded) return state.saveError ? "startFailed" : "starting";
+  return state.question && !state.isPostponed ? "question" : "open";
 }
 
-/** Fertige Werte für den Zugriffs-Bildschirm. Ein leerer Text heißt: nicht anzeigen. */
-export type AccessView = {
-  readonly text: string;
-  readonly folderName: string;
-  readonly allowLabel: string;
-  readonly chooseLabel: string;
-  readonly isChoiceMain: boolean;
+/** Fertige Werte für den Abschnitt unter Mehr. Ein leerer Text heißt: nicht anzeigen. */
+export type SectionView = {
+  readonly isConnected: boolean;
+  readonly repo: string;
+  readonly enteredRepo: string;
+  readonly lastBackup: string;
+  readonly problem: string;
+  readonly canRetry: boolean;
+  readonly canAnswer: boolean;
+  readonly needsInput: boolean;
+  readonly connectProblem: string;
+  readonly isConnecting: boolean;
+  readonly connectLabel: string;
 };
 
-export function accessView(state: BackupState): AccessView {
-  const folderName = state.folder?.name ?? "";
-  if (!state.folder) {
-    return {
-      text: "Wähle den Ordner für deine Sicherung. Liegt dort schon eine, wird sie wiederhergestellt.",
-      folderName,
-      allowLabel: "",
-      chooseLabel: "Ordner wählen",
-      isChoiceMain: true,
-    };
-  }
-  if (state.access === "gone") {
-    return {
-      text: "Dieser Ordner wurde nicht gefunden. Deine Daten in der App sind noch da.",
-      folderName,
-      allowLabel: "",
-      chooseLabel: "Ordner wählen",
-      isChoiceMain: true,
-    };
-  }
+export function sectionView(state: BackupState): SectionView {
+  const time = new Date(state.uploadedAt ?? "");
+  const needsInput =
+    !state.connection || ["token", "forbidden", "notFound"].includes(state.problem);
   return {
-    text: "Hier sichert die App deine Daten.",
-    folderName,
-    allowLabel: state.access === "failed" ? "Erneut versuchen" : "Zugriff erlauben",
-    chooseLabel: "Anderen Ordner wählen",
-    isChoiceMain: false,
+    isConnected: state.connection !== undefined,
+    repo: state.connection?.repo ?? "",
+    enteredRepo: state.enteredRepo ?? state.connection?.repo ?? "",
+    lastBackup: Number.isNaN(time.getTime())
+      ? "Noch nichts gesichert."
+      : `Letzte Sicherung: ${time.toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })}`,
+    problem: problemTexts[state.problem],
+    canRetry: state.problem !== "none",
+    canAnswer: state.question !== undefined,
+    needsInput,
+    connectProblem: connectProblemTexts[state.connectProblem],
+    isConnecting: state.isConnecting,
+    connectLabel: state.isConnecting ? "Wird geprüft …" : "Verbinden",
   };
 }
 
@@ -53,13 +48,13 @@ export type SnapshotLabel = { readonly time: string; readonly entry: string };
 
 export type QuestionView = {
   readonly isDamaged: boolean;
-  readonly isNewer: boolean;
+  readonly isOther: boolean;
   readonly own: SnapshotLabel;
   readonly other: SnapshotLabel;
 };
 
 export function questionView(state: BackupState): QuestionView {
-  const other = state.question?.kind === "newer" ? state.question.backup : undefined;
+  const other = state.question?.kind === "other" ? state.question.backup : undefined;
   const [ownLabel, otherLabel] = [state.snapshot, other].map((snapshot) => {
     const date = new Date(snapshot?.savedAt ?? "");
     const time = Number.isNaN(date.getTime())
@@ -69,34 +64,19 @@ export function questionView(state: BackupState): QuestionView {
   }) as [SnapshotLabel, SnapshotLabel];
   return {
     isDamaged: state.question?.kind === "damaged",
-    isNewer: other !== undefined,
+    isOther: other !== undefined,
     own: ownLabel,
     other: otherLabel,
   };
 }
 
-export type BannerView = {
-  readonly warning: string;
-  readonly reopenLabel: string;
-  readonly allowLabel: string;
-};
-
-export function bannerView(state: BackupState): BannerView {
-  if (state.access === "unsupported") {
-    return {
-      warning: "Keine Sicherung: Dieser Browser kann keine Ordner öffnen.",
-      reopenLabel: "",
-      allowLabel: "",
-    };
-  }
-  const label = "Sicherung ausstehend";
-  const hasPending = state.snapshot !== undefined && state.snapshot.id !== state.confirmedId;
-  const isLocked = state.access === "locked" && state.folder !== undefined;
-  return {
-    warning: isLocked && hasPending ? state.notice.text : "",
-    reopenLabel: state.isSkipped && !isLocked ? label : "",
-    allowLabel: isLocked && (hasPending || state.isSkipped) ? label : "",
-  };
+/** Kurze Ausfälle stören nicht. Gemeldet wird, was liegen bleibt oder eine Handlung braucht. */
+export function bannerText(state: BackupState): string {
+  if (!state.connection) return "Keine Sicherung eingerichtet";
+  const isTemporary = ["none", "offline", "busy", "failed"].includes(state.problem);
+  const pendingFor = Date.parse(state.checkedAt) - Date.parse(state.pendingSince ?? "");
+  const isOverdue = pendingFor > 24 * 60 * 60 * 1000;
+  return !isTemporary || isOverdue || state.question ? "Sicherung ausstehend" : "";
 }
 
 export type EntryView = { readonly text: string; readonly status: string };
@@ -107,6 +87,6 @@ export function entryView(state: BackupState): EntryView {
   if (state.saveError) return { text, status: `In der App nicht gespeichert. ${state.saveError}` };
   if (!id) return { text, status: "Noch nichts gespeichert." };
   if (id !== state.storedId) return { text, status: "Wird gespeichert …" };
-  if (id !== state.confirmedId) return { text, status: "In der App gespeichert." };
-  return { text, status: "In der App und im Ordner gespeichert." };
+  if (id !== state.uploadedId) return { text, status: "In der App gespeichert." };
+  return { text, status: "In der App und bei GitHub gespeichert." };
 }

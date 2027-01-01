@@ -1,92 +1,138 @@
 import {
-  type BackupFile,
-  firstFileName,
-  newestBackup,
-  nextFileName,
-  parseBackup,
-  requireWritten,
-  secondFileName,
-} from "./backupFiles";
-import { syncedState, syncFailure, writtenState } from "./backupState";
+  askingState,
+  reachedState,
+  syncedState,
+  syncFailure,
+  uploadedState,
+  uploadingState,
+} from "./backupState";
 import type { Backup } from "./backupStore";
-import { dispatch, guard } from "./flow";
-import { checkFolderExists, readTextFile, requireFolder, writeTextFile } from "./folderFiles";
-import { findAccess } from "./folderPermission";
+import { type Connection, requireConnection } from "./connection";
+import { dispatch, type Failure, guard, inOrder } from "./flow";
+import { callGithub } from "./github";
+import {
+  acceptMissing,
+  privacyProblem,
+  readRemoteFile,
+  type RemoteFile,
+  replyProblem,
+  uploadedSha,
+} from "./githubReplies";
+import { readRequest, repoRequest, uploadRequest } from "./githubRequests";
+import { isTemporary, problemOf, requireNoProblem } from "./problems";
 import { saveInApp } from "./saving";
 import { createStamp, serializeSnapshot, type Snapshot } from "./snapshot";
 import { ensureSnapshot, requireSnapshot } from "./snapshotChecks";
 import { decideSync } from "./syncDecision";
+import { connectionStep, leaveStep, retryDelay, retryStep, uploadDelay } from "./syncTiming";
+import { listUploads } from "./uploads";
 
-/** Gleicht App und Ordner ab. Alle Wege führen hier durch: Start, Rückkehr und jede Änderung. */
-export function syncWithFolder(backup: Backup): Promise<void> {
+/** Gleicht App und GitHub ab. Alle Wege führen hier durch: Start, Rückkehr und jede Änderung. */
+export function syncWithGithub(backup: Backup): Promise<void> {
   return backup.syncInOrder(() =>
     guard(
       () => syncOnce(backup),
-      (failure) => backup.update(syncFailure(failure)),
+      (failure) => failSync(backup, failure),
     ),
   );
 }
 
-async function syncOnce(backup: Backup): Promise<void> {
-  const folder = backup.current().folder;
-  const access = await findAccess(folder);
-  await dispatch(access, {
-    unsupported: () => backup.update({ access: "unsupported" }),
-    none: () => backup.update({ access: "none" }),
-    locked: () => backup.update({ access: "locked" }),
-    granted: () => compareWithFolder(backup, requireFolder(folder)),
-  });
+export function syncSoon(backup: Backup): void {
+  backup.syncLater(uploadDelay, () => syncWithGithub(backup));
 }
 
-async function compareWithFolder(
-  backup: Backup,
-  folder: FileSystemDirectoryHandle,
-): Promise<void> {
-  const files = await readBackups(folder);
-  const newest = newestBackup(files);
-  const step = decideSync(backup.current(), files, newest);
+export async function syncBeforeLeaving(backup: Backup): Promise<void> {
+  const step = leaveStep(backup.current());
   await dispatch(step, {
-    restore: () => restoreBackup(backup, requireSnapshot(newest)),
-    write: () => writeBackup(backup, folder, nextFileName(files, newest)),
-    askNewer: () =>
-      backup.update({
-        access: "granted",
-        question: { kind: "newer", backup: requireSnapshot(newest) },
-      }),
-    askDamaged: () => backup.update({ access: "granted", question: { kind: "damaged" } }),
+    sync: () => syncWithGithub(backup),
+    nothing: () => undefined,
   });
 }
 
-async function restoreBackup(backup: Backup, newest: Snapshot): Promise<void> {
-  backup.update(syncedState(newest));
+async function syncOnce(backup: Backup): Promise<void> {
+  const state = backup.current();
+  const step = connectionStep(state);
+  await dispatch(step, {
+    sync: () => compareWithGithub(backup, requireConnection(state.connection)),
+    nothing: () => undefined,
+  });
+}
+
+async function compareWithGithub(backup: Backup, connection: Connection): Promise<void> {
+  await checkPrivacy(connection);
+  const remote = await readRemote(connection);
+  const step = decideSync(backup.current(), remote);
+  await dispatch(step, {
+    nothing: () => backup.update(reachedState()),
+    restore: () => restoreBackup(backup, requireSnapshot(remote.snapshot)),
+    write: () => uploadAll(backup, connection, remote),
+    askOther: () =>
+      backup.update(askingState({ kind: "other", backup: requireSnapshot(remote.snapshot) })),
+    askDamaged: () => backup.update(askingState({ kind: "damaged" })),
+    refuse: () => requireNoProblem("tooNew"),
+  });
+}
+
+/** Vor jedem Hochladen, denn die Daten sind nicht verschlüsselt. */
+async function checkPrivacy(connection: Connection): Promise<void> {
+  const reply = await callGithub(connection.token, repoRequest(connection.repo));
+  requireNoProblem(replyProblem(reply));
+  requireNoProblem(privacyProblem(reply));
+}
+
+async function readRemote(connection: Connection): Promise<RemoteFile> {
+  const reply = await callGithub(connection.token, readRequest(connection.repo));
+  const accepted = acceptMissing(reply);
+  requireNoProblem(replyProblem(accepted));
+  return readRemoteFile(accepted);
+}
+
+async function restoreBackup(backup: Backup, snapshot: Snapshot): Promise<void> {
+  backup.update(syncedState(backup.current(), snapshot));
   await saveInApp(backup);
 }
 
-async function writeBackup(
+async function uploadAll(
   backup: Backup,
-  folder: FileSystemDirectoryHandle,
-  name: string,
+  connection: Connection,
+  remote: RemoteFile,
 ): Promise<void> {
-  const stamp = createStamp();
-  const snapshot = ensureSnapshot(backup.current().snapshot, stamp);
+  const state = backup.current();
+  const snapshot = ensureSnapshot(state.snapshot, createStamp());
+  const uploads = listUploads(state.archive, snapshot);
+  backup.update(uploadingState(snapshot, remote.snapshot));
+  await inOrder(uploads, remote.sha, (upload, sha) => uploadOne(backup, connection, upload, sha));
+}
+
+/** Vermerkt den Versuch vorher. So erkennt die App ihren Stand auch ohne Bestätigung wieder. */
+async function uploadOne(
+  backup: Backup,
+  connection: Connection,
+  snapshot: Snapshot,
+  sha: string | undefined,
+): Promise<string> {
+  backup.update({ attemptedId: snapshot.id });
+  await saveInApp(backup);
   const text = serializeSnapshot(snapshot);
-  backup.update({ snapshot, expectedId: snapshot.id });
+  const reply = await callGithub(connection.token, uploadRequest(connection.repo, text, sha));
+  requireNoProblem(replyProblem(reply));
+  const nextSha = uploadedSha(reply);
+  backup.update(uploadedState(backup.current(), snapshot, createStamp()));
   await saveInApp(backup);
-  await writeTextFile(folder, name, text);
-  const written = await readBackup(folder, name);
-  requireWritten(written, snapshot);
-  backup.update(writtenState(snapshot));
-  await saveInApp(backup);
+  return nextSha;
 }
 
-async function readBackups(folder: FileSystemDirectoryHandle): Promise<readonly BackupFile[]> {
-  await checkFolderExists(folder);
-  const first = await readBackup(folder, firstFileName);
-  const second = await readBackup(folder, secondFileName);
-  return [first, second];
+function failSync(backup: Backup, failure: Failure): void {
+  const problem = problemOf(failure);
+  backup.update(syncFailure(backup.current(), problem, createStamp()));
+  retryIfUseful(backup, isTemporary(problem));
 }
 
-async function readBackup(folder: FileSystemDirectoryHandle, name: string): Promise<BackupFile> {
-  const text = await readTextFile(folder, name);
-  return parseBackup(name, text);
+async function retryIfUseful(backup: Backup, canRecover: boolean): Promise<void> {
+  const state = backup.current();
+  const step = retryStep(state, canRecover);
+  await dispatch(step, {
+    retry: () => backup.retryLater(retryDelay(state), () => syncWithGithub(backup)),
+    nothing: () => undefined,
+  });
 }

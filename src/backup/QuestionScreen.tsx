@@ -1,11 +1,10 @@
 import { Show } from "solid-js";
 import { ActionButton } from "./ActionButton";
 import {
-  chooseFolder,
   keepAppSnapshot,
   overwriteDamaged,
-  skipBackup,
-  takeFolderSnapshot,
+  postponeQuestion,
+  takeGithubSnapshot,
 } from "./backupActions";
 import { useBackup } from "./backupStore";
 import { questionView } from "./backupView";
@@ -18,23 +17,26 @@ export function QuestionScreen() {
   return (
     <main class="backup-screen">
       <h1 class="backup-title">Welcher Stand gilt?</h1>
-      <Show when={view().isNewer}>
-        <p>Im Ordner liegt ein anderer Stand als in der App. Der nicht gewählte wird ersetzt.</p>
+      <Show when={view().isOther}>
+        <p>Bei GitHub liegt ein anderer Stand als in der App. Beide bleiben dort im Verlauf.</p>
         <SnapshotCard title="In der App" time={view().own.time} entry={view().own.entry} />
         <ActionButton
           kind="normal"
           label="Stand der App behalten"
           onPress={() => keepAppSnapshot(backup, questionedSnapshot(backup.current()))}
         />
-        <SnapshotCard title="Im Ordner" time={view().other.time} entry={view().other.entry} />
+        <SnapshotCard title="Bei GitHub" time={view().other.time} entry={view().other.entry} />
         <ActionButton
           kind="normal"
-          label="Stand aus dem Ordner nehmen"
-          onPress={() => takeFolderSnapshot(backup, questionedSnapshot(backup.current()))}
+          label="Stand von GitHub nehmen"
+          onPress={() => takeGithubSnapshot(backup, questionedSnapshot(backup.current()))}
         />
       </Show>
       <Show when={view().isDamaged}>
-        <p>Die Sicherung im Ordner ist beschädigt und lässt sich nicht lesen.</p>
+        <p>
+          Die Sicherung bei GitHub ist beschädigt und lässt sich nicht lesen. Ältere Stände findest
+          du dort im Verlauf der Datei.
+        </p>
         <SnapshotCard title="In der App" time={view().own.time} entry={view().own.entry} />
         <ActionButton
           kind="normal"
@@ -43,14 +45,9 @@ export function QuestionScreen() {
         />
       </Show>
       <ActionButton
-        kind="normal"
-        label="Anderen Ordner wählen"
-        onPress={() => chooseFolder(backup)}
-      />
-      <ActionButton
         kind="quiet"
-        label="Ohne Sicherung weiter"
-        onPress={() => skipBackup(backup)}
+        label="Später entscheiden"
+        onPress={() => postponeQuestion(backup)}
       />
     </main>
   );

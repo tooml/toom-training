@@ -47,3 +47,25 @@ export function createQueue(): Queue {
     return next;
   };
 }
+
+/** Führt Schritte nacheinander aus. Jeder bekommt das Ergebnis des vorigen. */
+export async function inOrder<Item, Result>(
+  items: readonly Item[],
+  first: Result,
+  step: (item: Item, previous: Result) => Promise<Result>,
+): Promise<Result> {
+  let result = first;
+  for (const item of items) result = await step(item, result);
+  return result;
+}
+
+export type Timer = (delay: number, action: () => void) => void;
+
+/** Jeder neue Auftrag ersetzt den vorigen. So läuft er erst, wenn Ruhe ist. */
+export function createTimer(): Timer {
+  let id: ReturnType<typeof setTimeout> | undefined;
+  return (delay, action) => {
+    clearTimeout(id);
+    id = setTimeout(action, delay);
+  };
+}

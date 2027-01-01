@@ -1,67 +1,87 @@
+import type { Connection } from "./connection";
 import type { Failure } from "./flow";
-import type { FolderAccess } from "./folderPermission";
-import type { Snapshot } from "./snapshot";
+import type { Problem } from "./problems";
+import type { Snapshot, Stamp } from "./snapshot";
 
-/** Was die App über Neustarts hinweg in sich selbst speichert. */
+/**
+ * Was die App über Neustarts hinweg in sich selbst speichert.
+ * Ältere Versionen kannten nur `snapshot`. Alles andere beginnt dann leer, also nicht gesichert.
+ */
 export type SaveRecord = {
   readonly snapshot: Snapshot | undefined;
-  /** Kennung des letzten Stands, der sicher im Ordner liegt. */
-  readonly confirmedId: string | undefined;
-  /** Kennung eines weiteren Stands im Ordner, den die App kennt und ersetzen darf. */
-  readonly expectedId: string | undefined;
+  /** Abgelöste eigene Stände, die noch in den Verlauf bei GitHub gehören. */
+  readonly archive: readonly Snapshot[];
+  /** Repo, für das die folgenden Angaben gelten. */
+  readonly repo: string | undefined;
+  /** Kennung des Stands, der zuletzt sicher bei GitHub lag. */
+  readonly uploadedId: string | undefined;
+  /** Kennung eines Stands, der dort liegen könnte und den die App ersetzen darf. */
+  readonly attemptedId: string | undefined;
+  readonly uploadedAt: string | undefined;
+  /** Zeitpunkt der ältesten Änderung, die noch nicht bei GitHub ist. */
+  readonly pendingSince: string | undefined;
 };
 
 export type Question =
-  | { readonly kind: "newer"; readonly backup: Snapshot }
+  | { readonly kind: "other"; readonly backup: Snapshot }
   | { readonly kind: "damaged" };
 
-export type Notice = {
-  readonly text: string;
-  /** Technische Meldung des Browsers. */
-  readonly detail: string;
-};
-
 export type BackupState = SaveRecord & {
-  readonly access: FolderAccess | "unknown" | "gone" | "failed";
-  readonly folder: FileSystemDirectoryHandle | undefined;
+  readonly isLoaded: boolean;
   /** Kennung des Stands, der zuletzt in der App gespeichert wurde. */
   readonly storedId: string | undefined;
-  readonly question: Question | undefined;
-  readonly mayOverwriteDamaged: boolean;
-  readonly isSkipped: boolean;
-  /** Von der Frage an Chrome bis zum Ende des Sicherns danach. */
-  readonly isAsking: boolean;
-  /** Wurde abgelehnt, fragt die App bis zum nächsten Start nicht mehr von selbst. */
-  readonly isDeclined: boolean;
-  readonly notice: Notice;
   readonly saveError: string;
+  readonly connection: Connection | undefined;
+  /** Eingabe im Feld „Repo“, solange nicht verbunden ist. Sie übersteht jede neue Anzeige. */
+  readonly enteredRepo: string | undefined;
+  readonly isConnecting: boolean;
+  /** Warum das Verbinden nicht geklappt hat. */
+  readonly connectProblem: Problem;
+  /** Warum das Sichern gerade nicht klappt. */
+  readonly problem: Problem;
+  readonly failedTries: number;
+  /** Zeitpunkt der letzten Prüfung, für die Dauer seit `pendingSince`. */
+  readonly checkedAt: string;
+  readonly question: Question | undefined;
+  /** Die Auswahl ist bis zum nächsten Start verschoben. */
+  readonly isPostponed: boolean;
+  readonly mayOverwriteDamaged: boolean;
 };
 
 export type BackupPatch = Partial<BackupState>;
 
-export const noNotice: Notice = { text: "", detail: "" };
-
 export const initialState: BackupState = {
-  access: "unknown",
-  folder: undefined,
+  isLoaded: false,
   snapshot: undefined,
-  confirmedId: undefined,
-  expectedId: undefined,
+  archive: [],
+  repo: undefined,
+  uploadedId: undefined,
+  attemptedId: undefined,
+  uploadedAt: undefined,
+  pendingSince: undefined,
   storedId: undefined,
-  question: undefined,
-  mayOverwriteDamaged: false,
-  isSkipped: false,
-  isAsking: false,
-  isDeclined: false,
-  notice: noNotice,
   saveError: "",
+  connection: undefined,
+  enteredRepo: undefined,
+  isConnecting: false,
+  connectProblem: "none",
+  problem: "none",
+  failedTries: 0,
+  checkedAt: "",
+  question: undefined,
+  isPostponed: false,
+  mayOverwriteDamaged: false,
 };
 
 export function recordOf(state: BackupState): SaveRecord {
   return {
     snapshot: state.snapshot,
-    confirmedId: state.confirmedId,
-    expectedId: state.expectedId,
+    archive: state.archive,
+    repo: state.repo,
+    uploadedId: state.uploadedId,
+    attemptedId: state.attemptedId,
+    uploadedAt: state.uploadedAt,
+    pendingSince: state.pendingSince,
   };
 }
 
@@ -69,86 +89,147 @@ export function storedState(record: SaveRecord): BackupPatch {
   return { storedId: record.snapshot?.id, saveError: "" };
 }
 
-/**
- * Übernimmt einen gespeicherten Stand nur, wenn er neuer ist, z. B. aus einem zweiten Fenster.
- * Ein gerade gewählter Ordner bleibt.
- */
+/** Übernimmt einen gespeicherten Stand nur, wenn er neuer ist, z. B. aus einem zweiten Fenster. */
 export function loadedState(
   state: BackupState,
-  record: SaveRecord | undefined,
-  folder: FileSystemDirectoryHandle | undefined,
+  record: Partial<SaveRecord> | undefined,
+  connection: Connection | undefined,
+  stamp: Stamp,
 ): BackupPatch {
-  const isNewer = (record?.snapshot?.revision ?? 0) > (state.snapshot?.revision ?? 0);
-  const loaded = isNewer ? { ...record, storedId: record?.snapshot?.id } : {};
-  return { ...loaded, folder: state.folder ?? folder, saveError: "" };
-}
-
-/** Der Stand der App und der neueste Stand im Ordner sind gleich. */
-export function syncedState(snapshot: Snapshot): BackupPatch {
+  const opened = { isLoaded: true, connection, saveError: "", checkedAt: stamp.savedAt };
+  const snapshot = record?.snapshot;
+  if (!record || !snapshot || snapshot.revision <= (state.snapshot?.revision ?? 0)) return opened;
   return {
-    access: "granted",
+    ...opened,
     snapshot,
-    confirmedId: snapshot.id,
-    expectedId: snapshot.id,
+    storedId: snapshot.id,
+    archive: record.archive ?? [],
+    repo: record.repo,
+    uploadedId: record.uploadedId,
+    attemptedId: record.attemptedId,
+    uploadedAt: record.uploadedAt,
+    pendingSince: record.pendingSince,
+  };
+}
+
+export function changedState(state: BackupState, snapshot: Snapshot): BackupPatch {
+  return { snapshot, pendingSince: state.pendingSince ?? snapshot.savedAt };
+}
+
+/** Bei einem anderen Repo ist nichts von dem bekannt, was dort liegt. */
+export function connectedState(state: BackupState, connection: Connection): BackupPatch {
+  const reached = {
+    connection,
+    enteredRepo: undefined,
+    problem: "none",
+    failedTries: 0,
+    isPostponed: false,
+  } as const;
+  if (state.repo === connection.repo) return reached;
+  return {
+    ...reached,
+    repo: connection.repo,
+    uploadedId: undefined,
+    attemptedId: undefined,
+    uploadedAt: undefined,
     question: undefined,
     mayOverwriteDamaged: false,
-    isSkipped: false,
-    isDeclined: false,
-    notice: noNotice,
   };
 }
 
-/** Wurde während des Schreibens weitergetippt, bleibt die neuere Eingabe stehen. */
-export function writtenState(written: Snapshot): BackupPatch {
+export function disconnectedState(): BackupPatch {
   return {
-    access: "granted",
-    confirmedId: written.id,
-    expectedId: written.id,
+    connection: undefined,
+    connectProblem: "none",
+    problem: "none",
+    failedTries: 0,
     question: undefined,
     mayOverwriteDamaged: false,
-    isSkipped: false,
-    isDeclined: false,
-    notice: noNotice,
   };
 }
 
-export function chosenFolderState(folder: FileSystemDirectoryHandle): BackupPatch {
-  return { folder, mayOverwriteDamaged: false, notice: noNotice };
+/** GitHub hat geantwortet, und es gibt gerade nichts weiter zu klären. */
+export function reachedState(): BackupPatch {
+  return { problem: "none", failedTries: 0, question: undefined };
 }
 
-export function refusedState(): BackupPatch {
+export function askingState(question: Question): BackupPatch {
+  return { problem: "none", failedTries: 0, question };
+}
+
+/** Der Stand der App und der bei GitHub sind gleich. */
+export function syncedState(state: BackupState, snapshot: Snapshot): BackupPatch {
+  const isSame = state.uploadedId === snapshot.id;
   return {
-    access: "locked",
-    isDeclined: true,
-    notice: { text: "Zugriff wurde nicht erlaubt.", detail: "" },
+    snapshot,
+    uploadedId: snapshot.id,
+    attemptedId: undefined,
+    uploadedAt: isSame ? (state.uploadedAt ?? snapshot.savedAt) : snapshot.savedAt,
+    pendingSince: undefined,
+    problem: "none",
+    failedTries: 0,
+    question: undefined,
+    mayOverwriteDamaged: false,
   };
 }
 
-export function syncFailure(failure: Failure): BackupPatch {
-  const detail = `${failure.name}: ${failure.message}`;
-  if (failure.name === "NotFoundError") {
-    return { access: "gone", notice: { text: "", detail } };
-  }
-  if (failure.name === "NotAllowedError") {
-    return { access: "locked", notice: { text: "", detail } };
-  }
-  return { access: "failed", notice: { text: "Die Sicherung hat nicht geklappt.", detail } };
+/** Was gerade bei GitHub liegt, ist gelesen und darf ersetzt werden. */
+export function uploadingState(snapshot: Snapshot, known: Snapshot | undefined): BackupPatch {
+  return { snapshot, uploadedId: known?.id };
 }
 
-/** Eine abgebrochene Auswahl ist kein Fehler. */
-export function pickFailure(failure: Failure): BackupPatch {
-  if (failure.name === "AbortError") return {};
-  const detail = `${failure.name}: ${failure.message}`;
-  return { notice: { text: "Der Ordner ließ sich nicht wählen.", detail } };
-}
-
-export function permissionFailure(failure: Failure): BackupPatch {
-  const detail = `${failure.name}: ${failure.message}`;
+/** Wurde während des Hochladens weitergetippt, bleibt die neuere Eingabe als ausstehend stehen. */
+export function uploadedState(state: BackupState, uploaded: Snapshot, stamp: Stamp): BackupPatch {
+  const isCurrent = state.snapshot?.id === uploaded.id;
   return {
-    isAsking: false,
-    isDeclined: true,
-    notice: { text: "Die Erlaubnis ließ sich nicht erfragen.", detail },
+    uploadedId: uploaded.id,
+    attemptedId: undefined,
+    uploadedAt: stamp.savedAt,
+    pendingSince: isCurrent ? undefined : state.snapshot?.savedAt,
+    archive: state.archive.filter((entry) => entry.id !== uploaded.id),
+    problem: "none",
+    failedTries: 0,
+    question: undefined,
+    mayOverwriteDamaged: false,
   };
+}
+
+/** Der eigene Stand gilt. Der andere bleibt im Verlauf bei GitHub. */
+export function keptState(
+  state: BackupState,
+  kept: Snapshot,
+  other: Snapshot,
+  stamp: Stamp,
+): BackupPatch {
+  return {
+    snapshot: kept,
+    attemptedId: other.id,
+    pendingSince: state.pendingSince ?? stamp.savedAt,
+    question: undefined,
+  };
+}
+
+/** Der Stand von GitHub gilt. Der eigene wird noch in den Verlauf hochgeladen. */
+export function takenState(
+  state: BackupState,
+  taken: Snapshot,
+  other: Snapshot,
+  stamp: Stamp,
+): BackupPatch {
+  return {
+    snapshot: taken,
+    archive: state.snapshot ? [...state.archive, state.snapshot] : state.archive,
+    uploadedId: other.id,
+    attemptedId: undefined,
+    pendingSince: stamp.savedAt,
+    question: undefined,
+  };
+}
+
+/** Ohne Verbindung ist ein Fehler aus einem noch laufenden Versuch ohne Bedeutung. */
+export function syncFailure(state: BackupState, problem: Problem, stamp: Stamp): BackupPatch {
+  if (!state.connection) return {};
+  return { problem, failedTries: state.failedTries + 1, checkedAt: stamp.savedAt };
 }
 
 export function saveFailure(failure: Failure): BackupPatch {

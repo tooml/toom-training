@@ -1,10 +1,23 @@
 import { expect, test } from "vitest";
-import { initialState, loadedState, pickFailure, syncFailure } from "./backupState";
+import {
+  type BackupState,
+  changedState,
+  connectedState,
+  initialState,
+  keptState,
+  loadedState,
+  recordOf,
+  syncFailure,
+  takenState,
+  uploadedState,
+} from "./backupState";
 import { nextSnapshot, supersede } from "./snapshot";
 
 const stamp = { id: "neu", savedAt: "2027-01-01T12:00:00.000Z" };
 const older = nextSnapshot(undefined, { testEntry: "Alt" }, { ...stamp, id: "alt" });
 const newer = nextSnapshot(older, { testEntry: "Neu" }, stamp);
+const connection = { repo: "konto/name", token: "github_pat_ERFUNDEN" };
+const state: BackupState = { ...initialState, snapshot: newer, connection, repo: connection.repo };
 
 test("Jede Änderung erhöht den Stand", () => {
   expect([older.revision, newer.revision]).toEqual([1, 2]);
@@ -16,30 +29,70 @@ test("Ein behaltener Stand gilt danach als der neueste", () => {
 });
 
 test("Nur ein neuerer gespeicherter Stand wird übernommen", () => {
-  const record = { snapshot: older, confirmedId: undefined, expectedId: undefined };
-  expect(loadedState(initialState, record, undefined)).toMatchObject({
+  const record = { snapshot: older };
+  expect(loadedState(initialState, record, undefined, stamp)).toMatchObject({
     snapshot: older,
     storedId: "alt",
   });
-  expect(loadedState({ ...initialState, snapshot: newer }, record, undefined)).not.toHaveProperty(
-    "snapshot",
-  );
-  expect(loadedState(initialState, undefined, undefined)).not.toHaveProperty("snapshot");
+  expect(loadedState(state, record, undefined, stamp)).not.toHaveProperty("snapshot");
+  expect(loadedState(initialState, undefined, undefined, stamp)).not.toHaveProperty("snapshot");
 });
 
-test("Fehler führen zum passenden Zugriffs-Zustand", () => {
-  expect(syncFailure({ name: "NotFoundError", message: "" }).access).toBe("gone");
-  expect(syncFailure({ name: "NotAllowedError", message: "" }).access).toBe("locked");
-  expect(syncFailure({ name: "QuotaExceededError", message: "" }).access).toBe("failed");
+test("Was nur im Ordner gesichert war, gilt bei GitHub als nicht gesichert", () => {
+  const record = { snapshot: older, confirmedId: "alt", expectedId: "alt" };
+  expect(loadedState(initialState, record, undefined, stamp)).toMatchObject({
+    snapshot: older,
+    archive: [],
+    uploadedId: undefined,
+    attemptedId: undefined,
+  });
 });
 
-test("Eine abgebrochene Auswahl ändert nichts", () => {
-  expect(pickFailure({ name: "AbortError", message: "" })).toEqual({});
+test("Der Token gehört nicht zu den gespeicherten Trainingsdaten", () => {
+  expect(JSON.stringify(recordOf(state))).not.toContain(connection.token);
 });
 
-test("Ein gerade gewählter Ordner wird nicht durch den gespeicherten ersetzt", () => {
-  const chosen = { name: "Neu" } as FileSystemDirectoryHandle;
-  const saved = { name: "Alt" } as FileSystemDirectoryHandle;
-  expect(loadedState(initialState, undefined, saved).folder).toBe(saved);
-  expect(loadedState({ ...initialState, folder: chosen }, undefined, saved).folder).toBe(chosen);
+test("Die älteste ausstehende Änderung zählt", () => {
+  const since = "2026-12-30T12:00:00.000Z";
+  expect(changedState(state, newer).pendingSince).toBe(stamp.savedAt);
+  expect(changedState({ ...state, pendingSince: since }, newer).pendingSince).toBe(since);
+});
+
+test("Eine Eingabe während des Hochladens bleibt ausstehend", () => {
+  const later = { ...stamp, savedAt: "2027-01-01T12:05:00.000Z" };
+  expect(uploadedState({ ...state, pendingSince: "x" }, older, later)).toMatchObject({
+    uploadedId: "alt",
+    pendingSince: newer.savedAt,
+  });
+  expect(uploadedState(state, newer, later)).toMatchObject({
+    uploadedAt: later.savedAt,
+    pendingSince: undefined,
+  });
+});
+
+test("Nur ein anderes Repo setzt das Wissen über die Sicherung zurück", () => {
+  const known = { ...state, uploadedId: "alt" };
+  expect(connectedState(known, connection)).not.toHaveProperty("uploadedId");
+  expect(connectedState(known, { ...connection, repo: "konto/anderes" })).toMatchObject({
+    repo: "konto/anderes",
+    uploadedId: undefined,
+  });
+});
+
+test("Beim Wechsel zum Stand von GitHub geht der eigene nicht verloren", () => {
+  const taken = supersede(older, newer, { ...stamp, id: "genommen" });
+  expect(takenState(state, taken, older, stamp)).toMatchObject({
+    snapshot: taken,
+    archive: [newer],
+    uploadedId: "alt",
+  });
+  expect(keptState(state, newer, older, stamp)).toMatchObject({
+    snapshot: newer,
+    attemptedId: "alt",
+  });
+});
+
+test("Nach dem Trennen ist ein später Fehler ohne Bedeutung", () => {
+  expect(syncFailure({ ...state, connection: undefined }, "token", stamp)).toEqual({});
+  expect(syncFailure(state, "busy", stamp)).toMatchObject({ problem: "busy", failedTries: 1 });
 });

@@ -2,7 +2,7 @@ export type AppContent = {
   readonly testEntry: string;
 };
 
-/** Ein vollständiger Stand der App-Daten, in der App und im Ordner gleich aufgebaut. */
+/** Ein vollständiger Stand der App-Daten, in der App und bei GitHub gleich aufgebaut. */
 export type Snapshot = {
   readonly format: 1;
   readonly id: string;
@@ -29,7 +29,7 @@ export function nextSnapshot(
   return { format: 1, ...stamp, revision: (previous?.revision ?? 0) + 1, content };
 }
 
-/** Derselbe Inhalt als neuester Stand, auch gegenüber dem Stand im Ordner. */
+/** Derselbe Inhalt als neuester Stand, auch gegenüber dem anderen Stand. */
 export function supersede(own: Snapshot, other: Snapshot, stamp: Stamp): Snapshot {
   return {
     ...own,

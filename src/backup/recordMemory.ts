@@ -7,9 +7,9 @@ export async function rememberRecord(record: SaveRecord): Promise<void> {
   closeDatabase(database);
 }
 
-export async function recallRecord(): Promise<SaveRecord | undefined> {
+export async function recallRecord(): Promise<Partial<SaveRecord> | undefined> {
   const database = await openDatabase();
   const record = await readValue(database, "records", currentKey);
   closeDatabase(database);
-  return record as SaveRecord | undefined;
+  return record as Partial<SaveRecord> | undefined;
 }

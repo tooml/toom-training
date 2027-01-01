@@ -17,11 +17,28 @@
   line-height: 1.05;
 }
 
-.backup-folder {
+.backup-section {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+  overflow-wrap: anywhere;
+}
+
+.backup-heading {
+  margin: 0;
   color: var(--color-heading);
   font-size: 22px;
   font-weight: 700;
   line-height: 1.2;
+}
+
+.connect-form {
+  display: grid;
+  gap: 8px;
+}
+
+.connect-form .action-button {
+  margin-top: 8px;
 }
 
 .backup-strong {
@@ -66,7 +83,13 @@
   font-size: 15px;
 }
 
+.action-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .action-button:focus-visible,
+.connect-form input:focus-visible,
 .entry-field textarea:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
@@ -90,8 +113,10 @@
   margin-top: 24px;
 }
 
+.connect-form input,
 .entry-field textarea {
   width: 100%;
+  min-height: 48px;
   padding: 12px;
   border: 1px solid var(--color-muted);
   border-radius: 10px;

@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import { createQueue, dispatch, type Failure, guard } from "./flow";
+import { expect, test, vi } from "vitest";
+import { createQueue, createTimer, dispatch, type Failure, guard, inOrder } from "./flow";
 
 test("Ein Fehler wird mit Name und Meldung gemeldet", async () => {
   const failures: Failure[] = [];
@@ -41,4 +41,25 @@ test("Nach einem Fehler läuft die nächste Aufgabe", async () => {
     hasRun = true;
   });
   expect(hasRun).toBe(true);
+});
+
+test("Schritte laufen der Reihe nach und reichen ihr Ergebnis weiter", async () => {
+  const result = await inOrder(["a", "b"], "", async (item, previous) => previous + item);
+  expect(result).toBe("ab");
+  const failing = inOrder([1, 2], 0, () => Promise.reject(new Error("kaputt")));
+  await expect(failing).rejects.toThrow("kaputt");
+});
+
+test("Ein neuer Auftrag ersetzt den wartenden", () => {
+  vi.useFakeTimers();
+  const calls: string[] = [];
+  const timer = createTimer();
+  timer(100, () => calls.push("erster"));
+  vi.advanceTimersByTime(60);
+  timer(100, () => calls.push("zweiter"));
+  vi.advanceTimersByTime(60);
+  expect(calls).toEqual([]);
+  vi.advanceTimersByTime(60);
+  expect(calls).toEqual(["zweiter"]);
+  vi.useRealTimers();
 });
