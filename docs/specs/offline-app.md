@@ -53,14 +53,14 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 
 Geprüft wird auf einem echten Android-Handy.
 
-- [ ] Die App lässt sich installieren und erscheint mit Symbol und Name auf dem Startbildschirm.
-- [ ] Sie öffnet sich ohne Adressleiste.
-- [ ] Im Flugmodus startet sie, nachdem sie ganz geschlossen war.
-- [ ] Im Flugmodus startet sie auch nach einem Neustart des Handys.
-- [ ] Alle vier Bereiche lassen sich im Flugmodus öffnen und sehen aus wie unter Layout beschrieben.
-- [ ] Nach einer neuen Veröffentlichung zeigt Mehr bei einem späteren Start die neue Version, ohne Neuinstallation.
-- [ ] Die App ruft keine fremden Server auf.
-- [ ] Im Repo stehen keine persönlichen Daten.
+- [x] Die App lässt sich installieren und erscheint mit Symbol und Name auf dem Startbildschirm.
+- [x] Sie öffnet sich ohne Adressleiste.
+- [x] Im Flugmodus startet sie, nachdem sie ganz geschlossen war.
+- [x] Im Flugmodus startet sie auch nach einem Neustart des Handys.
+- [x] Alle vier Bereiche lassen sich im Flugmodus öffnen und sehen aus wie unter Layout beschrieben.
+- [x] Nach einer neuen Veröffentlichung zeigt Mehr bei einem späteren Start die neue Version, ohne Neuinstallation.
+- [x] Die App ruft keine fremden Server auf.
+- [x] Im Repo stehen keine persönlichen Daten.
 
 ## Name und Symbol
 
