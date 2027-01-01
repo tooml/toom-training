@@ -28,7 +28,7 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 ## Layout
 
 - Hochformat, gestaltet für etwa 390 × 844 Pixel. Auf schmaleren und breiteren Bildschirmen wird nichts abgeschnitten.
-- Oben steht der Name des Bereichs als große Überschrift, darunter in allen vier Bereichen der Satz „Hier ist noch nichts.“ Unter Mehr ersetzt ihn ab Scheibe 2 der Ordner-Test, siehe `folder-access.md`.
+- Oben steht der Name des Bereichs als große Überschrift, darunter in allen vier Bereichen der Satz „Hier ist noch nichts.“ Unter Mehr ersetzt ihn ab Scheibe 3 der Testeintrag, siehe `storage.md`.
 - Unten liegt eine feste Leiste mit Heute, Pläne, Fortschritt und Mehr. Der aktive Bereich ist markiert.
 - Beim Start ist Heute offen. Ab Scheibe 3 erscheint davor der Zugriffs-Bildschirm, wenn der Zugriff auf den Ordner fehlt, siehe `storage.md`.
 - Unter Mehr steht zusätzlich die Version der App, damit sich Updates prüfen lassen. Sie besteht aus Datum und Kurz-Hash des Commits, z. B. „2026-12-31 · a1b2c3d“.

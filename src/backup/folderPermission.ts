@@ -1,12 +1,16 @@
-/** Ohne Ordner gibt es noch keine Erlaubnis, sie müsste erst erfragt werden. */
-export async function readPermission(
+export type FolderAccess = "unsupported" | "none" | "locked" | "granted";
+
+export async function findAccess(
   folder: FileSystemDirectoryHandle | undefined,
-): Promise<PermissionState> {
-  return folder ? folder.queryPermission({ mode: "readwrite" }) : "prompt";
+): Promise<FolderAccess> {
+  if (!("showDirectoryPicker" in window)) return "unsupported";
+  if (!folder) return "none";
+  const permission = await folder.queryPermission({ mode: "readwrite" });
+  return permission === "granted" ? "granted" : "locked";
 }
 
-export async function requestPermission(
-  folder: FileSystemDirectoryHandle | undefined,
-): Promise<PermissionState> {
-  return folder ? folder.requestPermission({ mode: "readwrite" }) : "prompt";
+/** Chrome erlaubt die Frage nur direkt nach einem Fingertipp. */
+export async function requestAccess(folder: FileSystemDirectoryHandle): Promise<FolderAccess> {
+  const permission = await folder.requestPermission({ mode: "readwrite" });
+  return permission === "granted" ? "granted" : "locked";
 }

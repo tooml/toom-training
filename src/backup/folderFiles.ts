@@ -7,16 +7,9 @@ export function requireFolder(
   return folder;
 }
 
-/** Ein fehlender Ordner bekommt einen eigenen Fehler, sonst sähe er aus wie eine fehlende Datei. */
+/** Scheitert, wenn es den Ordner nicht mehr gibt. Sonst sähe er aus wie ein leerer Ordner. */
 export async function checkFolderExists(folder: FileSystemDirectoryHandle): Promise<void> {
-  try {
-    await folder.keys().next();
-  } catch (error) {
-    if (error instanceof Error && error.name === "NotFoundError") {
-      throw new Error("Den Ordner gibt es nicht mehr", { cause: error });
-    }
-    throw error;
-  }
+  await folder.keys().next();
 }
 
 export async function writeTextFile(
@@ -30,11 +23,17 @@ export async function writeTextFile(
   await stream.close();
 }
 
+/** Liefert nichts, wenn die Datei fehlt. */
 export async function readTextFile(
   folder: FileSystemDirectoryHandle,
   name: string,
-): Promise<string> {
-  const handle = await folder.getFileHandle(name);
-  const file = await handle.getFile();
-  return file.text();
+): Promise<string | undefined> {
+  try {
+    const handle = await folder.getFileHandle(name);
+    const file = await handle.getFile();
+    return await file.text();
+  } catch (error) {
+    if (error instanceof Error && error.name === "NotFoundError") return undefined;
+    throw error;
+  }
 }

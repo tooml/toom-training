@@ -1,22 +1,18 @@
 import { expect, test } from "vitest";
-import { checkFolderExists, requireFolder } from "./folderFiles";
+import { readTextFile, requireFolder } from "./folderFiles";
 
 function folderFailingWith(name: string): FileSystemDirectoryHandle {
-  const next = () => Promise.reject(new DOMException("Testfehler", name));
-  return { keys: () => ({ next }) } as unknown as FileSystemDirectoryHandle;
+  const getFileHandle = () => Promise.reject(new DOMException("Testfehler", name));
+  return { getFileHandle } as unknown as FileSystemDirectoryHandle;
 }
 
-test("Ein fehlender Ordner unterscheidet sich von einer fehlenden Datei", async () => {
-  const check = checkFolderExists(folderFailingWith("NotFoundError"));
-  await expect(check).rejects.toMatchObject({
-    name: "Error",
-    message: "Den Ordner gibt es nicht mehr",
-  });
+test("Eine fehlende Datei liefert nichts", async () => {
+  expect(await readTextFile(folderFailingWith("NotFoundError"), "test.json")).toBeUndefined();
 });
 
-test("Andere Fehler beim Zugriff auf den Ordner bleiben erhalten", async () => {
-  const check = checkFolderExists(folderFailingWith("NotAllowedError"));
-  await expect(check).rejects.toMatchObject({ name: "NotAllowedError" });
+test("Andere Lesefehler bleiben Fehler", async () => {
+  const reading = readTextFile(folderFailingWith("NotAllowedError"), "test.json");
+  await expect(reading).rejects.toMatchObject({ name: "NotAllowedError" });
 });
 
 test("Ohne Ordner geht kein Dateizugriff", () => {

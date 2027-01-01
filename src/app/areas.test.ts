@@ -4,7 +4,7 @@ import {
   areas,
   findArea,
   isEmptyArea,
-  showsFolderTest,
+  showsTestEntry,
   showsVersion,
 } from "./areas";
 
@@ -24,8 +24,8 @@ test("Nur Mehr zeigt die Version", () => {
   expect(areas.filter((area) => showsVersion(area.id)).map((area) => area.id)).toEqual(["more"]);
 });
 
-test("Mehr zeigt den Ordner-Test, die anderen Bereiche sind leer", () => {
-  expect(areas.filter((area) => showsFolderTest(area.id)).map((area) => area.id)).toEqual(["more"]);
+test("Mehr zeigt den Testeintrag, die anderen Bereiche sind leer", () => {
+  expect(areas.filter((area) => showsTestEntry(area.id)).map((area) => area.id)).toEqual(["more"]);
   expect(areas.filter((area) => isEmptyArea(area.id)).map((area) => area.id)).toEqual([
     "today",
     "plans",

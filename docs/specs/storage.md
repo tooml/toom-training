@@ -25,14 +25,15 @@ Daten dürfen nicht verloren gehen, auch wenn in Chrome alles gelöscht oder die
 - Er erscheint statt der vier Bereiche, sobald die App merkt, dass der Zugriff fehlt: beim Start, nach dem Neuladen und bei der Rückkehr in die App.
 - **Ordner bekannt:** Name des Ordners und der große Knopf „Zugriff erlauben“, darunter klein „Anderen Ordner wählen“.
 - **Kein Ordner bekannt:** nur der große Knopf „Ordner wählen“.
-- Ganz unten steht „Ohne Sicherung weiter“. Damit bleibt die App auch dann benutzbar, wenn der Ordner gerade nicht geht.
+- Ganz unten steht „Ohne Sicherung weiter“. Damit bleibt die App auch dann benutzbar, wenn der Ordner gerade nicht geht. Das gilt bis zum nächsten Start.
 - Nach erteiltem Zugriff öffnet sich sofort der Bereich, der vorher offen war, sonst Heute.
 
 ## Speichern
 
 - Zuerst wird in der App gespeichert, dann im Ordner. Eine Eingabe geht auch dann nicht verloren, wenn der Zugriff gerade fehlt.
 - Im Ordner wechselt die App zwischen zwei Sicherungsdateien. Bricht das Schreiben ab, bleibt die andere heil.
-- Solange Änderungen nicht im Ordner sind, steht oben in jedem Bereich „Sicherung ausstehend“. Ein Tipp darauf öffnet den Zugriffs-Bildschirm.
+- Solange ohne Sicherung gearbeitet wird, steht oben in jedem Bereich „Sicherung ausstehend“. Ein Tipp darauf öffnet den Zugriffs-Bildschirm.
+- Unter dem Testeintrag steht, ob er schon in der App und im Ordner gespeichert ist.
 - Sobald der Zugriff wieder da ist, holt die App alles nach.
 
 ## Sonderfälle
@@ -45,6 +46,7 @@ Daten dürfen nicht verloren gehen, auch wenn in Chrome alles gelöscht oder die
 | Eine Sicherungsdatei ist beschädigt | Die App nimmt die andere. Sind beide beschädigt, meldet sie es und überschreibt sie nicht ungefragt. |
 | Ordner wurde gelöscht oder umbenannt | Der Zugriffs-Bildschirm bittet, einen Ordner zu wählen. Die Daten in der App bleiben. |
 | Erlaubnis wird abgelehnt | Der Zugriffs-Bildschirm bleibt stehen. „Ohne Sicherung weiter“ ist möglich. |
+| Die Daten in der App lassen sich beim Start nicht laden | Die App ändert nichts, meldet den Fehler und bietet „Erneut versuchen“ an. |
 | Der Browser kann keine Ordner öffnen | Die App läuft ohne Sicherung und sagt das deutlich. |
 | Neue App-Version ändert den Aufbau der Daten | Die App sichert vorher den alten Stand. Ältere Sicherungen bleiben lesbar. |
 
