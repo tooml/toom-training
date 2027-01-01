@@ -82,14 +82,14 @@ In der App:
 
 Geprüft wird in der installierten App auf einem echten Android-Handy.
 
-- [ ] Nach dem Einrichten erscheint beim Öffnen, Ändern und Neustarten keine Frage mehr.
-- [ ] Eine Änderung steht ohne weiteren Handgriff im privaten Repo.
-- [ ] Eine Änderung im Flugmodus bleibt in der App und wird später nachgeholt.
-- [ ] Wird die App direkt nach einer Änderung beendet, geht die Änderung nicht verloren.
-- [ ] Nach dem Löschen aller Websitedaten ist der Testeintrag nach dem Verbinden wieder da.
-- [ ] Nach Deinstallation und Neuinstallation ist er auf demselben Weg wieder da.
+- [x] Nach dem Einrichten erscheint beim Öffnen, Ändern und Neustarten keine Frage mehr.
+- [x] Eine Änderung steht ohne weiteren Handgriff im privaten Repo.
+- [x] Eine Änderung im Flugmodus bleibt in der App und wird später nachgeholt.
+- [x] Wird die App direkt nach einer Änderung beendet, geht die Änderung nicht verloren.
+- [x] Nach dem Löschen aller Websitedaten ist der Testeintrag nach dem Verbinden wieder da.
+- [x] Nach Deinstallation und Neuinstallation ist er auf demselben Weg wieder da.
 - [ ] Nach einem Neustart des Handys und nach einem Update der App ist die Verbindung noch eingerichtet.
-- [ ] Ein öffentliches Repo wird abgelehnt.
-- [ ] Mit einem gesperrten Token läuft die App weiter und bittet um einen neuen.
-- [ ] Die App verbindet sich mit keinem anderen Server als GitHub.
-- [ ] Im öffentlichen Repo stehen weder Token noch Name des privaten Repos.
+- [x] Ein öffentliches Repo wird abgelehnt.
+- [x] Mit einem gesperrten Token läuft die App weiter und bittet um einen neuen.
+- [x] Die App verbindet sich mit keinem anderen Server als GitHub.
+- [x] Im öffentlichen Repo stehen weder Token noch Name des privaten Repos.
