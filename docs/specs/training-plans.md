@@ -142,13 +142,13 @@ Geprüft wird in der installierten App auf einem echten Android-Handy, mit dem e
 
 **Scheibe 5**
 
-- [ ] Ein Template vom Handy lässt sich importieren, auch im Flugmodus.
-- [ ] Alle Wochen zeigen genau das, was in der Datei steht.
-- [ ] Eine fehlerhafte Datei wird mit verständlicher Stelle abgelehnt, und nichts ändert sich.
-- [ ] Derselbe Import ein zweites Mal fragt nach und verdoppelt nichts.
-- [ ] Ein gelöschtes Template ist auch nach einem Neustart weg.
-- [ ] Nach dem Löschen aller Websitedaten und neuem Verbinden sind Templates und Übungen wieder da.
-- [ ] Das Format ist im Repo beschrieben, das Beispiel nutzt jede Vorgabe einmal.
+- [x] Ein Template vom Handy lässt sich importieren, auch im Flugmodus.
+- [x] Alle Wochen zeigen genau das, was in der Datei steht.
+- [x] Eine fehlerhafte Datei wird mit verständlicher Stelle abgelehnt, und nichts ändert sich.
+- [x] Derselbe Import ein zweites Mal fragt nach und verdoppelt nichts.
+- [x] Ein gelöschtes Template ist auch nach einem Neustart weg.
+- [x] Nach dem Löschen aller Websitedaten und neuem Verbinden sind Templates und Übungen wieder da.
+- [x] Das Format ist im Repo beschrieben, das Beispiel nutzt jede Vorgabe einmal.
 
 **Scheibe 6**
 
