@@ -1,7 +1,9 @@
 import { Show } from "solid-js";
+import { FolderTest } from "../backup";
 import { AreaHeader } from "./AreaHeader";
 import { openArea } from "./areaHistory";
-import { areas, findArea, showsVersion } from "./areas";
+import { areas, findArea, isEmptyArea, showsFolderTest, showsVersion } from "./areas";
+import { EmptyNote } from "./EmptyNote";
 import { useNavigation } from "./navigation";
 import { NavigationBar } from "./NavigationBar";
 import { appVersion } from "./version";
@@ -14,6 +16,12 @@ export function Screen() {
     <div class="screen">
       <main class="area">
         <AreaHeader title={area().title} />
+        <Show when={isEmptyArea(area().id)}>
+          <EmptyNote />
+        </Show>
+        <Show when={showsFolderTest(area().id)}>
+          <FolderTest />
+        </Show>
         <Show when={showsVersion(area().id)}>
           <VersionLine version={appVersion} />
         </Show>

@@ -20,6 +20,14 @@ export function findArea(list: readonly Area[], id: AreaId): Area {
   return area;
 }
 
+export function isEmptyArea(id: AreaId): boolean {
+  return id !== "more";
+}
+
+export function showsFolderTest(id: AreaId): boolean {
+  return id === "more";
+}
+
 export function showsVersion(id: AreaId): boolean {
   return id === "more";
 }
