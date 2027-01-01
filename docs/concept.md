@@ -13,7 +13,7 @@ Kurzfassung der getroffenen Entscheidungen für Toom Training. Sie gelten für a
 
 ## Templates und Pläne
 
-- Templates werden als JSON importiert. Beim Start entsteht daraus ein Plan mit einer eigenen Kopie. Das Template wird dabei nie verändert.
+- Templates werden als JSON importiert oder in der App angelegt und bearbeitet. Beim Start entsteht daraus ein Plan mit einer eigenen Kopie. Das Template wird dabei nie verändert.
 - Ein Template läuft über mehrere Wochen mit wechselnden Vorgaben. Jede Woche ist einzeln ausgeschrieben. Laufzeit und Trainings pro Woche legt das Template fest.
 - Werte wie das 1RM haben im Template ein Feld und werden beim Start ausgefüllt. Sie bleiben änderbar und wirken nur auf künftige Trainings.
 - Der Plan folgt der Reihenfolge der Trainings, nicht dem Kalender.
@@ -80,4 +80,9 @@ Kurzfassung der getroffenen Entscheidungen für Toom Training. Sie gelten für a
 
 ## Noch offen
 
-Eigene Spezifikationen brauchen noch: Training durchführen, Regeln und Steigerung, Fortschritt, eigene Übungen, Templates in der App bearbeiten, Export und Import, Einstellungen.
+Eigene Spezifikationen brauchen noch: Training durchführen, Regeln und Steigerung, Fortschritt, Export und Import (auch von Templates), Einstellungen.
+
+Von Scheibe 7 (`docs/specs/template-editor.md`) bleiben offen:
+
+- Übungen verwalten: umbenennen, löschen, Anleitungs-Link, Ersatzübungen und Gewichtsschritt.
+- Im Editor: Aufwärmsätze, Übungen im Wechsel, Ziele, Hinweise, „später“-Werte, Prozent vom Topsatz, Körpergewicht, Startwert plus oder minus einer Zahl, Höhe, „je Seite“, Testversuche und Wochennamen.

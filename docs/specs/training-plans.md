@@ -25,7 +25,7 @@ Jedes Trainingsschema soll möglich sein, ohne die App zu ändern. Deshalb steht
 ## Grenzen
 
 - Noch kein Training: nichts abhaken, keine Pause, Heute bleibt leer.
-- Kein Bearbeiten und kein Neuanlegen von Templates in der App, also auch kein Knopf „+ Neu“.
+- Kein Bearbeiten und kein Neuanlegen von Templates in der App. Das kommt mit Scheibe 7, siehe `template-editor.md`.
 - Keine Übungsverwaltung. Übungen kommen nur mit dem Template in die App.
 - Keine Steigerung und keine Vorschläge. Das Template enthält dafür noch keine Regeln, sie kommen mit der Scheibe für Regeln dazu.
 - Noch kein Export von Plänen.
