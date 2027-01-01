@@ -2,7 +2,7 @@ import { Show } from "solid-js";
 import { ActionButton } from "./ActionButton";
 import { reopenQuestion } from "./backupActions";
 import { useBackup } from "./backupStore";
-import { sectionView } from "./backupView";
+import { saveStatusText, sectionView } from "./backupView";
 import { ConnectForm } from "./ConnectForm";
 import { connect, disconnect } from "./connecting";
 import { syncWithGithub } from "./syncing";
@@ -10,7 +10,7 @@ import { syncWithGithub } from "./syncing";
 /** Einrichten und Zustand der Sicherung, unter Mehr. */
 export function BackupSection() {
   const backup = useBackup();
-  const view = () => sectionView(backup.state);
+  const view = () => sectionView(backup.state, saveStatusText(backup.state));
   return (
     <section class="backup-section">
       <h2 class="backup-heading">Sicherung</h2>
@@ -21,6 +21,9 @@ export function BackupSection() {
         <p class="backup-strong">{view().repo}</p>
         <p class="backup-muted">{view().lastBackup}</p>
       </Show>
+      <p class="backup-muted" role="status">
+        {view().saveStatus}
+      </p>
       <Show when={view().problem}>
         <p role="status">{view().problem}</p>
       </Show>

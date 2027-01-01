@@ -1,11 +1,12 @@
 import { expect, test } from "vitest";
+import { emptyContent } from "../shared";
 import { type BackupState, initialState } from "./backupState";
 import { nextSnapshot } from "./snapshot";
 import { connectionStep, leaveStep, retryDelay, retryStep } from "./syncTiming";
 
 const connection = { repo: "konto/name", token: "github_pat_ERFUNDEN" };
 const stamp = { id: "a", savedAt: "2027-01-01T12:00:00.000Z" };
-const snapshot = nextSnapshot(undefined, { testEntry: "Erfunden" }, stamp);
+const snapshot = nextSnapshot(undefined, emptyContent, stamp);
 const pending: BackupState = { ...initialState, connection, snapshot };
 
 test("Ohne Verbindung wird nichts gesendet", () => {

@@ -15,8 +15,18 @@ export function writeTestRequest(repo: string): GithubRequest {
   };
 }
 
+/** Nur in dieser Form nennt GitHub auch bei Dateien über 1 MB die Fassung, dann ohne Inhalt. */
 export function readRequest(repo: string): GithubRequest {
-  return { method: "GET", path: `/repos/${repo}/contents/${fileName}` };
+  return {
+    method: "GET",
+    path: `/repos/${repo}/contents/${fileName}`,
+    accept: "application/vnd.github.object+json",
+  };
+}
+
+/** Liefert den Inhalt einer Fassung bis 100 MB. */
+export function blobRequest(repo: string, sha: string): GithubRequest {
+  return { method: "GET", path: `/repos/${repo}/git/blobs/${sha}` };
 }
 
 /** GitHub ersetzt die Datei nur, wenn sie noch genau die Fassung `sha` hat. */

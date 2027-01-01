@@ -1,4 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
+import { emptyContent } from "../shared";
 import { callGithub, type GithubReply } from "./github";
 import { acceptMissing, privacyProblem, readRemoteFile, replyProblem } from "./githubReplies";
 import { readRequest, uploadRequest } from "./githubRequests";
@@ -8,7 +9,11 @@ afterEach(() => vi.unstubAllGlobals());
 
 const token = "github_pat_ERFUNDEN";
 const stamp = { id: "a", savedAt: "2027-01-01T12:00:00.000Z" };
-const snapshot = nextSnapshot(undefined, { testEntry: "Grüße 💪" }, stamp);
+const snapshot = nextSnapshot(
+  undefined,
+  { ...emptyContent, exercises: [{ id: "a", name: "Grüße 💪", kind: "check" }] },
+  stamp,
+);
 
 function reply(status: number, body?: unknown, isLimited = false): GithubReply {
   return { status, body, isLimited };
@@ -51,13 +56,22 @@ test("Ein Stand kommt mit Umlauten und Emojis unverändert zurück", () => {
   });
 });
 
+test("Eine Sicherung mit dem alten Testeintrag bleibt lesbar", () => {
+  const old = { ...snapshot, format: 1, content: { testEntry: "Alt" } };
+  expect(readRemoteFile(file(JSON.stringify(old)))).toEqual({
+    condition: "valid",
+    snapshot: { ...snapshot, content: emptyContent },
+    sha: "s",
+  });
+});
+
 test("Fehlende, beschädigte und zu neue Sicherungen werden unterschieden", () => {
   expect(readRemoteFile(acceptMissing(reply(404))).condition).toBe("missing");
   expect(readRemoteFile(file(" \n")).condition).toBe("missing");
-  for (const text of ["{", "null", "[]", '{"format":1}', serializeSnapshot(snapshot).slice(0, 60)]) {
+  for (const text of ["{", "null", "[]", '{"format":1}', '{"format":2}', serializeSnapshot(snapshot).slice(0, 60)]) {
     expect(readRemoteFile(file(text))).toMatchObject({ condition: "damaged", sha: "s" });
   }
-  expect(readRemoteFile(file('{"format":2}')).condition).toBe("tooNew");
+  expect(readRemoteFile(file('{"format":3}')).condition).toBe("tooNew");
 });
 
 test("Eine nicht mitgelieferte Datei gilt nicht als beschädigt", () => {

@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { emptyContent, type AppContent } from "../shared";
 import {
   type BackupState,
   changedState,
@@ -14,8 +15,12 @@ import {
 import { nextSnapshot, supersede } from "./snapshot";
 
 const stamp = { id: "neu", savedAt: "2027-01-01T12:00:00.000Z" };
-const older = nextSnapshot(undefined, { testEntry: "Alt" }, { ...stamp, id: "alt" });
-const newer = nextSnapshot(older, { testEntry: "Neu" }, stamp);
+const oldContent: AppContent = {
+  ...emptyContent,
+  exercises: [{ id: "alt", name: "Alt", kind: "check" }],
+};
+const older = nextSnapshot(undefined, oldContent, { ...stamp, id: "alt" });
+const newer = nextSnapshot(older, emptyContent, stamp);
 const connection = { repo: "konto/name", token: "github_pat_ERFUNDEN" };
 const state: BackupState = { ...initialState, snapshot: newer, connection, repo: connection.repo };
 
@@ -25,7 +30,7 @@ test("Jede Änderung erhöht den Stand", () => {
 
 test("Ein behaltener Stand gilt danach als der neueste", () => {
   const kept = supersede(older, { ...newer, revision: 9 }, { ...stamp, id: "behalten" });
-  expect(kept).toMatchObject({ id: "behalten", revision: 10, content: { testEntry: "Alt" } });
+  expect(kept).toMatchObject({ id: "behalten", revision: 10, content: oldContent });
 });
 
 test("Nur ein neuerer gespeicherter Stand wird übernommen", () => {

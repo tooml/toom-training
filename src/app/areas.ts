@@ -24,7 +24,7 @@ export function isEmptyArea(id: AreaId): boolean {
   return id !== "more";
 }
 
-export function showsTestEntry(id: AreaId): boolean {
+export function showsBackup(id: AreaId): boolean {
   return id === "more";
 }
 

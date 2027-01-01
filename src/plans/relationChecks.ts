@@ -1,5 +1,5 @@
 import type { Issue } from "./issue";
-import type { Exercise, Reps, StartValue, Weight, Workout, WorkoutExercise } from "./template";
+import type { Exercise, Reps, StartValue, Weight, Workout, WorkoutExercise } from "../shared";
 import type { Part } from "./templateParts";
 
 /** Zusammenhänge prüft die App erst, wenn jedes Feld für sich stimmt. */

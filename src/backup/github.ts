@@ -1,6 +1,8 @@
 export type GithubRequest = {
   readonly method: "GET" | "POST" | "PUT";
   readonly path: string;
+  /** Gewünschte Form der Antwort, wenn die übliche nicht reicht. */
+  readonly accept?: string;
   readonly body?: unknown;
 };
 
@@ -17,7 +19,7 @@ export async function callGithub(token: string, request: GithubRequest): Promise
     const response = await fetch(`https://api.github.com${request.path}`, {
       method: request.method,
       headers: {
-        Accept: "application/vnd.github+json",
+        Accept: request.accept ?? "application/vnd.github+json",
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
         "X-GitHub-Api-Version": "2026-03-10",

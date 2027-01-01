@@ -3,8 +3,10 @@ import type { RemoteFile } from "./githubReplies";
 import type { Snapshot } from "./snapshot";
 import { decideSync, type SyncBasis } from "./syncDecision";
 
-function snapshotWith(id: string, testEntry = id): Snapshot {
-  return { format: 1, id, revision: 1, savedAt: "2027-01-01T12:00:00.000Z", content: { testEntry } };
+function snapshotWith(id: string, exerciseId = id): Snapshot {
+  const exercises = [{ id: exerciseId, name: "Erfunden", kind: "check" }] as const;
+  const content = { templates: [], exercises };
+  return { format: 2, id, revision: 1, savedAt: "2027-01-01T12:00:00.000Z", content };
 }
 
 function remote(snapshot: Snapshot): RemoteFile {

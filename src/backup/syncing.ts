@@ -10,16 +10,10 @@ import type { Backup } from "./backupStore";
 import { type Connection, requireConnection } from "./connection";
 import { dispatch, type Failure, guard, inOrder } from "./flow";
 import { callGithub } from "./github";
-import {
-  acceptMissing,
-  privacyProblem,
-  readRemoteFile,
-  type RemoteFile,
-  replyProblem,
-  uploadedSha,
-} from "./githubReplies";
-import { readRequest, repoRequest, uploadRequest } from "./githubRequests";
+import { privacyProblem, type RemoteFile, replyProblem, uploadedSha } from "./githubReplies";
+import { repoRequest, uploadRequest } from "./githubRequests";
 import { isTemporary, problemOf, requireNoProblem } from "./problems";
+import { readRemote } from "./remoteReading";
 import { saveInApp } from "./saving";
 import { createStamp, serializeSnapshot, type Snapshot } from "./snapshot";
 import { ensureSnapshot, requireSnapshot } from "./snapshotChecks";
@@ -78,13 +72,6 @@ async function checkPrivacy(connection: Connection): Promise<void> {
   const reply = await callGithub(connection.token, repoRequest(connection.repo));
   requireNoProblem(replyProblem(reply));
   requireNoProblem(privacyProblem(reply));
-}
-
-async function readRemote(connection: Connection): Promise<RemoteFile> {
-  const reply = await callGithub(connection.token, readRequest(connection.repo));
-  const accepted = acceptMissing(reply);
-  requireNoProblem(replyProblem(accepted));
-  return readRemoteFile(accepted);
 }
 
 async function restoreBackup(backup: Backup, snapshot: Snapshot): Promise<void> {

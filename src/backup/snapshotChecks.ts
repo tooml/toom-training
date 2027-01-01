@@ -1,3 +1,4 @@
+import { emptyContent } from "../shared";
 import type { Snapshot, Stamp } from "./snapshot";
 
 export function requireSnapshot(snapshot: Snapshot | undefined): Snapshot {
@@ -9,5 +10,5 @@ export function requireSnapshot(snapshot: Snapshot | undefined): Snapshot {
 
 /** Hat die App noch nichts, beginnt sie mit einem leeren Stand. */
 export function ensureSnapshot(snapshot: Snapshot | undefined, stamp: Stamp): Snapshot {
-  return snapshot ?? { format: 1, ...stamp, revision: 1, content: { testEntry: "" } };
+  return snapshot ?? { format: 2, ...stamp, revision: 1, content: emptyContent };
 }

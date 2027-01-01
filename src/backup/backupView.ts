@@ -13,6 +13,7 @@ export type SectionView = {
   readonly isConnected: boolean;
   readonly repo: string;
   readonly enteredRepo: string;
+  readonly saveStatus: string;
   readonly lastBackup: string;
   readonly problem: string;
   readonly canRetry: boolean;
@@ -23,7 +24,7 @@ export type SectionView = {
   readonly connectLabel: string;
 };
 
-export function sectionView(state: BackupState): SectionView {
+export function sectionView(state: BackupState, saveStatus: string): SectionView {
   const time = new Date(state.uploadedAt ?? "");
   const needsInput =
     !state.connection || ["token", "forbidden", "notFound"].includes(state.problem);
@@ -31,6 +32,7 @@ export function sectionView(state: BackupState): SectionView {
     isConnected: state.connection !== undefined,
     repo: state.connection?.repo ?? "",
     enteredRepo: state.enteredRepo ?? state.connection?.repo ?? "",
+    saveStatus,
     lastBackup: Number.isNaN(time.getTime())
       ? "Noch nichts gesichert."
       : `Letzte Sicherung: ${time.toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })}`,
@@ -60,7 +62,12 @@ export function questionView(state: BackupState): QuestionView {
     const time = Number.isNaN(date.getTime())
       ? "Zeitpunkt unbekannt"
       : date.toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "medium" });
-    return { time, entry: snapshot?.content.testEntry || "Kein Eintrag" };
+    const templates = snapshot?.content.templates.length ?? 0;
+    const exercises = snapshot?.content.exercises.length ?? 0;
+    const entry =
+      `${templates} ${templates === 1 ? "Template" : "Templates"}, ` +
+      `${exercises} ${exercises === 1 ? "Übung" : "Übungen"}`;
+    return { time, entry };
   }) as [SnapshotLabel, SnapshotLabel];
   return {
     isDamaged: state.question?.kind === "damaged",
@@ -79,14 +86,12 @@ export function bannerText(state: BackupState): string {
   return !isTemporary || isOverdue || state.question ? "Sicherung ausstehend" : "";
 }
 
-export type EntryView = { readonly text: string; readonly status: string };
-
-export function entryView(state: BackupState): EntryView {
+/** Wo der aktuelle Stand schon sicher liegt. */
+export function saveStatusText(state: BackupState): string {
   const id = state.snapshot?.id;
-  const text = state.snapshot?.content.testEntry ?? "";
-  if (state.saveError) return { text, status: `In der App nicht gespeichert. ${state.saveError}` };
-  if (!id) return { text, status: "Noch nichts gespeichert." };
-  if (id !== state.storedId) return { text, status: "Wird gespeichert …" };
-  if (id !== state.uploadedId) return { text, status: "In der App gespeichert." };
-  return { text, status: "In der App und bei GitHub gespeichert." };
+  if (state.saveError) return `In der App nicht gespeichert. ${state.saveError}`;
+  if (!id) return "Noch nichts gespeichert.";
+  if (id !== state.storedId) return "Wird gespeichert …";
+  if (id !== state.uploadedId) return "In der App gespeichert.";
+  return "In der App und bei GitHub gespeichert.";
 }

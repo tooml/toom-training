@@ -1,8 +1,8 @@
 import { Show } from "solid-js";
-import { BackupBanner, BackupSection, TestEntry } from "../backup";
+import { BackupBanner, BackupSection } from "../backup";
 import { AreaHeader } from "./AreaHeader";
 import { openArea } from "./areaHistory";
-import { areas, findArea, isEmptyArea, showsTestEntry, showsVersion } from "./areas";
+import { areas, findArea, isEmptyArea, showsBackup, showsVersion } from "./areas";
 import { EmptyNote } from "./EmptyNote";
 import { useNavigation } from "./navigation";
 import { NavigationBar } from "./NavigationBar";
@@ -20,8 +20,7 @@ export function Screen() {
         <Show when={isEmptyArea(area().id)}>
           <EmptyNote />
         </Show>
-        <Show when={showsTestEntry(area().id)}>
-          <TestEntry />
+        <Show when={showsBackup(area().id)}>
           <BackupSection />
         </Show>
         <Show when={showsVersion(area().id)}>

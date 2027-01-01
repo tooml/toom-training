@@ -73,6 +73,7 @@ In der App:
 | Repo wurde öffentlich | Die App lädt nichts mehr hoch und sagt deutlich, warum. |
 | GitHub ist gestört oder bremst | Die App wartet und versucht es später wieder. |
 | Hochladen bricht ab | Die bisherige Sicherung bleibt heil. Die App prüft beim nächsten Versuch, was angekommen ist. |
+| Sicherung ist größer als 1 MB | GitHub liefert den Inhalt erst auf eine zweite Anfrage. Die App stellt sie von selbst, das geht bis 100 MB. |
 | Sicherung ist beschädigt oder unlesbar | Die App meldet es und überschreibt nichts ungefragt. Ältere Stände stehen im Verlauf des Repos. |
 | Sicherung stammt von einer neueren App-Version | Die App ändert nichts und bittet, sie zu aktualisieren. |
 | Update von Scheibe 3 | Der Eintrag in der App bleibt. Der Ordner wird vergessen, die Dateien darin bleiben liegen. |

@@ -9,7 +9,7 @@ import {
   findWrongStartValues,
   soundParts,
 } from "./relationChecks";
-import type { Template } from "./template";
+import type { Template } from "../shared";
 import { listParts } from "./templateParts";
 
 export type TemplateReading =

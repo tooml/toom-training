@@ -1,3 +1,4 @@
+import type { AppContent } from "../shared";
 import {
   changedState,
   keptState,
@@ -13,6 +14,7 @@ import { recallRecord } from "./recordMemory";
 import { saveInApp } from "./saving";
 import { createStamp, nextSnapshot, type Snapshot, supersede } from "./snapshot";
 import { ensureSnapshot, requireSnapshot } from "./snapshotChecks";
+import { listSavedSnapshots, readSnapshot, replaceSnapshots } from "./snapshotReading";
 import { syncSoon, syncWithGithub } from "./syncing";
 
 /** Beim Start und bei jeder Rückkehr. Ohne geladene Daten geht es nicht weiter. */
@@ -24,9 +26,9 @@ export async function openBackup(backup: Backup): Promise<void> {
   await guard(protectFromEviction, () => undefined);
 }
 
-export async function changeEntry(backup: Backup, testEntry: string): Promise<void> {
+export async function changeContent(backup: Backup, content: AppContent): Promise<void> {
   const state = backup.current();
-  const snapshot = nextSnapshot(state.snapshot, { testEntry }, createStamp());
+  const snapshot = nextSnapshot(state.snapshot, content, createStamp());
   backup.update(changedState(state, snapshot));
   syncSoon(backup);
   await saveInApp(backup);
@@ -67,7 +69,9 @@ export async function overwriteDamaged(backup: Backup): Promise<void> {
 }
 
 async function loadAndSync(backup: Backup): Promise<void> {
-  const record = await recallRecord();
+  const saved = await recallRecord();
+  const snapshots = listSavedSnapshots(saved).map(readSnapshot);
+  const record = replaceSnapshots(saved, snapshots);
   const connection = await recallConnection();
   backup.update(loadedState(backup.current(), record, connection, createStamp()));
   await syncWithGithub(backup);
