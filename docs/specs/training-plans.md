@@ -34,7 +34,7 @@ Jedes Trainingsschema soll möglich sein, ohne die App zu ändern. Deshalb steht
 
 ## Was ein Template enthält
 
-Das genaue JSON-Format wird mit Scheibe 5 festgelegt und im Repo beschrieben, mit einem erfundenen Beispiel, das jede Vorgabe einmal nutzt. Es hat eine Versionsnummer.
+Das genaue JSON-Format steht in `docs/template-format.md`, ein erfundenes Beispiel, das jede Vorgabe einmal nutzt, in `docs/examples/template.json`. Es hat eine Versionsnummer.
 
 - **Template:** feste ID, Name, Kurzbeschreibung, Ziele, Werte für den Start, Übungen und alle Wochen.
 - **Ziele:** Bezeichnung und Zielwert, z. B. „Kniebeuge, 1 × 100 kg“.
@@ -43,23 +43,24 @@ Das genaue JSON-Format wird mit Scheibe 5 festgelegt und im Repo beschrieben, mi
 - **Training:** Name und Übungen in fester Reihenfolge. Zwei Übungen können als Wechsel zusammengehören.
 - **Übung im Training:** Aufwärmsätze, Arbeitssätze, Pause und auf Wunsch ein Hinweis, z. B. warum sie so geplant ist. Aufwärmsätze sind markiert.
 - **Sätze:** normal, Topsatz, Satz nach dem Topsatz oder Testversuch.
-- **Übungen:** feste ID, Name, Art und auf Wunsch Anleitungs-Link und Ersatzübungen. Arten sind Gewicht × Wiederholungen, nur Wiederholungen (auf Wunsch mit Höhe), Strecke (mit Gewicht), Abhaken (auf Wunsch mit Dauer) und Zeit halten. Link und Ersatzübungen werden gespeichert, aber erst im Training angezeigt.
+- **Übungen:** feste ID, Name, Art und auf Wunsch Gewichtsschritt, Anleitungs-Link und Ersatzübungen. Arten sind Gewicht × Wiederholungen, nur Wiederholungen (auf Wunsch mit Höhe), Strecke (mit Gewicht), Abhaken (auf Wunsch mit Dauer) und Zeit halten. Link und Ersatzübungen werden gespeichert, aber erst im Training angezeigt.
 
 Vorgaben für einen Satz:
 
 | Vorgabe | Möglich ist |
 | --- | --- |
-| Gewicht | Prozent von einem Startwert, Startwert plus oder minus kg, feste kg, ohne Vorgabe |
+| Gewicht | Prozent von einem Startwert, Startwert plus oder minus kg, feste kg, Prozent vom Topsatz, ohne Vorgabe |
 | Körpergewicht | ohne Zusatz, festes Zusatzgewicht oder Zusatzgewicht als Startwert plus oder minus kg |
 | Aufwärmgewicht | wie Gewicht, dazu Prozent vom ersten Arbeitsgewicht der Übung |
 | Wiederholungen | feste Zahl, Bereich, so viele wie möglich oder Startwert plus oder minus eine Zahl, auf Wunsch je Seite |
 | Reserve (RIR) | Zahl oder Bereich, auch zusätzlich zum Gewicht |
-| Statt Wiederholungen | Zeit oder Strecke |
+| Statt Wiederholungen | Zeit oder Strecke, auf Wunsch je Seite |
 
 ## Gewichte berechnen
 
 - Gerundet wird auf den nächsten Gewichtsschritt der Übung. Ohne Angabe sind das 2,5 kg. Genau in der Mitte wird aufgerundet.
 - Beispiel: 77 % von 110 kg sind 84,7 kg, der Plan zeigt 85 kg.
+- „Prozent vom Topsatz“ rechnet mit dem gerundeten Gewicht des letzten Topsatzes davor in derselben Übung. Steht dieses Gewicht noch nicht fest, zeigt der Plan nur die Vorgabe, z. B. „90 % vom Topsatz“.
 - Das Zusatzgewicht wird nie kleiner als 0. Der Plan zeigt dann „ohne Zusatzgewicht“.
 - Fehlt ein „später“-Wert, zeigt der Plan „Startgewicht finden“ und den Richtwert, falls es einen gibt.
 - Gleiche Werte ergeben immer dasselbe Ergebnis.
@@ -111,6 +112,8 @@ Farben, Schrift, Leiste und Querformat wie in `offline-app.md`. Große Knöpfe s
 - Geänderte Startwerte gelten für alle noch nicht erledigten Trainings. Frühere Werte bleiben mit Datum gespeichert.
 - Die Zurück-Taste führt von einer Unterseite zur Seite davor, erst danach zu Heute.
 - Templates, Übungen und Pläne werden sofort in der App gespeichert und wie in `github-backup.md` gesichert, in derselben Datei. Der Testeintrag unter Mehr fällt mit Scheibe 5 weg.
+- Ob alles gespeichert ist, steht unter Mehr bei „Sicherung“. Klappt das Speichern beim Import nicht, sagt es die Import-Seite.
+- Die Auswahl „Welcher Stand gilt?“ nennt je Stand die Zahl der Templates und Übungen.
 
 ## Sonderfälle
 
@@ -118,9 +121,10 @@ Farben, Schrift, Leiste und Querformat wie in `offline-app.md`. Große Knöpfe s
 | --- | --- |
 | Datei ist kein JSON oder kein Template | Die App sagt es und speichert nichts. |
 | Angabe fehlt, ist falsch oder der App unbekannt | Die App nennt die Stelle, z. B. „Woche 3, Tag 2, Kniebeuge: Wiederholungen fehlen“. Gespeichert wird nur ein fehlerfreies Template. |
+| „Prozent vom Topsatz“ ohne Topsatz davor in derselben Übung | Die App nennt die Stelle und speichert nichts. |
 | Template braucht eine neuere App-Version | Die App bittet um ein Update und speichert nichts. |
 | Ein Template mit derselben ID ist schon da | Die App fragt „Ersetzen“ oder „Abbrechen“. Pläne bleiben, wie sie sind. |
-| Übung ist schon bekannt | Sie bleibt unverändert, auch wenn Name oder Link in der Datei anders sind. Die App weist darauf hin. |
+| Übung ist schon bekannt | Sie bleibt unverändert, auch wenn Name oder Link in der Datei anders sind. Die App weist darauf hin. Zum Korrigieren bekommt die Übung in der Datei eine neue ID. |
 | Bekannte Übung hat in der Datei eine andere Art | Die App meldet den Widerspruch und speichert nichts. |
 | Template wird gelöscht | Pläne daraus und alle Übungen bleiben. |
 | Startwert fehlt oder ist keine positive Zahl | Die App markiert das Feld. Nur „später“-Werte dürfen leer bleiben. 0 ist bei Zusatzgewicht erlaubt. |
@@ -129,6 +133,7 @@ Farben, Schrift, Leiste und Querformat wie in `offline-app.md`. Große Knöpfe s
 | Plan wird beendet | Er bleibt als „Abgeschlossen“ sichtbar und lässt sich nicht fortsetzen. |
 | App wird beim Import oder Start geschlossen | Es entsteht kein halbes Template und kein halber Plan. |
 | Die Sicherung enthält nur den alten Testeintrag | Sie lässt sich weiter lesen. Die App startet ohne Templates und Pläne. |
+| Eine ältere App-Version findet eine Sicherung mit Templates | Sie ändert nichts und bittet um ein Update. |
 | Kein Internet | Alles funktioniert, nur das Hochladen wird nachgeholt. |
 
 ## Fertig, wenn …

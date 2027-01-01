@@ -1,0 +1,144 @@
+{
+  "format": "toom-training-template",
+  "version": 1,
+  "id": "beispiel-kraft",
+  "name": "Beispiel Kraft",
+  "description": "Erfundenes Beispiel, das jede Vorgabe zeigt. Kein Trainingsplan.",
+  "goals": [
+    { "name": "Kniebeuge", "target": "1 × 100 kg" },
+    { "name": "Liegestütz", "target": "30 Wiederholungen" }
+  ],
+  "startValues": [
+    { "id": "squat-1rm", "name": "Kniebeuge 1RM", "unit": "kg" },
+    { "id": "pull-up-extra", "name": "Klimmzug Zusatzgewicht", "unit": "kg" },
+    { "id": "push-up-max", "name": "Liegestütz Maximum", "unit": "reps" },
+    { "id": "row-start", "name": "Rudern Startgewicht", "unit": "kg", "later": true, "guide": { "from": 20, "to": 30 } },
+    { "id": "carry-start", "name": "Koffertragen Startgewicht", "unit": "kg", "later": true, "guide": 16 },
+    { "id": "curl-start", "name": "Curl Startgewicht", "unit": "kg", "later": true }
+  ],
+  "exercises": [
+    { "id": "squat", "name": "Kniebeuge", "kind": "weightReps", "link": "https://example.com/kniebeuge", "alternatives": ["goblet-squat"] },
+    { "id": "goblet-squat", "name": "Goblet Squat", "kind": "weightReps", "weightStep": 4 },
+    { "id": "bench-press", "name": "Bankdrücken", "kind": "weightReps" },
+    { "id": "pull-up", "name": "Klimmzug", "kind": "weightReps", "weightStep": 1.25 },
+    { "id": "row", "name": "Rudern einarmig", "kind": "weightReps", "weightStep": 2 },
+    { "id": "curl", "name": "Curl", "kind": "weightReps", "weightStep": 1 },
+    { "id": "push-up", "name": "Liegestütz", "kind": "reps" },
+    { "id": "box-jump", "name": "Kastensprung", "kind": "reps" },
+    { "id": "suitcase-carry", "name": "Koffertragen", "kind": "distance", "weightStep": 4 },
+    { "id": "side-plank", "name": "Seitstütz", "kind": "hold" },
+    { "id": "mobility", "name": "Beweglichkeit Hüfte", "kind": "check" },
+    { "id": "walk", "name": "Lockeres Gehen", "kind": "check" }
+  ],
+  "weeks": [
+    {
+      "workouts": [
+        {
+          "name": "Tag A",
+          "exercises": [
+            { "exercise": "mobility", "sets": [{ "type": "normal" }], "restSeconds": 0 },
+            {
+              "exercise": "squat",
+              "warmup": [
+                { "reps": 8, "weight": { "type": "fixed", "kg": 20 } },
+                { "reps": 5, "weight": { "type": "firstSet", "percent": 50 } },
+                { "reps": 3, "weight": { "type": "percent", "startValue": "squat-1rm", "percent": 65 } }
+              ],
+              "sets": [
+                { "type": "top", "reps": 3, "weight": { "type": "percent", "startValue": "squat-1rm", "percent": 82 }, "rir": 2 },
+                { "type": "backoff", "count": 3, "reps": 5, "weight": { "type": "percent", "startValue": "squat-1rm", "percent": 77 } }
+              ],
+              "restSeconds": 180,
+              "note": "Erst ein schwerer Satz, danach leichter für mehr Wiederholungen."
+            },
+            {
+              "exercise": "row",
+              "pair": "A",
+              "sets": [
+                { "type": "normal", "count": 3, "reps": { "from": 8, "to": 12 }, "perSide": true, "weight": { "type": "startValue", "startValue": "row-start", "add": 0 }, "rir": { "from": 1, "to": 2 } }
+              ],
+              "restSeconds": 60
+            },
+            {
+              "exercise": "push-up",
+              "pair": "A",
+              "sets": [
+                { "type": "normal", "count": 2, "reps": { "startValue": "push-up-max", "add": -3 } },
+                { "type": "normal", "reps": "max" }
+              ],
+              "restSeconds": 60
+            },
+            { "exercise": "walk", "sets": [{ "type": "normal", "seconds": 600 }], "restSeconds": 0 }
+          ]
+        },
+        {
+          "name": "Tag B",
+          "exercises": [
+            {
+              "exercise": "box-jump",
+              "sets": [{ "type": "normal", "count": 3, "reps": 3, "heightCm": 50 }],
+              "restSeconds": 90
+            },
+            {
+              "exercise": "bench-press",
+              "sets": [
+                { "type": "top", "reps": 5, "rir": 2 },
+                { "type": "backoff", "count": 2, "reps": 8, "weight": { "type": "topSet", "percent": 90 } }
+              ],
+              "restSeconds": 150,
+              "note": "Das Gewicht für den Topsatz nach Gefühl wählen."
+            },
+            {
+              "exercise": "pull-up",
+              "warmup": [{ "reps": 3, "weight": { "type": "bodyweight" } }],
+              "sets": [
+                { "type": "top", "reps": 5, "weight": { "type": "bodyweight", "added": { "type": "startValue", "startValue": "pull-up-extra", "add": 2.5 } } },
+                { "type": "backoff", "count": 2, "reps": 5, "weight": { "type": "bodyweight", "added": { "type": "fixed", "kg": 5 } } }
+              ],
+              "restSeconds": 150
+            },
+            {
+              "exercise": "curl",
+              "sets": [{ "type": "normal", "count": 2, "reps": 12, "weight": { "type": "startValue", "startValue": "curl-start", "add": 1 } }],
+              "restSeconds": 60
+            },
+            {
+              "exercise": "suitcase-carry",
+              "sets": [{ "type": "normal", "count": 3, "meters": 30, "perSide": true, "weight": { "type": "startValue", "startValue": "carry-start", "add": 0 } }],
+              "restSeconds": 60
+            },
+            {
+              "exercise": "side-plank",
+              "sets": [{ "type": "normal", "count": 2, "seconds": 30, "perSide": true }],
+              "restSeconds": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Testwoche",
+      "workouts": [
+        {
+          "name": "Test",
+          "exercises": [
+            {
+              "exercise": "squat",
+              "warmup": [{ "reps": 5, "weight": { "type": "firstSet", "percent": 60 } }],
+              "sets": [
+                { "type": "test", "reps": 1, "weight": { "type": "percent", "startValue": "squat-1rm", "percent": 100 } },
+                { "type": "test", "reps": 1, "weight": { "type": "startValue", "startValue": "squat-1rm", "add": 2.5 } }
+              ],
+              "restSeconds": 240
+            },
+            {
+              "exercise": "push-up",
+              "sets": [{ "type": "test", "reps": "max" }],
+              "restSeconds": 120
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

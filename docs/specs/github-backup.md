@@ -7,7 +7,7 @@ Scheibe 4: Die App speichert weiter jede Änderung sofort in sich selbst und lä
 - Unter Mehr wird die Sicherung einmal eingerichtet: Repo und Token eintragen, fertig.
 - Danach sichert die App im Hintergrund, ohne Frage und ohne Tipp.
 - Ist die App leer, holt sie nach dem Einrichten alles aus dem Repo zurück.
-- Gesichert wird weiter nur der Testeintrag unter Mehr.
+- Gesichert wird weiter nur der Testeintrag unter Mehr. Ab Scheibe 5 ersetzen ihn Templates und Übungen, siehe `training-plans.md`.
 - Der Ordnerzugriff und der Zugriffs-Bildschirm fallen weg.
 
 ## Warum
@@ -56,7 +56,7 @@ In der App:
 
 ## Anzeige
 
-- Unter dem Testeintrag steht, ob er schon in der App und bei GitHub gespeichert ist.
+- Unter dem Testeintrag steht, ob er schon in der App und bei GitHub gespeichert ist. Ab Scheibe 5 steht das im Abschnitt „Sicherung“.
 - Fehlt nur kurz das Internet, stört die App nicht. „Sicherung ausstehend“ steht oben in jedem Bereich, wenn eine Änderung länger als einen Tag nicht hochgeladen ist oder etwas zu tun ist, z. B. ein neuer Token.
 - Ist noch nichts eingerichtet, steht dort „Keine Sicherung eingerichtet“. Ein Tipp auf den Hinweis öffnet Mehr.
 
