@@ -50,16 +50,22 @@ Später sollen Vorlagen für Pläne, Fortschritte und Einstellungen der App als 
 
 Geprüft wird in der installierten App auf einem echten Android-Handy. Jeder Punkt bekommt ein Ergebnis: geht, geht mit Einschränkung oder geht nicht. Auch „geht nicht“ schließt die Scheibe ab, wenn es am Browser liegt und nicht an der App.
 
-- [ ] Ein lokaler Ordner lässt sich auswählen.
-- [ ] Die Testdatei wird geschrieben und ist in einer Dateien-App am Handy zu sehen.
-- [ ] Erneutes Schreiben ersetzt die Datei, ohne eine zweite anzulegen.
-- [ ] Die App liest den geschriebenen Inhalt.
-- [ ] Die App liest den neuen Inhalt, nachdem die Datei außerhalb der App geändert wurde.
-- [ ] Schreiben und Lesen klappen im Flugmodus.
-- [ ] Nach dem Schließen der App ist der Ordner noch bekannt. Festgehalten ist, ob die Erlaubnis noch gilt.
-- [ ] Dasselbe ist nach einem Neustart des Handys geprüft.
+- [x] Ein lokaler Ordner lässt sich auswählen. **Geht.**
+- [x] Die Testdatei wird geschrieben und ist in einer Dateien-App am Handy zu sehen. **Geht.**
+- [x] Erneutes Schreiben ersetzt die Datei, ohne eine zweite anzulegen. **Geht.**
+- [x] Die App liest den geschriebenen Inhalt. **Geht.**
+- [x] Die App liest den neuen Inhalt, nachdem die Datei außerhalb der App geändert wurde. **Geht.**
+- [x] Schreiben und Lesen klappen im Flugmodus. **Geht.**
+- [x] Nach dem Schließen der App ist der Ordner noch bekannt. Festgehalten ist, ob die Erlaubnis noch gilt. **Geht mit Einschränkung:** Der Ordner ist bekannt, der Zugriff muss neu erlaubt werden.
+- [x] Dasselbe ist nach einem Neustart des Handys geprüft. **Geht mit derselben Einschränkung.**
 - [ ] Dasselbe ist nach einem Update der App geprüft.
 
 ## Ergebnis
 
-Noch offen. Festgehalten werden die Ergebnisse je Punkt, Android- und Chrome-Version und die Empfehlung für die Speicherung.
+Lesen und Schreiben klappt, solange die App offen ist. Nach jedem Neuladen und jedem neuen Start muss der Zugriff aber von Hand erlaubt werden.
+
+- **Ursache:** Chrome merkt sich die Erlaubnis für Ordner auf Android nicht. Im [Quelltext von Chromium](https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc) ist das als noch nicht umgesetzt vermerkt (Stand 2027-01-01). Die App kann das nicht umgehen.
+- **Andere Browser:** In einem anderen Browser auf Chromium-Basis ging der Ordnerzugriff nicht. Das ist hinnehmbar, Ziel ist Chrome.
+- **Android- und Chrome-Version:** noch offen.
+
+**Empfehlung:** Die App speichert jede Änderung in sich selbst und zusätzlich im Ordner. In der App geht das immer, auch ohne Erlaubnis. Für den Ordner genügt ein Tipp nach jedem Start. So bleiben die Daten erhalten, auch wenn in Chrome alles gelöscht wird. Die Einzelheiten stehen in `storage.md`.
