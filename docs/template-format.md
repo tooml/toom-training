@@ -34,7 +34,7 @@ Version 1. Ein Template ist eine JSON-Datei. `docs/examples/template.json` nutzt
 | `id`, `name` | feste ID und Name |
 | `unit` | `"kg"` oder `"reps"` (Wiederholungen) |
 | `later` | freiwillig, `true`: Der Wert wird erst im Training gefunden. |
-| `guide` | freiwillig, nur mit `later`: Richtwert als Zahl oder Bereich |
+| `guide` | freiwillig, nur mit `later`: Richtwert als Zahl über 0 oder Bereich |
 
 **Übung**
 
@@ -42,7 +42,7 @@ Version 1. Ein Template ist eine JSON-Datei. `docs/examples/template.json` nutzt
 | --- | --- |
 | `id`, `name` | feste ID und Name |
 | `kind` | Art, siehe unten |
-| `weightStep` | freiwillig, kleinster Gewichtsschritt in kg, sonst 2,5. Nur bei `weightReps` und `distance`. |
+| `weightStep` | freiwillig, kleinster Gewichtsschritt in kg (über 0), sonst 2,5. Nur bei `weightReps` und `distance`. |
 | `link` | freiwillig, Anleitung, beginnt mit `https://` |
 | `alternatives` | freiwillig, IDs von Ersatzübungen aus derselben Datei |
 
