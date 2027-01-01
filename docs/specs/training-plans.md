@@ -63,7 +63,7 @@ Vorgaben für einen Satz:
 - „Prozent vom Topsatz“ rechnet mit dem gerundeten Gewicht des letzten Topsatzes davor in derselben Übung. Steht dieses Gewicht noch nicht fest, zeigt der Plan nur die Vorgabe, z. B. „90 % vom Topsatz“.
 - Ein berechnetes Gewicht ist mindestens ein Gewichtsschritt, berechnete Wiederholungen sind mindestens 1.
 - Das Zusatzgewicht wird nie kleiner als 0. Der Plan zeigt dann „ohne Zusatzgewicht“.
-- Fehlt ein „später“-Wert, zeigt der Plan „Startgewicht finden“, bei Wiederholungen „Startwert finden“, und den Richtwert, falls es einen gibt.
+- Fehlt ein „später“-Wert, zeigt der Plan „Startgewicht finden“, bei Wiederholungen „Startwert finden“, und den Richtwert, falls es einen gibt. Ist das Gewicht ein Prozentwert davon, zeigt er nur die Vorgabe, z. B. „70 % von Kniebeuge 1RM“, weil der Richtwert für den vollen Wert gilt.
 - Gleiche Werte ergeben immer dasselbe Ergebnis.
 
 ## Layout
