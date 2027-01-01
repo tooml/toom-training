@@ -88,7 +88,7 @@ Geprüft wird in der installierten App auf einem echten Android-Handy.
 - [x] Wird die App direkt nach einer Änderung beendet, geht die Änderung nicht verloren.
 - [x] Nach dem Löschen aller Websitedaten ist der Testeintrag nach dem Verbinden wieder da.
 - [x] Nach Deinstallation und Neuinstallation ist er auf demselben Weg wieder da.
-- [ ] Nach einem Neustart des Handys und nach einem Update der App ist die Verbindung noch eingerichtet.
+- [x] Nach einem Neustart des Handys und nach einem Update der App ist die Verbindung noch eingerichtet.
 - [x] Ein öffentliches Repo wird abgelehnt.
 - [x] Mit einem gesperrten Token läuft die App weiter und bittet um einen neuen.
 - [x] Die App verbindet sich mit keinem anderen Server als GitHub.
