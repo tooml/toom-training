@@ -18,7 +18,7 @@ Chrome fragt auf Android nach jedem Start neu, ob die App in den Ordner schreibe
 
 - **Nicht verschlüsselt:** Die Daten liegen lesbar im privaten Repo. Lesen kann sie, wer Zugang zum GitHub-Konto oder zum Token hat, und technisch auch GitHub. Eine Verschlüsselung ist eine mögliche spätere Scheibe.
 - Die App verbindet sich nur mit `api.github.com`, und nur wenn die Sicherung eingerichtet ist.
-- Noch keine Pläne, Fortschritte oder Einstellungen.
+- Noch keine Fortschritte oder Einstellungen. Pläne kommen mit Scheibe 6 dazu, siehe `training-plans.md`.
 - Kein Abgleich zwischen mehreren Geräten. Die App erkennt einen fremden Stand, führt aber nichts zusammen.
 - Ältere Stände stehen im Verlauf des Repos. Die App zeigt sie nicht an.
 - Was noch nicht hochgeladen ist, geht verloren, wenn genau dann die Daten in Chrome gelöscht werden.

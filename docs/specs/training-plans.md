@@ -58,11 +58,12 @@ Vorgaben für einen Satz:
 
 ## Gewichte berechnen
 
-- Gerundet wird auf den nächsten Gewichtsschritt der Übung. Ohne Angabe sind das 2,5 kg. Genau in der Mitte wird aufgerundet.
+- Gerundet wird auf den nächsten Gewichtsschritt der Übung. Ohne Angabe sind das 2,5 kg. Genau in der Mitte wird aufgerundet. Feste kg werden nicht gerundet, sie erscheinen wie in der Datei.
 - Beispiel: 77 % von 110 kg sind 84,7 kg, der Plan zeigt 85 kg.
 - „Prozent vom Topsatz“ rechnet mit dem gerundeten Gewicht des letzten Topsatzes davor in derselben Übung. Steht dieses Gewicht noch nicht fest, zeigt der Plan nur die Vorgabe, z. B. „90 % vom Topsatz“.
+- Ein berechnetes Gewicht ist mindestens ein Gewichtsschritt, berechnete Wiederholungen sind mindestens 1.
 - Das Zusatzgewicht wird nie kleiner als 0. Der Plan zeigt dann „ohne Zusatzgewicht“.
-- Fehlt ein „später“-Wert, zeigt der Plan „Startgewicht finden“ und den Richtwert, falls es einen gibt.
+- Fehlt ein „später“-Wert, zeigt der Plan „Startgewicht finden“, bei Wiederholungen „Startwert finden“, und den Richtwert, falls es einen gibt.
 - Gleiche Werte ergeben immer dasselbe Ergebnis.
 
 ## Layout
@@ -90,30 +91,30 @@ Farben, Schrift, Leiste und Querformat wie in `offline-app.md`. Große Knöpfe s
 
 **Plan starten**
 
-- Startdatum (vorbelegt mit heute), Trainingstage von Mo bis So zum Antippen und je Startwert ein Feld.
+- Startdatum (vorbelegt mit heute), Trainingstage von Mo bis So zum Antippen und je Startwert ein Feld. Die Trainingstage sind freiwillig, ihre Anzahl ist frei.
 - Darunter der Satz „Das Template bleibt unverändert.“, unten „Plan starten“.
 
 **Plan**
 
-- Oben Stand und Name, darunter je Woche eine Zeile mit einem Feld pro Training. Das nächste offene Training ist hervorgehoben.
+- Oben Stand und Name, dazu Startdatum und Trainingstage, z. B. „Seit 4. Januar 2027 · Mo, Mi, Fr“. Darunter je Woche eine Zeile mit einem Feld pro Training. Das nächste offene Training ist hervorgehoben.
 - Ein Tipp auf ein Training zeigt darunter seine Übungen mit ausgerechneten Werten.
 - Unten „Grundlagen ändern“ und klein „Plan beenden“ mit Rückfrage.
 
 **Grundlagen ändern**
 
-- Je Startwert minus, Wert und plus. Der Wert lässt sich auch eintippen.
+- Je Startwert minus, Wert und plus, in Schritten von 2,5 kg oder 1 Wiederholung. Der Wert lässt sich auch eintippen, dann auch feiner.
 - Eine Vorschau zeigt für das nächste Training die Gewichte vorher und nachher.
 - Unten „Übernehmen“ und „Abbrechen“.
 
 ## Regeln
 
-- Der Plan enthält eine eigene Kopie des Templates. Was später mit dem Template passiert, ändert ihn nicht.
+- Der Plan enthält eine eigene Kopie des Templates und der Übungen, wie sie beim Start in der App stehen. Was später mit dem Template passiert, ändert ihn nicht.
 - Der Plan folgt der Reihenfolge der Trainings, nicht dem Kalender. Startdatum und Trainingstage dienen nur der Orientierung, nichts verfällt.
 - Geänderte Startwerte gelten für alle noch nicht erledigten Trainings. Frühere Werte bleiben mit Datum gespeichert.
 - Die Zurück-Taste führt von einer Unterseite zur Seite davor, erst danach zu Heute.
 - Templates, Übungen und Pläne werden sofort in der App gespeichert und wie in `github-backup.md` gesichert, in derselben Datei. Der Testeintrag unter Mehr fällt mit Scheibe 5 weg.
 - Ob alles gespeichert ist, steht unter Mehr bei „Sicherung“. Klappt das Speichern beim Import nicht, sagt es die Import-Seite.
-- Die Auswahl „Welcher Stand gilt?“ nennt je Stand die Zahl der Templates und Übungen.
+- Die Auswahl „Welcher Stand gilt?“ nennt je Stand die Zahl der Templates und Übungen, ab Scheibe 6 auch der Pläne.
 
 ## Sonderfälle
 
@@ -127,7 +128,7 @@ Farben, Schrift, Leiste und Querformat wie in `offline-app.md`. Große Knöpfe s
 | Übung ist schon bekannt | Sie bleibt unverändert, auch wenn Name oder Link in der Datei anders sind. Die App weist darauf hin. Zum Korrigieren bekommt die Übung in der Datei eine neue ID. |
 | Bekannte Übung hat in der Datei eine andere Art | Die App meldet den Widerspruch und speichert nichts. |
 | Template wird gelöscht | Pläne daraus und alle Übungen bleiben. |
-| Startwert fehlt oder ist keine positive Zahl | Die App markiert das Feld. Nur „später“-Werte dürfen leer bleiben. 0 ist bei Zusatzgewicht erlaubt. |
+| Startwert fehlt oder ist keine positive Zahl | Die App markiert das Feld. Nur „später“-Werte dürfen leer bleiben. 0 ist erlaubt, wenn der Startwert nur als Zusatzgewicht dient. |
 | Kommazahlen | Komma und Punkt gelten beide, angezeigt wird ein Komma. |
 | Es läuft schon ein Plan | Die App fragt, ob sie ihn beenden und den neuen starten soll. |
 | Plan wird beendet | Er bleibt als „Abgeschlossen“ sichtbar und lässt sich nicht fortsetzen. |
