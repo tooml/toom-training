@@ -9,6 +9,10 @@ export async function findAccess(
   return permission === "granted" ? "granted" : "locked";
 }
 
+export function hasUserActivation(): boolean {
+  return navigator.userActivation?.isActive ?? true;
+}
+
 /** Chrome erlaubt die Frage nur direkt nach einem Fingertipp. */
 export async function requestAccess(folder: FileSystemDirectoryHandle): Promise<FolderAccess> {
   const permission = await folder.requestPermission({ mode: "readwrite" });

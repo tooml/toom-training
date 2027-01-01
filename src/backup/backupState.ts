@@ -29,6 +29,10 @@ export type BackupState = SaveRecord & {
   readonly question: Question | undefined;
   readonly mayOverwriteDamaged: boolean;
   readonly isSkipped: boolean;
+  /** Von der Frage an Chrome bis zum Ende des Sicherns danach. */
+  readonly isAsking: boolean;
+  /** Wurde abgelehnt, fragt die App bis zum nächsten Start nicht mehr von selbst. */
+  readonly isDeclined: boolean;
   readonly notice: Notice;
   readonly saveError: string;
 };
@@ -47,6 +51,8 @@ export const initialState: BackupState = {
   question: undefined,
   mayOverwriteDamaged: false,
   isSkipped: false,
+  isAsking: false,
+  isDeclined: false,
   notice: noNotice,
   saveError: "",
 };
@@ -87,6 +93,7 @@ export function syncedState(snapshot: Snapshot): BackupPatch {
     question: undefined,
     mayOverwriteDamaged: false,
     isSkipped: false,
+    isDeclined: false,
     notice: noNotice,
   };
 }
@@ -100,6 +107,7 @@ export function writtenState(written: Snapshot): BackupPatch {
     question: undefined,
     mayOverwriteDamaged: false,
     isSkipped: false,
+    isDeclined: false,
     notice: noNotice,
   };
 }
@@ -109,7 +117,11 @@ export function chosenFolderState(folder: FileSystemDirectoryHandle): BackupPatc
 }
 
 export function refusedState(): BackupPatch {
-  return { access: "locked", notice: { text: "Zugriff wurde nicht erlaubt.", detail: "" } };
+  return {
+    access: "locked",
+    isDeclined: true,
+    notice: { text: "Zugriff wurde nicht erlaubt.", detail: "" },
+  };
 }
 
 export function syncFailure(failure: Failure): BackupPatch {
@@ -132,7 +144,11 @@ export function pickFailure(failure: Failure): BackupPatch {
 
 export function permissionFailure(failure: Failure): BackupPatch {
   const detail = `${failure.name}: ${failure.message}`;
-  return { notice: { text: "Die Erlaubnis ließ sich nicht erfragen.", detail } };
+  return {
+    isAsking: false,
+    isDeclined: true,
+    notice: { text: "Die Erlaubnis ließ sich nicht erfragen.", detail },
+  };
 }
 
 export function saveFailure(failure: Failure): BackupPatch {

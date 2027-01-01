@@ -1,20 +1,21 @@
 import "./backup.css";
 import { Match, type ParentProps, Switch } from "solid-js";
 import { AccessScreen } from "./AccessScreen";
-import { openBackup } from "./backupActions";
+import { askIfNeeded, openBackup } from "./backupActions";
 import { useBackup } from "./backupStore";
 import { visibleScreen } from "./backupView";
 import { matches } from "./matches";
 import { QuestionScreen } from "./QuestionScreen";
 import { StartFailure } from "./StartFailure";
-import { whenReturned, whenShown } from "./whenShown";
+import { whenReturned, whenShown, whenTapped } from "./whenShown";
 
-/** Zeigt die App erst, wenn die Sicherung bereit ist oder bewusst übersprungen wurde. */
+/** Zeigt die App, solange mit der Sicherung nichts zu tun ist. */
 export function BackupGate(props: ParentProps) {
   const backup = useBackup();
   const screen = () => visibleScreen(backup.state);
   whenShown(() => openBackup(backup));
   whenReturned(() => openBackup(backup));
+  whenTapped(() => askIfNeeded(backup, "tap"));
   return (
     <Switch>
       <Match when={matches(screen(), "open")}>{props.children}</Match>

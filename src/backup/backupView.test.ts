@@ -13,13 +13,18 @@ const snapshot: Snapshot = {
 };
 const open: BackupState = { ...initialState, access: "granted", folder, snapshot };
 
-test("Ohne Zugriff erscheint der Zugriffs-Bildschirm", () => {
-  for (const access of ["none", "locked", "gone", "failed"] as const) {
+test("Der Zugriffs-Bildschirm erscheint nur, wenn etwas zu tun ist", () => {
+  for (const access of ["none", "gone", "failed"] as const) {
     expect(visibleScreen({ ...open, access })).toBe("access");
   }
+  expect(visibleScreen({ ...open, access: "locked", snapshot: undefined })).toBe("access");
   expect(visibleScreen(initialState)).toBe("starting");
   expect(visibleScreen({ ...initialState, saveError: "Fehler" })).toBe("startFailed");
   expect(visibleScreen(open)).toBe("open");
+});
+
+test("Mit Daten in der App geht es ohne Erlaubnis weiter", () => {
+  expect(visibleScreen({ ...open, access: "locked" })).toBe("open");
 });
 
 test("Übersprungen oder ohne Unterstützung bleibt die App benutzbar", () => {
@@ -42,8 +47,13 @@ test("Der bekannte Ordner ist vorausgewählt", () => {
 });
 
 test("Der Hinweis erscheint nur ohne Sicherung", () => {
-  expect(bannerView(open)).toEqual({ warning: "", reopenLabel: "" });
-  expect(bannerView({ ...open, isSkipped: true }).reopenLabel).toBe("Sicherung ausstehend");
+  const none = { warning: "", reopenLabel: "", allowLabel: "" };
+  expect(bannerView(open)).toEqual(none);
+  expect(bannerView({ ...open, access: "locked", confirmedId: "a" })).toEqual(none);
+  expect(bannerView({ ...open, access: "locked" }).allowLabel).toBe("Sicherung ausstehend");
+  expect(bannerView({ ...open, access: "gone", isSkipped: true }).reopenLabel).toBe(
+    "Sicherung ausstehend",
+  );
   expect(bannerView({ ...open, access: "unsupported" }).warning).not.toBe("");
 });
 

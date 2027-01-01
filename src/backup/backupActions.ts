@@ -1,3 +1,4 @@
+import { type AskOccasion, decideAsking } from "./askDecision";
 import {
   chosenFolderState,
   loadedState,
@@ -12,7 +13,7 @@ import { protectFromEviction } from "./database";
 import { dispatch, guard } from "./flow";
 import { requireFolder } from "./folderFiles";
 import { recallFolder, rememberFolder } from "./folderMemory";
-import { requestAccess } from "./folderPermission";
+import { hasUserActivation, requestAccess } from "./folderPermission";
 import { pickFolder } from "./folderPicker";
 import { recallRecord } from "./recordMemory";
 import { saveInApp } from "./saving";
@@ -33,8 +34,21 @@ export async function changeEntry(backup: Backup, testEntry: string): Promise<vo
   const stamp = createStamp();
   const snapshot = nextSnapshot(backup.current().snapshot, { testEntry }, stamp);
   backup.update({ snapshot });
-  await saveInApp(backup);
+  // Beides beginnt sofort: Chrome nimmt die Frage nur kurz nach dem Fingertipp an.
+  const saving = saveInApp(backup);
+  const asking = askIfNeeded(backup, "change");
+  await saving;
+  await asking;
   await syncWithFolder(backup);
+}
+
+export async function askIfNeeded(backup: Backup, occasion: AskOccasion): Promise<void> {
+  const isActive = hasUserActivation();
+  const step = decideAsking(backup.current(), occasion, isActive);
+  await dispatch(step, {
+    ask: () => allowAccess(backup),
+    wait: () => undefined,
+  });
 }
 
 export function chooseFolder(backup: Backup): Promise<void> {
@@ -97,6 +111,7 @@ async function pickAndSync(backup: Backup): Promise<void> {
 
 async function requestAndSync(backup: Backup): Promise<void> {
   const folder = requireFolder(backup.current().folder);
+  backup.update({ isAsking: true });
   const access = await requestAccess(folder);
   await dispatch(access, {
     granted: () => syncWithFolder(backup),
@@ -104,4 +119,5 @@ async function requestAndSync(backup: Backup): Promise<void> {
     none: () => backup.update(refusedState()),
     unsupported: () => backup.update(refusedState()),
   });
+  backup.update({ isAsking: false });
 }

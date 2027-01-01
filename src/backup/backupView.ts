@@ -5,6 +5,8 @@ export type VisibleScreen = "starting" | "startFailed" | "access" | "question" |
 export function visibleScreen(state: BackupState): VisibleScreen {
   if (state.access === "unknown") return state.saveError ? "startFailed" : "starting";
   if (state.access === "unsupported" || state.isSkipped) return "open";
+  // Ohne Erlaubnis geht es weiter, solange die App ihre Daten hat. Gefragt wird bei Bedarf.
+  if (state.access === "locked" && state.snapshot) return "open";
   if (state.access !== "granted") return "access";
   return state.question ? "question" : "open";
 }
@@ -73,16 +75,28 @@ export function questionView(state: BackupState): QuestionView {
   };
 }
 
-export type BannerView = { readonly warning: string; readonly reopenLabel: string };
+export type BannerView = {
+  readonly warning: string;
+  readonly reopenLabel: string;
+  readonly allowLabel: string;
+};
 
 export function bannerView(state: BackupState): BannerView {
   if (state.access === "unsupported") {
     return {
       warning: "Keine Sicherung: Dieser Browser kann keine Ordner öffnen.",
       reopenLabel: "",
+      allowLabel: "",
     };
   }
-  return { warning: "", reopenLabel: state.isSkipped ? "Sicherung ausstehend" : "" };
+  const label = "Sicherung ausstehend";
+  const hasPending = state.snapshot !== undefined && state.snapshot.id !== state.confirmedId;
+  const isLocked = state.access === "locked" && state.folder !== undefined;
+  return {
+    warning: isLocked && hasPending ? state.notice.text : "",
+    reopenLabel: state.isSkipped && !isLocked ? label : "",
+    allowLabel: isLocked && (hasPending || state.isSkipped) ? label : "",
+  };
 }
 
 export type EntryView = { readonly text: string; readonly status: string };

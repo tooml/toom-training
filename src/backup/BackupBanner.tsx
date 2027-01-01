@@ -1,6 +1,6 @@
 import { Show } from "solid-js";
 import { ActionButton } from "./ActionButton";
-import { reopenBackup } from "./backupActions";
+import { allowAccess, reopenBackup } from "./backupActions";
 import { useBackup } from "./backupStore";
 import { bannerView } from "./backupView";
 
@@ -18,6 +18,15 @@ export function BackupBanner() {
             kind="normal"
             label={view().reopenLabel}
             onPress={() => reopenBackup(backup)}
+          />
+        </div>
+      </Show>
+      <Show when={view().allowLabel}>
+        <div class="backup-warning">
+          <ActionButton
+            kind="normal"
+            label={view().allowLabel}
+            onPress={() => allowAccess(backup)}
           />
         </div>
       </Show>
