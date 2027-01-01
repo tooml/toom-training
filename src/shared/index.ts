@@ -5,6 +5,7 @@ export { type AppContent, emptyContent } from "./appContent";
 export { AreaHeader } from "./AreaHeader";
 export { ConfirmDialog } from "./ConfirmDialog";
 export { matches } from "./matches";
+export type { Plan, StartValueVersion, Weekday } from "./plan";
 export type {
   Exercise,
   ExerciseKind,

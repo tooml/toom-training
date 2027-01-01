@@ -75,6 +75,7 @@ Kurzfassung der getroffenen Entscheidungen für Toom Training. Sie gelten für a
 - Gespeichert wird nach jedem Satz in der App, auch offline. Danach sichert sie von selbst in ein eigenes privates GitHub-Repo, siehe `docs/specs/github-backup.md`.
 - Zusätzlich gibt es einen Export mit Datum und einen Import. Der Import warnt, wenn der Stand auf dem Handy neuer ist.
 - Jede importierte Datei wird geprüft, bevor sie übernommen wird.
+- Bis Version 1.0 müssen alte Daten nicht ins neue Format überführt werden. Passen gespeicherte Templates oder Pläne nicht mehr, werden sie gelöscht. Ab 1.0 werden sie immer überführt.
 - Echte Pläne, Trainingsdaten und persönliche Werte kommen nie ins öffentliche Repo.
 
 ## Noch offen

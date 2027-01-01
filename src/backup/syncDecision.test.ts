@@ -5,8 +5,8 @@ import { decideSync, type SyncBasis } from "./syncDecision";
 
 function snapshotWith(id: string, exerciseId = id): Snapshot {
   const exercises = [{ id: exerciseId, name: "Erfunden", kind: "check" }] as const;
-  const content = { templates: [], exercises };
-  return { format: 2, id, revision: 1, savedAt: "2027-01-01T12:00:00.000Z", content };
+  const content = { templates: [], exercises, plans: [] };
+  return { format: 3, id, revision: 1, savedAt: "2027-01-01T12:00:00.000Z", content };
 }
 
 function remote(snapshot: Snapshot): RemoteFile {

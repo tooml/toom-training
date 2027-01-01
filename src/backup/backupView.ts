@@ -64,7 +64,9 @@ export function questionView(state: BackupState): QuestionView {
       : date.toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "medium" });
     const templates = snapshot?.content.templates.length ?? 0;
     const exercises = snapshot?.content.exercises.length ?? 0;
+    const plans = snapshot?.content.plans.length ?? 0;
     const entry =
+      `${plans} ${plans === 1 ? "Plan" : "Pläne"}, ` +
       `${templates} ${templates === 1 ? "Template" : "Templates"}, ` +
       `${exercises} ${exercises === 1 ? "Übung" : "Übungen"}`;
     return { time, entry };

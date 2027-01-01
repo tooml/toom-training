@@ -68,10 +68,10 @@ test("Eine Sicherung mit dem alten Testeintrag bleibt lesbar", () => {
 test("Fehlende, beschädigte und zu neue Sicherungen werden unterschieden", () => {
   expect(readRemoteFile(acceptMissing(reply(404))).condition).toBe("missing");
   expect(readRemoteFile(file(" \n")).condition).toBe("missing");
-  for (const text of ["{", "null", "[]", '{"format":1}', '{"format":2}', serializeSnapshot(snapshot).slice(0, 60)]) {
+  for (const text of ["{", "null", "[]", '{"format":1}', '{"format":2}', '{"format":3}', serializeSnapshot(snapshot).slice(0, 60)]) {
     expect(readRemoteFile(file(text))).toMatchObject({ condition: "damaged", sha: "s" });
   }
-  expect(readRemoteFile(file('{"format":3}')).condition).toBe("tooNew");
+  expect(readRemoteFile(file('{"format":4}')).condition).toBe("tooNew");
 });
 
 test("Eine nicht mitgelieferte Datei gilt nicht als beschädigt", () => {

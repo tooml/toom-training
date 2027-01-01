@@ -2,7 +2,7 @@ import type { AppContent } from "../shared";
 
 /** Ein vollständiger Stand der App-Daten, in der App und bei GitHub gleich aufgebaut. */
 export type Snapshot = {
-  readonly format: 2;
+  readonly format: 3;
   readonly id: string;
   /** Steigt mit jeder Änderung. So ist der neuere Stand auch bei verstellter Uhr erkennbar. */
   readonly revision: number;
@@ -24,7 +24,7 @@ export function nextSnapshot(
   content: AppContent,
   stamp: Stamp,
 ): Snapshot {
-  return { format: 2, ...stamp, revision: (previous?.revision ?? 0) + 1, content };
+  return { format: 3, ...stamp, revision: (previous?.revision ?? 0) + 1, content };
 }
 
 /** Derselbe Inhalt als neuester Stand, auch gegenüber dem anderen Stand. */

@@ -83,7 +83,7 @@ function describeFile(file: DecodedFile, snapshot: Snapshot | undefined): Remote
   const { sha } = file;
   if (file.isMissing) return { condition: "missing", snapshot: undefined, sha };
   const format = (file.value as { format?: unknown } | null | undefined)?.format;
-  if (Number(format) > 2) return { condition: "tooNew", snapshot: undefined, sha };
+  if (Number(format) > 3) return { condition: "tooNew", snapshot: undefined, sha };
   return { condition: snapshot ? "valid" : "damaged", snapshot, sha };
 }
 

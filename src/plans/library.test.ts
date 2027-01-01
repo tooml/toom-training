@@ -7,8 +7,8 @@ const example: Template = JSON.parse(readFileSync("docs/examples/template.json",
 const filled = addTemplate(emptyContent, example);
 
 test("Ein Template bringt seine Übungen mit", () => {
-  expect(filled).toEqual({ templates: [example], exercises: example.exercises });
-  expect(emptyContent).toEqual({ templates: [], exercises: [] });
+  expect(filled).toEqual({ templates: [example], exercises: example.exercises, plans: [] });
+  expect(emptyContent).toEqual({ templates: [], exercises: [], plans: [] });
 });
 
 test("Derselbe Import ein zweites Mal verdoppelt nichts", () => {
@@ -33,6 +33,7 @@ test("Nach dem Löschen eines Templates bleiben die Übungen", () => {
   expect(removeTemplate(filled, example.id)).toEqual({
     templates: [],
     exercises: example.exercises,
+    plans: [],
   });
   expect(removeTemplate(filled, "fehlt")).toEqual(filled);
 });

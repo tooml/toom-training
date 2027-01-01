@@ -5,7 +5,7 @@ import { bannerText, questionView, saveStatusText, sectionView, visibleScreen } 
 import type { Snapshot } from "./snapshot";
 
 const snapshot: Snapshot = {
-  format: 2,
+  format: 3,
   id: "a",
   revision: 1,
   savedAt: "2027-01-01T12:00:00.000Z",
@@ -73,7 +73,7 @@ test("Bei zwei Ständen stehen beide zur Wahl", () => {
   const view = questionView({ ...open, question: { kind: "other", backup } });
   expect(view).toMatchObject({ isOther: true, isDamaged: false });
   expect([view.own.entry, view.other.entry]).toEqual([
-    "0 Templates, 1 Übung",
-    "0 Templates, 0 Übungen",
+    "0 Pläne, 0 Templates, 1 Übung",
+    "0 Pläne, 0 Templates, 0 Übungen",
   ]);
 });

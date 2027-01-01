@@ -10,5 +10,5 @@ export function requireSnapshot(snapshot: Snapshot | undefined): Snapshot {
 
 /** Hat die App noch nichts, beginnt sie mit einem leeren Stand. */
 export function ensureSnapshot(snapshot: Snapshot | undefined, stamp: Stamp): Snapshot {
-  return snapshot ?? { format: 2, ...stamp, revision: 1, content: emptyContent };
+  return snapshot ?? { format: 3, ...stamp, revision: 1, content: emptyContent };
 }
