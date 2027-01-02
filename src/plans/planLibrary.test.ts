@@ -8,6 +8,7 @@ import {
   currentStartValues,
   endRunningPlan,
   findRunningPlan,
+  resumePlan,
   startPlan,
   type PlanStart,
 } from "./planLibrary";
@@ -53,6 +54,30 @@ test("Ein schon beendeter Plan behält sein Ende und seine Werte", () => {
   expect(findRunningPlan(ended)).toBeUndefined();
   expect(endRunningPlan(ended, "2027-03-01T12:00:00.000Z")).toEqual(ended);
   expect(changeStartValues(ended, "a", { savedAt: second.savedAt, values: {} })).toEqual(ended);
+});
+
+test("Ein beendeter Plan läuft nach dem Fortsetzen genauso weiter wie vorher", () => {
+  const values = { ...start.startValues, "squat-1rm": 120 };
+  const changed = changeStartValues(started, "a", { savedAt: first.savedAt, values });
+  const ended = endRunningPlan(changed, second.savedAt);
+  const resumed = resumePlan(ended, "a", "2027-03-01T12:00:00.000Z");
+  expect(resumed).toEqual(changed);
+  expect(Object.hasOwn(resumed.plans[0]!, "endedAt")).toBe(false);
+});
+
+test("Fortsetzen beendet den laufenden Plan in derselben Änderung", () => {
+  const content = startPlan(started, example, start, second);
+  const resumedAt = "2027-03-01T12:00:00.000Z";
+  const resumed = resumePlan(content, "a", resumedAt);
+  expect(resumed.plans.map(({ id, endedAt }) => [id, endedAt])).toEqual([
+    ["a", undefined],
+    ["b", resumedAt],
+  ]);
+});
+
+test("Fortsetzen ändert nichts, wenn der Plan schon läuft oder fehlt", () => {
+  expect(resumePlan(started, "a", second.savedAt)).toEqual(started);
+  expect(resumePlan(started, "fehlt", second.savedAt)).toEqual(started);
 });
 
 test("Ersetzen oder Löschen des Templates ändert den Plan nicht", () => {

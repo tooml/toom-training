@@ -92,3 +92,8 @@ export function listWeekRows(
 export function canChangeValues(plan: Plan): boolean {
   return plan.endedAt === undefined && plan.template.startValues.length > 0;
 }
+
+/** Was ein Tipp auf „Plan fortsetzen“ auslöst. */
+export function chooseResumeStep(running: Plan | undefined): "ask" | "resume" {
+  return running ? "ask" : "resume";
+}

@@ -14,7 +14,7 @@ Scheibe 5 und 6: Die App importiert ein Trainings-Template, zeigt es an und mach
 
 - Aus einem Template wird mit Startdatum, Trainingstagen und eigenen Werten (z. B. 1RM) ein Plan.
 - Der Plan zeigt für jedes Training die ausgerechneten Gewichte und Wiederholungen.
-- Die eigenen Werte lassen sich später ändern, und der Plan lässt sich beenden.
+- Die eigenen Werte lassen sich später ändern, und der Plan lässt sich beenden und wieder fortsetzen.
 
 Scheibe 6 beginnt erst, wenn Scheibe 5 am Handy abgenommen ist.
 
@@ -68,26 +68,26 @@ Vorgaben für einen Satz:
 
 ## Layout
 
-Farben, Schrift, Leiste und Querformat wie in `offline-app.md`. Große Knöpfe sind 68 px hoch, ganz rund, mit Verlauf von #3f8192 nach #214957 und Schrift in #eef4f7.
+Das Aussehen beschreibt `docs/design.md`.
 
 **Pläne**
 
 - Zuerst „Meine Pläne“ (ab Scheibe 6), darunter „Templates“, ganz unten der Knopf „Importieren“.
-- Der laufende Plan ist eine große Karte mit Verlauf von #214957 nach #252930: Name, Marke „Läuft“, Startdatum, „Woche 1 von 6“ und ein Balken je Woche.
-- Beendete Pläne sind kleinere Karten in #252930 mit der Marke „Abgeschlossen“.
-- Templates haben einen gestrichelten Rand in #4a5260: Name, Laufzeit, Kurzbeschreibung, ein kleiner Balken je Woche und ab Scheibe 6 rechts „Starten“. Ein Tipp auf die Karte öffnet das Template.
+- Der laufende Plan ist die hervorgehobene Karte: Name, Marke „Läuft“, Startdatum, „Woche 1 von 6“ und ein Balken je Woche.
+- Beendete Pläne sind normale Karten zum Antippen mit der Marke „Abgeschlossen“.
+- Templates sind als Vorlage dargestellt: Name, Laufzeit, Kurzbeschreibung, ein kleiner Balken je Woche und ab Scheibe 6 rechts „Starten“. Ein Tipp auf die Karte öffnet das Template.
 - Ist noch nichts da, steht dort „Noch kein Template. Importiere eine Datei.“
 
 **Template importieren**
 
 - Oben Dateiname und Überschrift, darunter das Ergebnis der Prüfung, Wochen, Trainings pro Woche, die Übungen je Trainingstag der ersten Woche, die Zahl der neuen Übungen und die Werte, die beim Start gefragt werden.
-- Unten „Als Template speichern“ und „Abbrechen“. Bei Fehlern gibt es nur „Andere Datei wählen“ und „Abbrechen“.
+- Unten „Speichern“ und „Abbrechen“. Bei Fehlern gibt es nur „Andere Datei“ und „Abbrechen“.
 
 **Template ansehen**
 
 - Oben der Name und die Ziele, darunter „Woche 1 von 6“ mit Pfeilen zum Blättern.
 - Je Training eine Karte mit Übungen und Kurzvorgabe, z. B. „Kniebeuge, Top 82 %, danach 3 × 5 mit 77 %“. Ein Tipp auf die Übung zeigt alle Sätze, Pause und Hinweis.
-- Ganz unten klein „Template löschen“ mit Rückfrage.
+- Ganz unten „Template löschen“.
 
 **Plan starten**
 
@@ -98,7 +98,7 @@ Farben, Schrift, Leiste und Querformat wie in `offline-app.md`. Große Knöpfe s
 
 - Oben Stand und Name, dazu Startdatum und Trainingstage, z. B. „Seit 4. Januar 2027 · Mo, Mi, Fr“. Darunter je Woche eine Zeile mit einem Feld pro Training. Das nächste offene Training ist hervorgehoben.
 - Ein Tipp auf ein Training zeigt darunter seine Übungen mit ausgerechneten Werten.
-- Unten „Grundlagen ändern“ und klein „Plan beenden“ mit Rückfrage.
+- Unten „Grundlagen ändern“ und als leiser Knopf „Plan beenden“ mit Rückfrage. Bei einem beendeten Plan steht dort stattdessen „Plan fortsetzen“.
 
 **Grundlagen ändern**
 
@@ -110,6 +110,7 @@ Farben, Schrift, Leiste und Querformat wie in `offline-app.md`. Große Knöpfe s
 
 - Der Plan enthält eine eigene Kopie des Templates und der Übungen, wie sie beim Start in der App stehen. Was später mit dem Template passiert, ändert ihn nicht.
 - Der Plan folgt der Reihenfolge der Trainings, nicht dem Kalender. Startdatum und Trainingstage dienen nur der Orientierung, nichts verfällt.
+- Ein beendeter Plan lässt sich fortsetzen. Er läuft dann mit demselben Stand, Startdatum und denselben Startwerten weiter, und sein Enddatum entfällt.
 - Geänderte Startwerte gelten für alle noch nicht erledigten Trainings. Frühere Werte bleiben mit Datum gespeichert.
 - Die Zurück-Taste führt von einer Unterseite zur Seite davor, erst danach zu Heute.
 - Templates, Übungen und Pläne werden sofort in der App gespeichert und wie in `github-backup.md` gesichert, in derselben Datei. Der Testeintrag unter Mehr fällt mit Scheibe 5 weg.
@@ -130,8 +131,9 @@ Farben, Schrift, Leiste und Querformat wie in `offline-app.md`. Große Knöpfe s
 | Template wird gelöscht | Pläne daraus und alle Übungen bleiben. |
 | Startwert fehlt oder ist keine positive Zahl | Die App markiert das Feld. Nur „später“-Werte dürfen leer bleiben. 0 ist erlaubt, wenn der Startwert nur als Zusatzgewicht dient. |
 | Kommazahlen | Komma und Punkt gelten beide, angezeigt wird ein Komma. |
-| Es läuft schon ein Plan | Die App fragt, ob sie ihn beenden und den neuen starten soll. |
-| Plan wird beendet | Er bleibt als „Abgeschlossen“ sichtbar und lässt sich nicht fortsetzen. |
+| Beim Start läuft schon ein Plan | Die App fragt, ob sie ihn beenden und den neuen starten soll. |
+| Plan wird beendet | Er bleibt als „Abgeschlossen“ sichtbar und lässt sich später fortsetzen. |
+| Beim Fortsetzen läuft schon ein anderer Plan | Die App fragt, ob sie ihn beenden und diesen fortsetzen soll. |
 | App wird beim Import oder Start geschlossen | Es entsteht kein halbes Template und kein halber Plan. |
 | Die Sicherung enthält nur den alten Testeintrag | Sie lässt sich weiter lesen. Die App startet ohne Templates und Pläne. |
 | Eine ältere App-Version findet eine Sicherung mit Templates | Sie ändert nichts und bittet um ein Update. |
@@ -158,6 +160,7 @@ Geprüft wird in der installierten App auf einem echten Android-Handy, mit dem e
 - [x] Ein geänderter Startwert ändert die offenen Trainings. Das Template bleibt gleich.
 - [x] Ein leerer „später“-Wert verhindert den Start nicht und lässt sich nachtragen.
 - [x] Ein beendeter Plan bleibt sichtbar, und ein neuer lässt sich starten.
+- [ ] Ein beendeter Plan lässt sich mit demselben Stand, Startdatum und denselben Startwerten fortsetzen. Läuft ein anderer, fragt die App vorher und beendet ihn.
 - [x] Nach einem Neustart und nach dem Wiederherstellen von GitHub ist der Plan unverändert da.
 
 **Beide**

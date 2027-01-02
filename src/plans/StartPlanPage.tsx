@@ -141,7 +141,8 @@ function StartPlanForm(props: StartPlanFormProps) {
           Bitte prüfe die markierten Felder.
         </p>
       </Show>
-      <div class="button-group page-buttons">
+      <div class="button-pair page-buttons">
+        <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onClose()} />
         <ActionButton
           kind="main"
           label="Plan starten"
@@ -154,13 +155,12 @@ function StartPlanForm(props: StartPlanFormProps) {
             })
           }
         />
-        <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onClose()} />
       </div>
       <Show when={isAsking()}>
         <ConfirmDialog
           question="Laufenden Plan beenden?"
-          detail="Es läuft schon ein Plan. Er wird beendet und lässt sich nicht fortsetzen, der neue startet."
-          confirmLabel="Beenden und starten"
+          detail="Es läuft schon ein Plan. Er wird beendet und lässt sich später fortsetzen, der neue startet."
+          confirmLabel="Starten"
           onConfirm={start}
           onCancel={() => setAsking(false)}
         />

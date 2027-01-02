@@ -12,6 +12,7 @@ import {
   togglePosition,
   type WorkoutPosition,
 } from "./planView";
+import { ResumePlan } from "./ResumePlan";
 import { WeekRow } from "./WeekRow";
 import { WorkoutCard } from "./WorkoutCard";
 
@@ -38,16 +39,19 @@ export function PlanPage(props: PlanPageProps) {
         {(plan) => (
           <>
             <PlanWeeks plan={plan()} />
-            <div class="button-group page-buttons">
+            <div class="button-pair page-buttons">
+              <Show
+                when={status(plan()).isRunning}
+                fallback={<ResumePlan planId={plan().id} />}
+              >
+                <EndPlan />
+              </Show>
               <Show when={canChangeValues(plan())}>
                 <ActionButton
                   kind="normal"
                   label="Grundlagen ändern"
                   onPress={() => props.onChangeValues()}
                 />
-              </Show>
-              <Show when={status(plan()).isRunning}>
-                <EndPlan />
               </Show>
             </div>
           </>

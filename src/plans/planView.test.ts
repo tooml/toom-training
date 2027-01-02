@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { emptyContent, type Plan, type Template } from "../shared";
 import { addTemplate } from "./library";
-import { canChangeValues, listWeekRows, planStatusView, sortPlans } from "./planCardView";
+import { canChangeValues, chooseResumeStep, listWeekRows, planStatusView, sortPlans } from "./planCardView";
 import { endRunningPlan, startPlan } from "./planLibrary";
 import { nextPosition, plannedWorkouts, togglePosition, workoutsWith } from "./planView";
 import { chooseChangeStep, listChangedSets, previewNote } from "./valuePreview";
@@ -81,6 +81,11 @@ test("Die Karte nennt Stand, Zeitraum und Trainingstage", () => {
     position: "",
   });
   expect([canChangeValues(plan), canChangeValues(ended)]).toEqual([true, false]);
+});
+
+test("Vor dem Fortsetzen wird nur gefragt, wenn schon ein Plan läuft", () => {
+  expect(chooseResumeStep(plan)).toBe("ask");
+  expect(chooseResumeStep(undefined)).toBe("resume");
 });
 
 test("Der laufende Plan steht vorn, danach der zuletzt gestartete", () => {

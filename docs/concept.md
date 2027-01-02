@@ -17,7 +17,7 @@ Kurzfassung der getroffenen Entscheidungen für Toom Training. Sie gelten für a
 - Ein Template läuft über mehrere Wochen mit wechselnden Vorgaben. Jede Woche ist einzeln ausgeschrieben. Laufzeit und Trainings pro Woche legt das Template fest.
 - Werte wie das 1RM haben im Template ein Feld und werden beim Start ausgefüllt. Sie bleiben änderbar und wirken nur auf künftige Trainings.
 - Der Plan folgt der Reihenfolge der Trainings, nicht dem Kalender.
-- Es läuft immer nur ein Plan gleichzeitig.
+- Es läuft immer nur ein Plan gleichzeitig. Ein beendeter Plan lässt sich fortsetzen.
 - Eine Übersicht zeigt Templates und Pläne mit Stand und Startdatum. Laufende und abgeschlossene Pläne lassen sich ansehen und exportieren.
 - Soll und Ist sind getrennt: Geplantes wird nie überschrieben.
 

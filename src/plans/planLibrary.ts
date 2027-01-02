@@ -54,7 +54,23 @@ export function endRunningPlan(content: AppContent, endedAt: string): AppContent
   };
 }
 
-/** Frühere Werte bleiben mit Datum stehen. Ein beendeter Plan ändert sich nicht mehr. */
+/**
+ * Öffnet einen beendeten Plan wieder und beendet einen anderen, der gerade läuft. Beides oder nichts.
+ * Gibt es den Plan nicht, bleibt alles, wie es ist.
+ */
+export function resumePlan(content: AppContent, planId: string, endedAt: string): AppContent {
+  if (!content.plans.some((plan) => plan.id === planId)) return content;
+  return {
+    ...content,
+    plans: content.plans.map((plan) => {
+      if (plan.id !== planId) return plan.endedAt === undefined ? { ...plan, endedAt } : plan;
+      const { endedAt: _, ...resumed } = plan;
+      return resumed;
+    }),
+  };
+}
+
+/** Frühere Werte bleiben mit Datum stehen. Die Werte eines beendeten Plans ändern sich nicht. */
 export function changeStartValues(
   content: AppContent,
   planId: string,

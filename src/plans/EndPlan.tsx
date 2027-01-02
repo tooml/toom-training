@@ -12,7 +12,7 @@ export function EndPlan() {
     <ConfirmedAction
       label="Plan beenden"
       question="Plan beenden?"
-      detail="Er bleibt als abgeschlossen sichtbar und lässt sich nicht fortsetzen."
+      detail="Er bleibt als abgeschlossen sichtbar und lässt sich später fortsetzen."
       confirmLabel="Beenden"
       problem={problemText("Nicht beendet.", problem())}
       onConfirm={() => endPlan(plans, setProblem)}

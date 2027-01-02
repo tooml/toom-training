@@ -4,6 +4,7 @@ import {
   endRunningPlan,
   type PlanStamp,
   type PlanStart,
+  resumePlan,
   startPlan,
 } from "./planLibrary";
 import type { Plans } from "./plansStore";
@@ -47,6 +48,16 @@ function requireFound(template: Template | undefined): Template {
 export async function endPlan(plans: Plans, onProblem: (problem: string) => void): Promise<void> {
   const { savedAt } = createPlanStamp();
   const problem = await plans.library.edit((content) => endRunningPlan(content, savedAt));
+  onProblem(problem);
+}
+
+export async function continuePlan(
+  plans: Plans,
+  planId: string,
+  onProblem: (problem: string) => void,
+): Promise<void> {
+  const { savedAt } = createPlanStamp();
+  const problem = await plans.library.edit((content) => resumePlan(content, planId, savedAt));
   onProblem(problem);
 }
 
