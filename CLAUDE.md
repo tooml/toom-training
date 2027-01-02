@@ -6,6 +6,7 @@ Installierbare Web-App (PWA), um Krafttraining zu planen, durchzuführen und aus
 
 - `docs/concept.md` enthält die getroffenen Entscheidungen. Vor jeder Spezifikation lesen.
 - Was gebaut wird, steht in `docs/specs/`. Die Spezifikation gilt. Passt ein Wunsch nicht dazu, erst nachfragen und dann zuerst die Spezifikation ändern.
+- Vor jeder Änderung an der Oberfläche `docs/design.md` lesen und einhalten. Neue Farben, Schriftgrößen oder Knopfarten erst nach Rückfrage und zuerst dort eintragen.
 - Immer nur eine Scheibe auf einmal. Nichts vorbereiten, was erst eine spätere Scheibe braucht.
 - Bei unklaren Punkten fragen, statt etwas anzunehmen.
 - Vor „fertig“ Typprüfung, Tests und Build ausführen und das Ergebnis nennen. Was nur am Handy prüfbar ist, als offene Prüfung auflisten.

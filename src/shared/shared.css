@@ -1,9 +1,5 @@
 :root {
-  --button-height: 68px;
-}
-
-.action-button {
-  margin-top: 8px;
+  --button-height: 48px;
 }
 
 .backup-strong {
@@ -34,12 +30,17 @@
 }
 
 .action-button[data-kind="main"] {
+  justify-self: end;
+  width: fit-content;
+  min-width: 140px;
+  max-width: 100%;
   min-height: var(--button-height);
+  padding: 8px 24px;
   border: 0;
   border-radius: calc(var(--button-height) / 2);
   background: linear-gradient(#3f8192, #214957);
   color: #eef4f7;
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 700;
 }
 
@@ -65,6 +66,20 @@
   gap: 12px;
 }
 
+/* Leiser Knopf links, der wichtige rechts. Passt das nicht, rückt der leise darunter. */
+.button-pair {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Durch die umgekehrte Reihenfolge der Zeilen steht eine Meldung über den Knöpfen. */
+.button-pair > [role="alert"] {
+  flex-basis: 100%;
+  order: 1;
+}
+
 .confirm-dialog {
   width: min(calc(100% - 40px), 420px);
   padding: 24px 20px;
@@ -87,17 +102,6 @@
 .confirm-question {
   margin: 0;
   color: var(--color-heading);
-  font-size: 22px;
+  font-size: var(--heading-size);
   line-height: 1.2;
-}
-
-/* Handy im Querformat */
-@media (orientation: landscape) and (max-height: 500px) {
-  :root {
-    --button-height: 56px;
-  }
-
-  .button-group {
-    grid-template-columns: 1fr 1fr;
-  }
 }

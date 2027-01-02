@@ -9,14 +9,14 @@ type SelectFieldProps<Id extends string> = {
   readonly onChoose: (id: Id) => void;
 };
 
-/** Ein Auswahlfeld des Browsers mit Beschriftung. */
+/** Ein Auswahlfeld des Browsers mit Beschriftung. Auch die offene Liste sieht aus wie die App. */
 export function SelectField<Id extends string>(props: SelectFieldProps<Id>) {
   return (
     <div class="editor-field">
       <label for={props.id}>{props.label}</label>
       <select
         id={props.id}
-        class="value-input"
+        class="value-input select-input"
         onChange={(event) => props.onChoose(event.currentTarget.value as Id)}
       >
         <For each={props.options}>

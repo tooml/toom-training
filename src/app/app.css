@@ -9,8 +9,10 @@
   --color-accent: #7fd6d4;
   --bar-height: 68px;
   --content-width: 560px;
-  --area-padding: 32px;
-  --title-size: 44px;
+  --area-padding: 20px;
+  --title-size: 28px;
+  --heading-size: 22px;
+  --card-heading-size: 20px;
 
   color-scheme: dark;
   background: var(--color-background);
@@ -53,11 +55,11 @@ p {
 }
 
 .area-note {
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .version-line {
-  margin-top: 32px;
+  margin-top: 28px;
   color: var(--color-muted);
   font-size: 15px;
 }
@@ -108,7 +110,7 @@ p {
   :root {
     --bar-height: 48px;
     --content-width: 760px;
-    --area-padding: 16px;
-    --title-size: 32px;
+    --area-padding: 12px;
+    --title-size: 24px;
   }
 }

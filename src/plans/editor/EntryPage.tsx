@@ -149,7 +149,12 @@ function EntryForm(props: EntryFormProps) {
       <p class="field-problem" role="status">
         {correctionNote(hasProblems(problems()), isChecked())}
       </p>
-      <div class="button-group page-buttons">
+      <div class="button-pair page-buttons">
+        <ActionButton
+          kind="quiet"
+          label="Abbrechen"
+          onPress={() => void cancelEntry(plans, props.onClose)}
+        />
         <ActionButton
           kind="main"
           label="Übernehmen"
@@ -161,11 +166,6 @@ function EntryForm(props: EntryFormProps) {
               apply: () => void apply(),
             });
           }}
-        />
-        <ActionButton
-          kind="quiet"
-          label="Abbrechen"
-          onPress={() => void cancelEntry(plans, props.onClose)}
         />
       </div>
       <Show when={isAsking()}>

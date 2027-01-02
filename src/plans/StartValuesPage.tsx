@@ -125,7 +125,8 @@ function StartValuesForm(props: StartValuesFormProps) {
       <Show when={problem()}>
         <p role="alert">{problemText("Nicht gespeichert.", problem())}</p>
       </Show>
-      <div class="button-group page-buttons">
+      <div class="button-pair page-buttons">
+        <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onClose()} />
         <ActionButton
           kind="main"
           label="Übernehmen"
@@ -138,7 +139,6 @@ function StartValuesForm(props: StartValuesFormProps) {
             })
           }
         />
-        <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onClose()} />
       </div>
     </>
   );

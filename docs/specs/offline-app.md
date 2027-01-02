@@ -23,19 +23,17 @@ Trainiert wird auch ohne Empfang, und die App ist nur für den privaten Gebrauch
 - Die Seite bittet Suchmaschinen mit `noindex`, sie nicht aufzunehmen.
 - Kein Konto, keine Auswertung der Nutzung und keine Verbindung zu fremden Servern. Die App lädt nur ihre eigenen Dateien. Einzige Ausnahme ist ab Scheibe 4 die Sicherung im eigenen privaten GitHub-Repo, siehe `github-backup.md`.
 - Ziel ist Android mit Chrome. Am PC muss die App nur benutzbar sein.
-- Nur dunkle Darstellung, nur Deutsch.
+- Nur Deutsch.
 
 ## Layout
 
-- Hochformat, gestaltet für etwa 390 × 844 Pixel. Auf schmaleren und breiteren Bildschirmen wird nichts abgeschnitten.
-- Oben steht der Name des Bereichs als große Überschrift, darunter in allen vier Bereichen der Satz „Hier ist noch nichts.“ Unter Mehr ersetzt ihn ab Scheibe 3 der Testeintrag, siehe `storage.md`.
-- Unten liegt eine feste Leiste mit Heute, Pläne, Fortschritt und Mehr. Der aktive Bereich ist markiert.
+Das Aussehen beschreibt `docs/design.md`.
+
+- Auf schmaleren und breiteren Bildschirmen wird nichts abgeschnitten.
+- Oben steht der Name des Bereichs als Hauptüberschrift, darunter in allen vier Bereichen der Satz „Hier ist noch nichts.“ Unter Mehr ersetzt ihn ab Scheibe 3 der Testeintrag, siehe `storage.md`.
+- Die Leiste enthält Heute, Pläne, Fortschritt und Mehr.
 - Beim Start ist Heute offen. Ab Scheibe 3 erscheint davor der Zugriffs-Bildschirm, wenn mit dem Ordner etwas zu tun ist, siehe `storage.md`. Mit Scheibe 4 fällt er wieder weg.
 - Unter Mehr steht zusätzlich die Version der App, damit sich Updates prüfen lassen. Sie besteht aus Datum und Kurz-Hash des Commits, z. B. „2026-12-31 · a1b2c3d“.
-- Schrift: Bricolage Grotesque, in der App enthalten. Überschrift 44 px, sehr fett und schmal.
-- Farben: Hintergrund #16191e, Leiste #252930, Überschrift #eef4f7, Text #d1d7e0, Nebentext #aaaeb6, Akzent #7fd6d4.
-- Leiste: 68 px hoch, nur Text. Der aktive Bereich ist fett und hat darüber einen kurzen Strich in der Akzentfarbe.
-- Handy im Querformat: Alles bleibt gut lesbar und bedienbar. Leiste (48 px), Überschrift (32 px) und Abstände sind kleiner, der Inhalt nutzt mehr Breite, und Knöpfe stehen zu zweit nebeneinander.
 
 ## Sonderfälle
 

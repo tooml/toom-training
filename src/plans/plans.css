@@ -7,13 +7,13 @@
 }
 
 .plans-section {
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .plans-heading {
-  margin: 12px 0 0;
+  margin: 16px 0 0;
   color: var(--color-heading);
-  font-size: 22px;
+  font-size: var(--heading-size);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -50,7 +50,6 @@
   position: relative;
   display: grid;
   place-items: center;
-  margin-top: 12px;
 }
 
 /* Liegt unsichtbar über dem Knopf, damit Tipp und Tastatur beim echten Feld ankommen. */
@@ -69,10 +68,6 @@
 
 .page-buttons {
   margin-top: 12px;
-}
-
-.page-buttons .file-picker {
-  margin-top: 0;
 }
 
 .template-card {
@@ -115,7 +110,7 @@
 }
 
 .plan-card[data-running] .template-name {
-  font-size: 26px;
+  font-size: var(--heading-size);
   line-height: 1.2;
 }
 
@@ -150,7 +145,7 @@
 
 .template-name {
   color: var(--color-heading);
-  font-size: 20px;
+  font-size: var(--card-heading-size);
   font-weight: 700;
 }
 
@@ -246,7 +241,7 @@
   width: 100%;
   min-width: 0;
   min-height: 48px;
-  padding: 12px;
+  padding: 4px 12px;
   border: 1px solid var(--color-muted);
   border-radius: 10px;
   background: var(--color-bar);
@@ -322,7 +317,7 @@
 .workout-title {
   margin: 0 0 4px;
   color: var(--color-heading);
-  font-size: 20px;
+  font-size: var(--card-heading-size);
   line-height: 1.2;
 }
 

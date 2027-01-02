@@ -27,13 +27,14 @@ export function ImportPage(props: ImportPageProps) {
       <Show when={plans.state.saveProblem}>
         <p role="alert">Nicht gespeichert. {plans.state.saveProblem}</p>
       </Show>
-      <div class="button-group page-buttons">
+      <div class="button-pair page-buttons">
+        <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onClose()} />
         <Show
           when={preview()}
           fallback={
             <FilePicker
               kind="main"
-              label="Andere Datei wählen"
+              label="Andere Datei"
               onChoose={(file) => chooseFile(plans, file)}
             />
           }
@@ -44,7 +45,7 @@ export function ImportPage(props: ImportPageProps) {
               fallback={
                 <ActionButton
                   kind="main"
-                  label="Als Template speichern"
+                  label="Speichern"
                   isBusy={plans.state.isSaving}
                   onPress={() => saveImport(plans, props.onClose)}
                 />
@@ -52,14 +53,13 @@ export function ImportPage(props: ImportPageProps) {
             >
               <ActionButton
                 kind="main"
-                label="Als Template speichern"
+                label="Speichern"
                 isBusy={plans.state.isSaving}
                 onPress={() => askToReplace(plans)}
               />
             </Show>
           )}
         </Show>
-        <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onClose()} />
       </div>
       <Show when={plans.state.isAsking}>
         <ConfirmDialog

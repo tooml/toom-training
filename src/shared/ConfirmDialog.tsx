@@ -26,9 +26,9 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
         {props.question}
       </h2>
       <p>{props.detail}</p>
-      <div class="button-group">
-        <ActionButton kind="normal" label={props.confirmLabel} onPress={() => props.onConfirm()} />
+      <div class="button-pair">
         <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onCancel()} />
+        <ActionButton kind="normal" label={props.confirmLabel} onPress={() => props.onConfirm()} />
       </div>
     </dialog>
   );

@@ -81,7 +81,8 @@ export function NewTemplatePage(props: NewTemplatePageProps) {
           </ValueField>
         )}
       </For>
-      <div class="button-group page-buttons">
+      <div class="button-pair page-buttons">
+        <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onClose()} />
         <ActionButton
           kind="main"
           label="Weiter"
@@ -96,7 +97,6 @@ export function NewTemplatePage(props: NewTemplatePageProps) {
             });
           }}
         />
-        <ActionButton kind="quiet" label="Abbrechen" onPress={() => props.onClose()} />
       </div>
     </main>
   );
