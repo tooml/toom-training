@@ -36,8 +36,6 @@ import {
 } from "./editorView";
 import { PendingEntry } from "./PendingEntry";
 import {
-  addWeek,
-  addWorkout,
   canRemoveWeek,
   canRemoveWorkout,
   removeWeek,
@@ -185,18 +183,6 @@ function Editor(props: EditorProps) {
           />
         )}
       </For>
-      <div class="button-row">
-        <ActionButton
-          kind="normal"
-          label="+ Training"
-          onPress={() => changeTemplate(plans, (all) => addWorkout(all, weekIndex(), scope()))}
-        />
-        <ActionButton
-          kind="normal"
-          label="+ Woche"
-          onPress={() => changeTemplate(plans, addWeek)}
-        />
-      </div>
       <ConfirmedAction
         label="Woche löschen"
         question="Diese Woche löschen?"
@@ -225,7 +211,18 @@ function Editor(props: EditorProps) {
       <Show when={problem()}>
         <p role="alert">{problemText("Nicht gespeichert.", problem())}</p>
       </Show>
-      <div class="button-group page-buttons">
+      <div class="button-pair page-buttons">
+        <ActionButton
+          kind="quiet"
+          label="Abbrechen"
+          isBusy={isSaving()}
+          onPress={() =>
+            runStep(cancelStep(props.draft), {
+              ask: () => setQuestion("discard"),
+              leave: () => void leaveDraft(plans, props.onClose),
+            })
+          }
+        />
         <ActionButton
           kind="main"
           label="Speichern"
@@ -238,17 +235,6 @@ function Editor(props: EditorProps) {
               save,
             });
           }}
-        />
-        <ActionButton
-          kind="quiet"
-          label="Abbrechen"
-          isBusy={isSaving()}
-          onPress={() =>
-            runStep(cancelStep(props.draft), {
-              ask: () => setQuestion("discard"),
-              leave: () => void leaveDraft(plans, props.onClose),
-            })
-          }
         />
       </div>
       <Show when={matches(question(), "replace")}>

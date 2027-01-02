@@ -45,14 +45,15 @@ export function listReferences(
     .filter(({ kind }) => kind === "weightReps")
     .map(({ id, name }) => ({ id: `${id}-1rm`, name: `${name} 1RM` }))
     .sort((a, b) => a.name.localeCompare(b.name, "de"));
-  const names = new Set<string>();
-  const ids = new Set<string>();
-  return [own, ...present, ...others]
-    .filter(({ id, name }) => {
-      if (ids.has(id) || names.has(name)) return false;
-      ids.add(id);
-      names.add(name);
-      return true;
-    })
-    .map(({ id, name }) => ({ id, name }));
+  // Startwerte des Templates bleiben auch bei gleichem Namen wählbar, es sind verschiedene Werte.
+  const listed = [own, ...present.filter(({ id }) => id !== own.id)];
+  const names = new Set(listed.map(({ name }) => name));
+  const ids = new Set(listed.map(({ id }) => id));
+  const added = others.filter(({ id, name }) => {
+    if (ids.has(id) || names.has(name)) return false;
+    ids.add(id);
+    names.add(name);
+    return true;
+  });
+  return [...listed, ...added].map(({ id, name }) => ({ id, name }));
 }

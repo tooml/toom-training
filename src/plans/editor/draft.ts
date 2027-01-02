@@ -166,6 +166,23 @@ export function isEntryPending({ entry, template }: TemplateDraft): boolean {
   );
 }
 
+/** Ändert das Template selbst. Eine unverändert offene Übung zählt danach nicht als offene Eingabe. */
+export function editTemplate(
+  draft: TemplateDraft,
+  change: (template: Template) => Template,
+): TemplateDraft {
+  const isPending = isEntryPending(draft);
+  const settled = closeUnlessPending(draft, isPending);
+  const changed = change(settled.template);
+  return withTemplate(settled, changed);
+}
+
+function closeUnlessPending(draft: TemplateDraft, isPending: boolean): TemplateDraft {
+  if (isPending) return draft;
+  const { entry: _, ...closed } = draft;
+  return closed;
+}
+
 export function listDraftReferences(
   content: AppContent,
   template: Template,

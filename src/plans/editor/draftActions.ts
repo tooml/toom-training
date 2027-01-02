@@ -10,6 +10,7 @@ import {
   closeEntry,
   copyTemplate,
   createTemplate,
+  editTemplate,
   isEntryPending,
   listExercises,
   moveOpenEntry,
@@ -21,7 +22,6 @@ import {
   removeOpenEntry,
   type TemplateDraft,
   withForm,
-  withTemplate,
 } from "./draft";
 import type { EntryForm } from "./setForm";
 import type { Direction } from "./templateEdits";
@@ -85,7 +85,7 @@ function applyIfPresent<Value>(
 }
 
 export function changeTemplate(plans: Plans, change: (template: Template) => Template): void {
-  changeDraft(plans, (draft) => withTemplate(draft, change(draft.template)));
+  changeDraft(plans, (draft) => editTemplate(draft, change));
 }
 
 export function pickNewEntry(plans: Plans, workoutIndex: number, exercise: Exercise): void {

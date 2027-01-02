@@ -8,6 +8,7 @@ import {
   closeEntry,
   copyTemplate,
   createTemplate,
+  editTemplate,
   isEntryPending,
   listDraftReferences,
   listExercises,
@@ -24,7 +25,7 @@ import {
 } from "./draft";
 import { findDraftIssues, findSaveStep, isDraftChanged } from "./draftSaving";
 import { type SetForm, withAddedSet, withChangedSet, withRestStep } from "./setForm";
-import { addWeek, addWorkout, canRemoveWorkout, removeWeek, removeWorkout, renameWorkout } from "./templateEdits";
+import { canRemoveWorkout, removeWeek, removeWorkout, renameWorkout } from "./templateEdits";
 
 const example: Template = JSON.parse(readFileSync("docs/examples/template.json", "utf8"));
 const content = addTemplate(emptyContent, example);
@@ -196,16 +197,15 @@ test("Der Bezug beginnt mit dem 1RM, das die Übung schon nutzt", () => {
   expect(new Set(names).size).toBe(names.length);
 });
 
-test("Wochen und Trainings kommen dazu und gehen weg, aber nie das letzte", () => {
+test("Wochen und Trainings lassen sich löschen, aber nie das letzte", () => {
   const { template } = newDraft(2, 1);
   const place = { weekIndex: 1, workoutIndex: 0 };
   expect(canRemoveWorkout(template, place, "week")).toBe(false);
-  const more = addWorkout(template, 1, "week");
+  const more = removeWorkout(newDraft(2, 2).template, { weekIndex: 0, workoutIndex: 1 }, "week");
   expect(more.weeks.map((week) => week.workouts.length)).toEqual([1, 2]);
   expect(canRemoveWorkout(more, place, "week")).toBe(true);
   expect(canRemoveWorkout(more, place, "all")).toBe(false);
   expect(removeWorkout(more, { ...place, workoutIndex: 1 }, "all")).toEqual(template);
-  expect(addWeek(more).weeks[2]).toEqual(more.weeks[1]);
   expect(removeWeek(more, 1).weeks).toHaveLength(1);
   expect(renameWorkout(more, place, "all", "A").weeks.map((week) => week.workouts[0]?.name)).toEqual(["A", "A"]);
   const last: TemplateDraft = { ...newDraft(2, 1), weekIndex: 1 };
@@ -234,4 +234,62 @@ test("Gefragt wird nur, wenn sich das gespeicherte Template inzwischen geändert
   expect(findSaveStep(copy, content)).toBe("save");
   expect(copy.template.name).toBe(`${example.name} (Kopie)`);
   expect(findSaveStep(newDraft(), content)).toBe("correct");
+});
+
+test("Nach dem Zurückgehen ohne Eingabe bleibt eine Änderung am Template erhalten", () => {
+  const stored = openEntry(openDraft(example, true), 0, 0, exercises);
+  const added = openNewEntry(openDraft(example, true), 0, squat);
+  for (const opened of [stored, added]) {
+    const changed = editTemplate(opened, (template) => removeWeek(template, 1));
+    expect(isEntryPending(changed)).toBe(false);
+    expect(closeEntry(changed).template.weeks).toHaveLength(example.weeks.length - 1);
+  }
+});
+
+test("Offene Eingaben an einer Übung überstehen eine Änderung am Template", () => {
+  const opened = openEntry(openDraft(example, true), 0, 0, exercises);
+  const pending = change(opened, { count: "9" });
+  const changed = editTemplate(pending, (template) => ({ ...template, name: "Anders" }));
+  expect(isEntryPending(changed)).toBe(true);
+  expect(entryOf(changed).form).toEqual(entryOf(pending).form);
+});
+
+test("Ersatzübungen einer ungenutzten Übung bleiben im Template", () => {
+  const main: Exercise = { id: "main", name: "Haupt", kind: "reps" };
+  const spare: Exercise = { id: "spare", name: "Ersatz", kind: "reps" };
+  const unused: Exercise = { id: "unused", name: "Ungenutzt", kind: "reps", alternatives: ["spare"] };
+  const entries = [main, spare].map(({ id }) => ({
+    exercise: id,
+    sets: [{ type: "normal", reps: 5 }] as const,
+    restSeconds: 60,
+  }));
+  const template: Template = {
+    ...newDraft(1, 1).template,
+    exercises: [main, spare, unused],
+    weeks: [{ workouts: [{ name: "Tag 1", exercises: entries }] }],
+  };
+  const opened = openEntry(openDraft(template, true), 0, 1, template.exercises);
+  const removed = removeOpenEntry(opened, entryOf(opened)).template;
+  expect(removed.exercises).toEqual(template.exercises);
+  expect(findDraftIssues(removed, emptyContent)).toEqual([]);
+});
+
+test("Startwerte mit gleichem Namen stehen beide als Bezug zur Wahl", () => {
+  const sets = ["first", "second"].map(
+    (startValue) =>
+      ({ type: "normal", reps: 5, weight: { type: "percent", startValue, percent: 80 } }) as const,
+  );
+  const template: Template = {
+    ...newDraft(1, 1).template,
+    startValues: [
+      { id: "first", name: "Maximum", unit: "kg" },
+      { id: "second", name: "Maximum", unit: "kg" },
+    ],
+    exercises: [squat],
+    weeks: [
+      { workouts: [{ name: "Tag 1", exercises: [{ exercise: "squat", sets, restSeconds: 60 }] }] },
+    ],
+  };
+  const ids = listDraftReferences(emptyContent, template, squat).map(({ id }) => id);
+  expect(ids).toEqual(["first", "second", "squat-1rm"]);
 });

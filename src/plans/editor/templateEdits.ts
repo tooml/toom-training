@@ -63,15 +63,6 @@ export function renameWorkout(
   return changeWorkout(template, place, scope, (workout) => ({ ...workout, name }));
 }
 
-export function addWorkout(template: Template, weekIndex: number, scope: Scope): Template {
-  return changeWeeks(template, weekIndex, scope, withNewWorkout);
-}
-
-function withNewWorkout(week: Week): Week {
-  const workout: Workout = { name: `Tag ${week.workouts.length + 1}`, exercises: [] };
-  return { ...week, workouts: [...week.workouts, workout] };
-}
-
 /** Jede Woche behält mindestens ein Training. */
 export function canRemoveWorkout(
   template: Template,
@@ -94,11 +85,6 @@ export function removeWorkout(
 
 function withoutWorkout(week: Week, workoutIndex: number): Week {
   return { ...week, workouts: week.workouts.filter((_, index) => index !== workoutIndex) };
-}
-
-/** Die neue Woche ist eine Kopie der letzten. */
-export function addWeek(template: Template): Template {
-  return { ...template, weeks: [...template.weeks, ...template.weeks.slice(-1)] };
 }
 
 export function canRemoveWeek(template: Template): boolean {

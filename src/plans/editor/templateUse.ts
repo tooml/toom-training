@@ -38,11 +38,19 @@ export function withoutUnused(before: Template, after: Template): Template {
 }
 
 function dropUnused(template: Template, before: TemplateUse, after: TemplateUse): Template {
+  const kept = new Set(
+    template.exercises
+      .map(({ id }) => id)
+      .filter((id) => after.exercises.has(id) || !before.exercises.has(id)),
+  );
+  // Auch ungenutzte Übungen brauchen ihre Ersatzübungen, sonst fiele das Template durch die Prüfung.
+  for (const id of kept) {
+    const known = template.exercises.find((exercise) => exercise.id === id);
+    for (const alternative of known?.alternatives ?? []) kept.add(alternative);
+  }
   return {
     ...template,
-    exercises: template.exercises.filter(
-      ({ id }) => after.exercises.has(id) || !before.exercises.has(id),
-    ),
+    exercises: template.exercises.filter(({ id }) => kept.has(id)),
     startValues: template.startValues.filter(
       ({ id }) => after.startValues.has(id) || !before.startValues.has(id),
     ),
